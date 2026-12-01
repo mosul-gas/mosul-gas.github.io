@@ -1851,7 +1851,10 @@ body .mnav2.on i i.ic3.icx,body .mnav.on i i.ic3.icx{color:#ffd86b!important}
 .rpg b{position:absolute;bottom:6px;left:6px;background:#0b2447;color:#ffd86b;border-radius:10px;font-size:12px;padding:1px 8px}
 .rpg .spin0{width:26px;height:26px;border:3px solid #cfd8ea;border-top-color:#21468a;border-radius:50%;animation:spin0 .8s linear infinite}@keyframes spin0{to{transform:rotate(360deg)}}
 .rfl{display:grid;gap:12px;margin:4px 0 6px}
-.grid .empx{display:inline-block;vertical-align:middle;margin-inline-start:6px;width:22px;height:22px;border-radius:50%;border:0;background:#c62828;color:#fff;font:900 12px Arial,sans-serif;line-height:22px;padding:0;cursor:pointer;opacity:.55}.grid .empx:hover{opacity:1}
+@media(min-width:900px){body.tbl #grid{width:100%!important;min-width:100%!important}} /* v363: الجدول بعرض الشاشة كاملاً باللابتوب */
+#dwCal{border:2px solid #d4af37;background:linear-gradient(180deg,#1d4686,#0b2447);color:#ffe08a;border-radius:12px;padding:6px 12px;font:900 13.5px Cairo,sans-serif;cursor:pointer}
+.grid .empbt{display:inline-flex;gap:4px;vertical-align:middle;margin-inline-start:6px}.grid .empe{width:22px;height:22px;border-radius:50%;border:0;background:#2b579a;color:#fff;font:900 13px Arial,sans-serif;line-height:22px;padding:0;cursor:pointer;opacity:.6}.grid .empe:hover{opacity:1}.grid .empa{width:22px;height:22px;border-radius:50%;border:0;background:#1a7f37;color:#fff;font:900 15px Arial,sans-serif;line-height:22px;padding:0;cursor:pointer;opacity:.6}.grid .empa:hover{opacity:1}@media print{.grid .empbt{display:none!important}}
+.grid .empx{display:inline-block;vertical-align:middle;width:22px;height:22px;border-radius:50%;border:0;background:#c62828;color:#fff;font:900 12px Arial,sans-serif;line-height:22px;padding:0;cursor:pointer;opacity:.55}.grid .empx:hover{opacity:1}
 .grid tr.empaddr td{background:transparent!important;border:0!important;padding:8px 0!important}.grid tr.empaddr button{width:100%;border:2px dashed #2b579a;background:#eef4ff;color:#12315a;border-radius:12px;padding:10px;font:900 15px Cairo,sans-serif;cursor:pointer}
 @media print{.grid .empx,.grid tr.empaddr{display:none!important}}
 .rf.one{grid-template-columns:1fr}.rf .rfgo{height:58px;width:100%;font:900 19px Arial,sans-serif;color:#fff;gap:10px}.rf-word .rfgo{background:linear-gradient(160deg,#5b8be0,#2B579A 55%,#1a3a6e)}.rf-xl .rfgo{background:linear-gradient(160deg,#3fae6e,#1D6F42 55%,#0f4428)}.rf-pdf .rfgo{background:linear-gradient(160deg,#ff6b6b,#C62828 55%,#7f1414)}.rfgo svg{width:26px;height:26px}
@@ -1996,7 +1999,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
   <button class="btn" id="btnOcr"><span class="cam">📷</span><span>قراءة المستندات</span></button>
   <input type="file" id="ocrFile" accept="image/*" multiple class="hide">
   <p class="hint" id="mainHint">اضغط على أي خانة لتأشير الحالة. يؤشّر زر «حضور الجميع» أسفل اليوم بقية المنتسبين حاضرين دفعةً واحدة، ثم تُعدَّل حالات الغياب والإجازة فقط.</p>
-  <div class="dwbar" id="dwBar"><button type="button" id="dwPrev">‹ الأيام السابقة</button><b id="dwLbl"></b><button type="button" id="dwNext">الأيام التالية ›</button><button type="button" id="dwSz"></button></div>
+  <div class="dwbar" id="dwBar"><button type="button" id="dwPrev">‹ الأيام السابقة</button><b id="dwLbl"></b><button type="button" id="dwNext">الأيام التالية ›</button><button type="button" id="dwSz"></button><button type="button" id="dwCal" class="no3d">📅 التقويم</button></div>
   <div class="gridwrap"><table class="grid" id="grid"></table></div>
   <p class="hint hide" id="limitNote" style="margin-top:10px;color:var(--bad)"></p>
   <div class="card" style="margin-top:12px">
@@ -2144,7 +2147,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 362 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 363 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -2502,14 +2505,14 @@ function render(){
     let cnt=0;
     if(MODE==='day'){const L=days[days.length-1];cnt=monthLeaves(e,L.y,L.m,upto)} /* v351: عدد الإجازات يتصفّر مع بداية الشهر الجديد */
     const over=MODE==='day'&&cnt>LEAVE_LIMIT;
-    h+=`<tr><td class="nocol">${i+1}</td><td class="namecol${over?' over':''}">${esc(e.name)}<button type="button" class="empx no3d" data-empdel="${e.id}" aria-label="حذف">✕</button></td>`;
+    h+=`<tr><td class="nocol">${i+1}</td><td class="namecol${over?' over':''}">${esc(e.name)}<span class="empbt"><button type="button" class="empe no3d" data-empren="${e.id}" aria-label="تعديل الاسم">✎</button><button type="button" class="empa no3d" data-empadd="${e.id}" aria-label="إضافة اسم بعده">+</button><button type="button" class="empx no3d" data-empdel="${e.id}" aria-label="حذف">✕</button></span></td>`;
     days.forEach(dd=>{const r=S.rec[rk(dd.s,e.id)];const cls=r?r.st:'e';h+=`<td class="c ${cls}" data-d="${dd.s}" data-e="${e.id}">${r?cellShort(r):'—'}</td>`});
     const OV=(k,d)=>{const o=(S.ov||{})[k];return o===undefined?d:esc(o)};
     if(MODE==='duty'){const n=notesOf(e,days);PARTS.forEach(p=>{const kk='n|'+days[0].s+'|'+e.id+'|'+p;h+=`<td class="notes" data-ov="${kk}" data-cur="${esc(n[p].join('، '))}">${OV(kk,n[p].join('، '))}</td>`})}
     else{const kk='c|'+days[0].s+'|'+e.id;h+=`<td class="notes cnt${over?' overc':''}" data-ov="${kk}" data-cur="${cnt||''}">${OV(kk,cnt||'')}</td>`}
     h+='</tr>';
   });
-  h+=`<tr class="empaddr"><td colspan="${3+days.length+(MODE==='duty'?PARTS.length:1)}"><button type="button" class="no3d" data-empadd="1">➕ إضافة اسم</button></td></tr>`; /* v361: حذف وإضافة الأسماء من داخل الجدول */
+  h+=`<tr class="empaddr"><td colspan="${2+days.length+(MODE==='duty'?PARTS.length:1)}"><button type="button" class="no3d" data-empadd="1">➕ إضافة اسم</button></td></tr>`; /* v361: حذف وإضافة الأسماء من داخل الجدول */
   $('grid').innerHTML=h+'</tbody>';
   let p=0,a=0,l=0,e0=0;
   days.forEach(dd=>emps.forEach(e=>{const r=S.rec[rk(dd.s,e.id)];if(!r)e0++;else if(r.st==='p')p++;else if(r.st==='a')a++;else l++}));
@@ -2597,12 +2600,13 @@ $('ov').addEventListener('click',ev=>{if(ev.target.id==='ov')closeSheet()});
 
 /* ---------- grid / nav events ---------- */
 $('grid').addEventListener('click',ev=>{
+  {const rn=ev.target.closest('[data-empren]');if(rn){ev.stopPropagation();const e=S.emps.find(x=>x.id===rn.dataset.empren);if(!e)return;const v=prompt('تعديل الاسم:',e.name);if(v===null)return;const t=v.trim();if(!t||t===e.name)return;e.name=t;save();render();toast('تم تعديل الاسم');return}}
   {const dl=ev.target.closest('[data-empdel]');if(dl){ev.stopPropagation();const e=S.emps.find(x=>x.id===dl.dataset.empdel);if(!e)return;
     if(!confirm('حذف «'+e.name+'» من '+(MODE==='duty'?'الوجبة '+SHIFT[SH]:(secById(SEC).short||secById(SEC).name))+'؟\n(تأشيراته القديمة تبقى محفوظة)'))return;S.emps=S.emps.filter(x=>x!==e);save();render();toast('تم الحذف');return}}
-  {const ad=ev.target.closest('[data-empadd]');if(ad){const v=(prompt('اسم المنتسب الجديد:')||'').trim();if(!v)return;const G=MODE==='duty'?'d'+SH:SEC;
+  {const ad=ev.target.closest('[data-empadd]');if(ad){ev.stopPropagation();const aft=ad.dataset.empadd!=='1'?S.emps.find(x=>x.id===ad.dataset.empadd):null;const v=(prompt(aft?'اسم المنتسب الجديد (ينضاف بعد «'+aft.name+'»):':'اسم المنتسب الجديد:')||'').trim();if(!v)return;const G=MODE==='duty'?'d'+SH:SEC;
     const ex=S.emps.find(x=>empNN(x.name)===empNN(v));
     if(ex){if(inGroup(ex,G)){toast('الاسم موجود بنفس القائمة');return}if(confirm('«'+ex.name+'» موجود '+(ex.sec?'بشعبة '+(secById(ex.sec).short||secById(ex.sec).name):'بالوجبة '+SHIFT[ex.shift])+'.\nنقله إلى هذه القائمة بدل تكراره؟')){setGroup(ex,G);save();render();toast('تم النقل بدون تكرار')}return}
-    const e={id:'e'+(S.nextId++),name:v};setGroup(e,G);S.emps.push(e);save();render();toast('تمت الإضافة');return}}
+    const e={id:'e'+(S.nextId++),name:v};setGroup(e,G);const ai=aft?S.emps.indexOf(aft):-1;if(ai>=0)S.emps.splice(ai+1,0,e);else S.emps.push(e);save();render();toast('تمت الإضافة');return}}
   const all=ev.target.closest('[data-all]');
   if(all){let c=0;curEmps().forEach(e=>{const k=rk(all.dataset.all,e.id);if(!S.rec[k]){S.rec[k]={st:'p'};c++}});save();render();toast(c?'تم تأشير '+c+' حاضر':'جميع الأسماء مؤشَّرة مسبقاً');return}
   if(GLP_DONE){GLP_DONE=false;return}
@@ -2677,6 +2681,7 @@ function openCal(){edit=null;const r=viewRange();cy=r.a.getFullYear();cm=r.a.get
     if(b.dataset.ca==='ok'){let a=sa,z=sb||sa;if(!a){toast('اختر يوم البداية');return}if(a>z){const t=a;a=z;z=t}
       if((utc(z)-utc(a))/864e5>92){toast('الحد الأقصى للفترة ثلاثة أشهر');return}
       RNG={a:pd(a),b:pd(z)};WK=sundayOf(RNG.a);Y=RNG.a.getFullYear();M=RNG.a.getMonth();$('sheet').onclick=null;closeSheet();render()}}}
+window.openCal=openCal; /* v363: تقويم كامل من زر «📅 التقويم» */
 const L=$('monthLbl');
 L.addEventListener('pointerdown',()=>{done=false;clearTimeout(T);T=setTimeout(()=>{done=true;if(navigator.vibrate)navigator.vibrate(30);openCal()},600)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>L.addEventListener(ev,()=>clearTimeout(T)));
@@ -3680,16 +3685,16 @@ function showTable(on){document.body.classList.toggle('tbl',on);window.scrollTo(
 $('btnMawqif').onclick=()=>{if(!$('viewDir').classList.contains('hide'))showDir(false);if(!$('viewSettings').classList.contains('hide'))showSettings(false);if(!$('viewLetters').classList.contains('hide'))showLetters(false);showTable(false)};
 let DW=0,DWN=2,DWKEY='';
 function dayWin(){try{const T=document.body.classList.contains('tbl'),isDay=MODE==='day'||MODE==='duty';document.body.classList.toggle('daymode',T&&isDay);if(!T||!isDay)return;
-  const ths=[...document.querySelectorAll('#grid thead th.daycell')];const N=ths.length;if(!N)return;
+  const ths=[...document.querySelectorAll('#grid thead th.daycell')];const N=ths.length;if(!N)return;const WIDE=innerWidth>=900,DN=WIDE?N:DWN;/* v363: باللابتوب يُعرض الجدول كاملاً */['dwPrev','dwNext','dwSz'].forEach(k=>{const b=$(k);if(b)b.style.display=WIDE?'none':''})
   const key=ths[0].querySelector('[data-all]')?ths[0].querySelector('[data-all]').dataset.all:'';
-  if(key!==DWKEY){DWKEY=key;const td=new Date();const ts=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');let ti=ths.findIndex(t=>t.querySelector('[data-all]')&&t.querySelector('[data-all]').dataset.all===ts);DW=ti>=0?Math.floor(ti/DWN)*DWN:0}
-  if(DW>=N)DW=Math.max(0,N-DWN);if(DW<0)DW=0;
-  const sig=DW+':'+DWN+':'+N;
+  if(key!==DWKEY){DWKEY=key;const td=new Date();const ts=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');let ti=ths.findIndex(t=>t.querySelector('[data-all]')&&t.querySelector('[data-all]').dataset.all===ts);DW=ti>=0?Math.floor(ti/DN)*DN:0}
+  if(WIDE)DW=0;if(DW>=N)DW=Math.max(0,N-DN);if(DW<0)DW=0;
+  const sig=DW+':'+DN+':'+N;
   const rows=[...document.querySelectorAll('#grid tr')];const stale=rows.some(r=>r.dataset.dw!==sig);
-  if(stale){rows.forEach(r=>{r.dataset.dw=sig;const cs=[...r.children].filter(c=>c.matches('th.daycell,td.c'));cs.forEach((c,i)=>{c.style.display=(i>=DW&&i<DW+DWN)?'':'none'})});
+  if(stale){rows.forEach(r=>{r.dataset.dw=sig;const cs=[...r.children].filter(c=>c.matches('th.daycell,td.c'));cs.forEach((c,i)=>{c.style.display=(i>=DW&&i<DW+DN)?'':'none'})});
     document.querySelectorAll('#grid td.namecol[data-fit],#grid td.c[data-fit2]').forEach(c=>{c.removeAttribute('data-fit');c.removeAttribute('data-fit2');c.style.cssText=c.style.cssText.replace(/(white-space|font-size|word-break|overflow-wrap|overflow|padding-inline|line-height)[^;]*;/g,'')});
-    const a=ths[DW],b=ths[Math.min(N-1,DW+DWN-1)];const dn=x=>x.querySelector('.dn')?x.querySelector('.dn').textContent:'';
-    $('dwLbl').textContent=dn(a)===dn(b)?dn(a):dn(a)+' ← '+dn(b);$('dwPrev').disabled=DW<=0;$('dwNext').disabled=DW+DWN>=N;$('dwSz').textContent='المعروض: '+DWN+' أيام'}}catch(e){}}
+    const a=ths[DW],b=ths[Math.min(N-1,DW+DN-1)];const dn=x=>x.querySelector('.dn')?x.querySelector('.dn').textContent:'';
+    $('dwLbl').textContent=dn(a)===dn(b)?dn(a):dn(a)+' ← '+dn(b);$('dwPrev').disabled=DW<=0;$('dwNext').disabled=DW+DN>=N;$('dwSz').textContent='المعروض: '+DWN+' أيام'}}catch(e){}}
 function fitNames(){try{if(!document.body.classList.contains('tbl'))return;const on=document.querySelector('#modeSeg .on');if(!on)return;
   const f0=MODE==='day'&&document.body.classList.contains('daymode')?15:13.5;
   document.querySelectorAll('#grid td.namecol:not([data-fit])').forEach(td=>{td.dataset.fit='1';const P=(k,v)=>td.style.setProperty(k,v,'important');P('white-space','normal');P('word-break','normal');P('overflow-wrap','break-word');P('font-weight','900');P('font-size',f0+'px');P('line-height','1.2');P('color','#000');if(td.parentNode)td.parentNode.style.height='46px'})}catch(e){}}
@@ -3706,7 +3711,7 @@ setInterval(navOn,400);
 $('ltBack').onclick=()=>showLetters(false);
 $('subPrint').onclick=()=>$('btnPrintMenu').click();
 (function(){const w=document.querySelector('.gridwrap');let x0=null,y0=0;w.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});w.addEventListener('touchend',e=>{if(x0===null||MODE!=='day'||!document.body.classList.contains('tbl'))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){if(dx<0)DW+=DWN;else DW=Math.max(0,DW-DWN);navOn()}},{passive:true})})();
-$('dwPrev').onclick=()=>{DW=Math.max(0,DW-DWN);navOn()};$('dwNext').onclick=()=>{DW+=DWN;navOn()};$('dwSz').onclick=()=>{DWN=DWN===3?2:3;DW=Math.floor(DW/DWN)*DWN;navOn()};
+$('dwCal').onclick=()=>{try{window.openCal()}catch(e){}};$('dwPrev').onclick=()=>{DW=Math.max(0,DW-DWN);navOn()};$('dwNext').onclick=()=>{DW+=DWN;navOn()};$('dwSz').onclick=()=>{DWN=DWN===3?2:3;DW=Math.floor(DW/DWN)*DWN;navOn()};
 $('hdrClose').onclick=()=>{if(document.body.classList.contains('ltedit'))$('ltCancel').click();else $('subBack').click()};
 $('hdrPrint').onclick=()=>{if(document.body.classList.contains('ltedit')){let m=$('ltPm');if(!m){m=document.createElement('div');m.id='ltPm';m.innerHTML='<button type="button" data-p="pdf">🖨️ PDF</button><button type="button" data-p="word">🖨️ Word</button>';document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('button');if(!b)return;m.classList.remove('show');$(b.dataset.p==='pdf'?'ltPdf':'ltWord').click()}}m.classList.toggle('show');return}$('btnPrintMenu').click()};
 $('ltTypes').addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b)return;$('ltTypes').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')},true);
