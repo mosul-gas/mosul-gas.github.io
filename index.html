@@ -2147,7 +2147,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 364 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 365 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -2741,7 +2741,7 @@ function periodName(){
 /* v272 direct print (laptop + phone): print page images from inside the app */
 function printCanvases(cs,land,wordFn,now){if(!cs||!cs.length){toast('لا توجد صفحات');return}let a=document.getElementById('printArea');if(a)a.remove();a=document.createElement('div');a.id='printArea';
  let st=document.getElementById('printCss');if(!st){st=document.createElement('style');st.id='printCss';document.head.appendChild(st)}
- const PW=land?'297mm':'210mm',PH=land?'209.5mm':'296.5mm';
+ const PW=land?'297mm':'210mm',PH=land?'209.5mm':'296.5mm';document.body.appendChild(st); /* v365: آخر ستايل بالصفحة حتى يغلب أي @page آخر فيختفي الرابط والعنوان والترقيم */
  st.textContent='#printArea{display:none}@media print{@page{size:A4 '+(land?'landscape':'portrait')+';margin:0}html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important;overflow:visible!important}body.printing>*:not(#printArea),body.printing::before,body.printing::after{display:none!important;content:none!important}body.printing #printArea{display:block!important}#printArea .pp{width:'+PW+';height:'+PH+';overflow:hidden;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid;margin:0;padding:0}#printArea .pp:last-child{page-break-after:auto;break-after:auto}#printArea canvas{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain}}'; /* v358: الهامش صفر يُخفي رابط الصفحة وترقيمها من المتصفح، وكل صفحة تملأ ورقة A4 كاملة */
  cs.forEach(c=>{const d=document.createElement('div');d.className='pp';d.appendChild(c);a.appendChild(d)});document.body.appendChild(a);
  if(now&&!window.__MOB){/* v358: طباعة مباشرة باللابتوب بدون شاشة المعاينة */const p0=document.getElementById('cvPv');if(p0)p0.remove();let dn=false;const fin=()=>{if(dn)return;dn=true;window.removeEventListener('afterprint',fin);document.body.classList.remove('printing');const x=document.getElementById('printArea');if(x)x.remove()};
