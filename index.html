@@ -2140,7 +2140,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 357 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 358 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -2712,11 +2712,13 @@ function periodName(){
 }
 
 /* v272 direct print (laptop + phone): print page images from inside the app */
-function printCanvases(cs,land,wordFn){if(!cs||!cs.length){toast('لا توجد صفحات');return}let a=document.getElementById('printArea');if(a)a.remove();a=document.createElement('div');a.id='printArea';
+function printCanvases(cs,land,wordFn,now){if(!cs||!cs.length){toast('لا توجد صفحات');return}let a=document.getElementById('printArea');if(a)a.remove();a=document.createElement('div');a.id='printArea';
  let st=document.getElementById('printCss');if(!st){st=document.createElement('style');st.id='printCss';document.head.appendChild(st)}
- const H=land?'190mm':'262mm';
- st.textContent='#printArea{display:none}@media print{@page{size:A4 '+(land?'landscape':'portrait')+';margin:6mm}html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important;overflow:visible!important}body.printing>*:not(#printArea),body.printing::before,body.printing::after{display:none!important;content:none!important}body.printing #printArea{display:block!important}#printArea .pp{page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid;text-align:center;margin:0;padding:0}#printArea .pp:last-child{page-break-after:auto;break-after:auto}#printArea canvas{display:inline-block;height:'+H+'!important;width:auto!important;max-width:100%!important}}';
+ const PW=land?'297mm':'210mm',PH=land?'209.5mm':'296.5mm';
+ st.textContent='#printArea{display:none}@media print{@page{size:A4 '+(land?'landscape':'portrait')+';margin:0}html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important;overflow:visible!important}body.printing>*:not(#printArea),body.printing::before,body.printing::after{display:none!important;content:none!important}body.printing #printArea{display:block!important}#printArea .pp{width:'+PW+';height:'+PH+';overflow:hidden;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid;margin:0;padding:0}#printArea .pp:last-child{page-break-after:auto;break-after:auto}#printArea canvas{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain}}'; /* v358: الهامش صفر يُخفي رابط الصفحة وترقيمها من المتصفح، وكل صفحة تملأ ورقة A4 كاملة */
  cs.forEach(c=>{const d=document.createElement('div');d.className='pp';d.appendChild(c);a.appendChild(d)});document.body.appendChild(a);
+ if(now&&!window.__MOB){/* v358: طباعة مباشرة باللابتوب بدون شاشة المعاينة */const p0=document.getElementById('cvPv');if(p0)p0.remove();let dn=false;const fin=()=>{if(dn)return;dn=true;window.removeEventListener('afterprint',fin);document.body.classList.remove('printing');const x=document.getElementById('printArea');if(x)x.remove()};
+  window.addEventListener('afterprint',fin);document.body.classList.add('printing');try{window.print()}catch(e){fin();toast('تعذّرت الطباعة');return}if(!('onafterprint' in window))setTimeout(fin,1500);return}
  let o=document.getElementById('cvPv');if(o)o.remove();o=document.createElement('div');o.id='cvPv';
  o.innerHTML='<div class="cvbar"><div class="cvt"><b>🖨️ جاهز للطباعة</b><small>'+cs.length+' '+(cs.length===1?'صفحة':'صفحات')+'</small></div><button type="button" id="cvGo">'+(wordFn?'<i class="icp"><svg viewBox="0 0 48 48" width="30" height="30"><rect x="12" y="4" width="24" height="16" rx="2" fill="#fff" stroke="#2B579A" stroke-width="2"/><rect x="4" y="16" width="40" height="18" rx="4" fill="#2B579A"/><circle cx="38" cy="22" r="2" fill="#fff"/><rect x="11" y="27" width="26" height="17" rx="2" fill="#fff" stroke="#2B579A" stroke-width="2"/><text x="24" y="40" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="#2B579A">W</text></svg></i><span>طباعة Word</span>':'🖨️ طباعة')+'</button><button type="button" id="cvX">✕ إغلاق</button></div><div class="cvl"></div>';
  const L=o.querySelector('.cvl');cs.forEach((c,k)=>{const im=new Image();try{im.src=c.toDataURL('image/jpeg',.7)}catch(e){}const w=document.createElement('div');w.className='cvp';w.appendChild(im);const n=document.createElement('span');n.textContent='صفحة '+(k+1);w.appendChild(n);L.appendChild(w)});
@@ -2779,7 +2781,7 @@ function rdyOpen(k){edit=null;const I=rdyInfo(),sh=$('sheet');let R=null;
     if(r==='go'){const F=window._rdyF;if(!F)return;let f=null;try{f=new File([F.blob],F.name,{type:F.type})}catch(e){}
       if(f&&window.__MOB&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(e=>{if(e&&e.name!=='AbortError'){download(F.name,F.blob);toast('تم تنزيل الملف')}})}else{download(F.name,F.blob);toast('تم تنزيل الملف')}return}
     const [k2,f,pr]=r.split('|'),box=$('rdyOut');
-    if(pr){const P=readySpecs(k2);if(!P.specs.length){toast('لا توجد أسماء');return}try{printCanvases(P.specs.map(sheetCanvas),true);box.innerHTML=''}catch(e){box.innerHTML='<div class="sub" style="color:#ff8a8a;text-align:center">تعذّرت الطباعة: '+esc(String(e&&e.message||e))+'</div>'}return}
+    if(pr){const P=readySpecs(k2);if(!P.specs.length){toast('لا توجد أسماء');return}try{printCanvases(P.specs.map(sheetCanvas),true,null,true);box.innerHTML=''}catch(e){box.innerHTML='<div class="sub" style="color:#ff8a8a;text-align:center">تعذّرت الطباعة: '+esc(String(e&&e.message||e))+'</div>'}return}
     box.innerHTML='<div class="sub" style="text-align:center;margin-top:12px;color:#ffe9a6">⏳ جارٍ تحضير الملف…</div>';
     const fail=e=>{box.innerHTML='<div class="sub" style="color:#ff8a8a;text-align:center;margin-top:12px">تعذّر تحضير الملف: '+String(e&&e.message||e).slice(0,140)+'</div>';toast('تعذّر تحضير الملف')};
     const done=(name,blob,type)=>{window._rdyF={name,blob,type};download(name,blob);toast('تم حفظ الملف');box.innerHTML='<div class="sub" style="text-align:center;margin-top:12px;color:#8ff0b0;font-weight:800">✅ تم تنزيل «'+esc(name)+'»</div><button class="btn" style="width:100%;margin-top:8px" data-r="go">📤 مشاركة أو حفظ مرة ثانية</button>'};
@@ -2934,7 +2936,7 @@ function sheetCanvas(sp){
   y+=2*MM;noteL.forEach(l=>{y+=10.5*PT*0.7;txt(x,l,W/2,y,'center',10.5);y+=10.5*PT*0.65});
   if(!sp.plain)drawSig(x,left,H-m,12);return c;
 }
-window.sheetCanvas=sheetCanvas;window.curSpecs=curSpecs;window.dailyCanvases=dailyCanvases;
+window.sheetCanvas=sheetCanvas;window.printCanvases=printCanvases;window.curSpecs=curSpecs;window.dailyCanvases=dailyCanvases;
 let WM_IMG=null,WM_BYTES=null;(function(){const im=new Image();im.onload=()=>{WM_IMG=im;try{const c=document.createElement('canvas');c.width=600;c.height=Math.round(600*im.height/im.width);const x=c.getContext('2d');x.globalAlpha=0.09;x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b&&b.arrayBuffer().then(a=>WM_BYTES=new Uint8Array(a)),'image/png')}catch(e){}};im.src='logo-moe-t.png'})();
 function cvWatermark(x,W,H){if(!WM_IMG)return;const w=W*0.62,h=w*WM_IMG.height/WM_IMG.width;x.save();x.globalAlpha=0.09;x.drawImage(WM_IMG,(W-w)/2,(H-h)/2,w,h);x.restore()}
 function dailyCanvases(dd){
@@ -3844,7 +3846,7 @@ $('btnPrintMenu').onclick=()=>{edit=null;
   <button class="btn rbx2" type="button" data-pf="x">✕ إغلاق</button>`;
   $('ov').classList.add('show');
   $('sheet').onclick=ev=>{const b=ev.target.closest('[data-pf]');if(!b)return;const f=b.dataset.pf;closeSheet();
-    if(f==='direct'){setTimeout(()=>chooseScope(all=>{try{printCanvases(curSpecs(all).map(sheetCanvas),true)}catch(e){toast('تعذّرت الطباعة')}}),60);return}
+    if(f==='direct'){setTimeout(()=>chooseScope(all=>{try{printCanvases(curSpecs(all).map(sheetCanvas),true,null,true)}catch(e){toast('تعذّرت الطباعة')}}),60);return}
     if(f!=='x')setTimeout(()=>$({pdf:'btnPrint',word:'btnWord',excel:'btnExcel'}[f]).click(),60)}};
 /* ---------- المسح الضوئي (كاميرا مباشرة → PDF) ---------- */
 window.SC=window.SC||{};const SC=window.SC;Object.assign(SC,{pages:[],stream:null,tm:0,src:null,q:null,live:null,mode:'color',stage:'cam',drag:-1,warp:null,fin:null,cap:null});
