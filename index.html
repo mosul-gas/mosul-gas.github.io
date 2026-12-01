@@ -2140,7 +2140,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 359 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 360 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -2375,18 +2375,28 @@ function fixNames(st){const n=t=>String(t||'').replace(/^\s*م\s*\.\s*|^\s*م\s+
 if(fixNames(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* v350: لا أسماء مدمجة بالكود العام — الأسماء تأتي من النسخة الاحتياطية على الجهاز */
 window.__noNames=!S.emps.length;
-/* v353: منع تكرار الأسماء — المنقول من المناوبين إلى شعبة صباحية يبقى بالشعبة فقط، وتنتقل تأشيراته معه */
+/* v360: منع تكرار الأسماء — لا دمج تلقائي؛ تظهر قائمة بالمكرر والمالكة تختار «انقل» أو «اتركه» */
 function empNN(t){return String(t||'').replace(/^\s*م\s*\./,'').replace(/[أإآ]/g,'ا').replace(/ة(?=\s|$)/g,'ه').replace(/ى(?=\s|$)/g,'ي').replace(/[\s.]+/g,' ').trim()}
-function dedupEmps(){let n=0;try{
-  S.emps.forEach(e=>{if(e.sec&&e.shift){delete e.shift;n++}});
-  const bySec={};S.emps.forEach(e=>{if(e.sec)bySec[empNN(e.name)]=e});
-  const drop=new Set();
-  S.emps.forEach(e=>{if(e.sec||!e.shift)return;const k=bySec[empNN(e.name)];if(!k||k===e)return;
-    Object.keys(S.rec).forEach(key=>{const i=key.indexOf('|');if(key.slice(i+1)!==e.id)return;const nk=key.slice(0,i)+'|'+k.id;if(!S.rec[nk])S.rec[nk]=S.rec[key];delete S.rec[key]});
-    drop.add(e.id)});
-  if(drop.size){S.emps=S.emps.filter(e=>!drop.has(e.id));n+=drop.size}
-  if(n)save()}catch(e){}return n}
-dedupEmps();
+function dupFind(){const out=[],sk=S.dupSkip||{};
+  S.emps.forEach(e=>{if(e.sec&&e.shift&&!sk['b|'+e.id])out.push({k:'b',e})});
+  const bySec={};S.emps.forEach(e=>{if(e.sec&&!e.shift)(bySec[empNN(e.name)]=bySec[empNN(e.name)]||[]).push(e)});
+  S.emps.forEach(e=>{if(e.sec||!e.shift)return;(bySec[empNN(e.name)]||[]).forEach(m=>{if(!sk[e.id+'>'+m.id])out.push({k:'p',d:e,m})})});
+  return out}
+function dupMerge(d,m){Object.keys(S.rec).forEach(key=>{const i=key.indexOf('|');if(key.slice(i+1)!==d.id)return;const nk=key.slice(0,i)+'|'+m.id;if(!S.rec[nk])S.rec[nk]=S.rec[key];delete S.rec[key]});S.emps=S.emps.filter(x=>x!==d)}
+function dupAsk(){try{let o=document.getElementById('dupOv');const L=dupFind();if(!L.length){if(o)o.remove();return}
+  if(!o){o=document.createElement('div');o.id='dupOv';o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(5,15,35,.72);display:flex;align-items:center;justify-content:center;padding:14px;direction:rtl';document.body.appendChild(o)}
+  const sn=id=>{const x=secById(id);return x.short||x.name},B=(a,t,c)=>`<button type="button" class="no3d" data-dup="${a}" style="flex:1;border:0;border-radius:11px;padding:10px 6px;font:900 14px Cairo,sans-serif;color:#fff;background:${c}">${t}</button>`;
+  o.innerHTML=`<div style="background:#12284d;border:2px solid #d4af37;border-radius:18px;max-width:460px;width:100%;max-height:88vh;overflow:auto;padding:14px;color:#fff;font-family:Cairo,sans-serif"><b style="display:block;color:#ffe08a;font-size:18px;margin-bottom:4px">أسماء مكررة</b><div style="font-size:13px;margin-bottom:10px;opacity:.9">هذه الأسماء موجودة بمكانين. اختاري لكل اسم.</div>`+
+   L.map((x,i)=>x.k==='p'?`<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:8px"><b style="font-size:15px">${esc(x.m.name)}</b><div style="font-size:12.5px;margin:3px 0 8px;color:#cfe0ff">بالوجبة ${SHIFT[x.d.shift]} وبشعبة ${esc(sn(x.m.sec))}</div><div style="display:flex;gap:8px">${B('mv|'+i,'انقل للشعبة','#1a7f37')}${B('kp|'+i,'اتركه بالاثنين','#5b6b82')}</div></div>`
+     :`<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:8px"><b style="font-size:15px">${esc(x.e.name)}</b><div style="font-size:12.5px;margin:3px 0 8px;color:#cfe0ff">مسجّل بالوجبة ${SHIFT[x.e.shift]} وبشعبة ${esc(sn(x.e.sec))} معاً</div><div style="display:flex;gap:8px">${B('bs|'+i,'يبقى بالشعبة','#1a7f37')}${B('bd|'+i,'يبقى بالوجبة','#2b579a')}${B('bk|'+i,'اتركه','#5b6b82')}</div></div>`).join('')+
+   `<button type="button" class="no3d" data-dup="later" style="width:100%;margin-top:4px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:11px;padding:9px;font:800 13.5px Cairo,sans-serif">لاحقاً</button></div>`;
+  o.onclick=ev=>{const b=ev.target.closest('[data-dup]');if(!b)return;const [a,n]=b.dataset.dup.split('|'),x=L[+n];
+    if(a==='later'){o.remove();return}
+    S.dupSkip=S.dupSkip||{};
+    if(a==='mv')dupMerge(x.d,x.m);else if(a==='kp')S.dupSkip[x.d.id+'>'+x.m.id]=1;
+    else if(a==='bs')delete x.e.shift;else if(a==='bd')delete x.e.sec;else if(a==='bk')S.dupSkip['b|'+x.e.id]=1;
+    save();try{render()}catch(e){}toast(a==='mv'||a==='bs'||a==='bd'?'تم النقل':'تُرك كما هو');dupAsk()}}catch(e){}}
+setTimeout(()=>{if(S.emps.length)dupAsk()},1800);
 /* v347–v349: ترحيلات الأسماء طُبِّقت على الأجهزة وأُزيلت من الكود العام في v350 */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
