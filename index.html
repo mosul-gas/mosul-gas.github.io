@@ -2139,7 +2139,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 350 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 351 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -2390,7 +2390,9 @@ function utc(s){const [a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)}
 function sundayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-x.getDay());return x}
 function shiftOf(s){const diff=Math.round((utc(s)-utc(S.anchor))/864e5);return (((S.anchorShift-1+diff)%4)+4)%4+1}
 SH=shiftOf(ymd(today));
-function viewRange(){if(RNG)return RNG;const a=new Date(WK);const b=new Date(WK);b.setDate(b.getDate()+(MODE==='duty'?6:4));return {a,b}}
+/* v351: جدول المناوبين شهري — يتبع شهر اليوم إذا الأسبوع الحالي يحتويه، وإلا الشهر الغالب على الأسبوع */
+function dutyYM(){const a=new Date(WK),b=new Date(WK);b.setDate(b.getDate()+6);const t=new Date(today.getFullYear(),today.getMonth(),today.getDate());const x=(t>=a&&t<=b)?t:new Date(a.getFullYear(),a.getMonth(),a.getDate()+3);return {y:x.getFullYear(),m:x.getMonth()}}
+function viewRange(){if(RNG)return RNG;if(MODE==='duty'){const o=dutyYM();return {a:new Date(o.y,o.m,1),b:new Date(o.y,o.m+1,0)}}const a=new Date(WK);const b=new Date(WK);b.setDate(b.getDate()+(MODE==='duty'?6:4));return {a,b}}
 function rangeLabel(a,b){const A={d:a.getDate(),m:a.getMonth(),y:a.getFullYear()},B={d:b.getDate(),m:b.getMonth(),y:b.getFullYear()};
   if(A.d===B.d&&A.m===B.m&&A.y===B.y)return A.d+' '+MONTHS[A.m]+' '+A.y;
   if(A.m===B.m&&A.y===B.y)return A.d+' – '+B.d+' '+MONTHS[A.m]+' '+A.y;
@@ -2467,7 +2469,7 @@ function render(){
   const upto=MODE==='day'?days[days.length-1].s:null;
   emps.forEach((e,i)=>{
     let cnt=0;
-    if(MODE==='day')cnt=monthLeaves(e,days[0].y,days[0].m,days[0].m===days[days.length-1].m?upto:null);
+    if(MODE==='day'){const L=days[days.length-1];cnt=monthLeaves(e,L.y,L.m,upto)} /* v351: عدد الإجازات يتصفّر مع بداية الشهر الجديد */
     const over=MODE==='day'&&cnt>LEAVE_LIMIT;
     h+=`<tr><td class="nocol">${i+1}</td><td class="namecol${over?' over':''}">${esc(e.name)}</td>`;
     days.forEach(dd=>{const r=S.rec[rk(dd.s,e.id)];const cls=r?r.st:'e';h+=`<td class="c ${cls}" data-d="${dd.s}" data-e="${e.id}">${r?cellShort(r):'—'}</td>`});
@@ -2604,7 +2606,7 @@ $('tabs').addEventListener('pointermove',e=>{if(Math.abs(e.movementX||0)+Math.ab
 $('tabs').addEventListener('contextmenu',e=>{if(e.target.closest('[data-sec]'))e.preventDefault()});
 $('tabs').addEventListener('click',ev=>{if(SLP_DONE){SLP_DONE=false;return}if(ev.target.closest('[data-secadd]')){secAdd();return}const b=ev.target.closest('button');if(!b)return;if(b.dataset.sh)SH=+b.dataset.sh;if(b.dataset.sec)SEC=b.dataset.sec;render()});
 $('modeSeg').addEventListener('click',ev=>{const b=ev.target.closest('[data-mode]');if(!b)return;MODE=b.dataset.mode;try{localStorage.setItem(KEY+'_mode',MODE)}catch(e){}render();showTable(true)});
-function step(n){if(RNG){const span=Math.round((RNG.b-RNG.a)/864e5)+1;const a=new Date(RNG.a),b=new Date(RNG.b);a.setDate(a.getDate()+span*n);b.setDate(b.getDate()+span*n);RNG={a,b};WK=sundayOf(a)}else{WK=new Date(WK);WK.setDate(WK.getDate()+7*n)}{const r=viewRange();Y=r.a.getFullYear();M=r.a.getMonth()}render()}
+function step(n){if(RNG){const span=Math.round((RNG.b-RNG.a)/864e5)+1;const a=new Date(RNG.a),b=new Date(RNG.b);a.setDate(a.getDate()+span*n);b.setDate(b.getDate()+span*n);RNG={a,b};WK=sundayOf(a)}else if(MODE==='duty'){const o=dutyYM();WK=sundayOf(new Date(o.y,o.m+n,15))}else{WK=new Date(WK);WK.setDate(WK.getDate()+7*n)}{const r=viewRange();Y=r.a.getFullYear();M=r.a.getMonth()}render()}
 $('prevM').onclick=()=>step(-1);
 $('nextM').onclick=()=>step(1);
 
@@ -2653,10 +2655,10 @@ function specDuty(sh){
 }
 function specDay(secId){
   const days=weekDays(),emps=empsSec(secId),sec=secById(secId);
-  const upto=days[0].m===days[days.length-1].m?days[days.length-1].s:null;
+  const upto=days[days.length-1].s,LD=days[days.length-1];
   return {plain:true,title:'أسماء منتسبي '+sec.name,
     heads:days.map(dd=>DAYS[dd.w]+'\n'+dateLbl(dd)),tail:['عدد الإجازات'],note:S.note,
-    rows:emps.map(e=>{const c=monthLeaves(e,days[0].y,days[0].m,upto);return {name:e.name,cells:days.map(dd=>cellInfo(S.rec[rk(dd.s,e.id)])),tail:[c?String(c):''],over:c>LEAVE_LIMIT}})};
+    rows:emps.map(e=>{const c=monthLeaves(e,LD.y,LD.m,upto);return {name:e.name,cells:days.map(dd=>cellInfo(S.rec[rk(dd.s,e.id)])),tail:[c?String(c):''],over:c>LEAVE_LIMIT}})};
 }
 function sheetHTML(sp,forWord){
   const bd='border:1px solid #222;';const F="font-family:'Simplified Arabic','Traditional Arabic',Arial,sans-serif;";
@@ -4157,6 +4159,8 @@ render();
     if(m&&m[1]!==CUR){const open=$('ov').classList.contains('show')||(typeof LT!=='undefined'&&LT&&!$('ltEditor').classList.contains('hide'));if(open){toast('يتوفر تحديث جديد — سيُطبَّق عند إغلاق النافذة');setTimeout(()=>{busy=false},20000);return}
       toast('جارٍ تحديث الأداة إلى النسخة '+m[1]);setTimeout(()=>location.reload(),900);return}}catch(e){}busy=false}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000);setTimeout(chk,4000)})();
+/* v351: إذا بقي التطبيق مفتوحاً وتغيّر اليوم (أو بدأ شهر جديد) يُعاد فتحه على تاريخ اليوم */
+(function(){const d0=today.toDateString();function chkDay(){if(document.hidden||new Date().toDateString()===d0)return;const open=$('ov').classList.contains('show')||$('sheet').classList.contains('show')||(typeof LT!=='undefined'&&LT&&!$('ltEditor').classList.contains('hide'));if(!open)location.reload()}document.addEventListener('visibilitychange',chkDay);setInterval(chkDay,60000)})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 /* v191 unit operation + maintenance */
 
