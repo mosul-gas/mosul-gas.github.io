@@ -2147,7 +2147,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 365 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 366 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3407,7 +3407,13 @@ const DIR_SECS=['الإدارة','الورشة','المختبر','السيطرة
 const DIR_SHIFTS=['','الوجبة الأولى','الوجبة الثانية','الوجبة الثالثة','الوجبة الرابعة'];
 const DIR_FONTS=['','Cairo','Arial','Tahoma','Times New Roman','Simplified Arabic','Traditional Arabic','Sakkal Majalla'];
 const DIR_COL=['','#0b1a2e','#b42318','#1a7f37','#1F4E9A','#7a3db8','#b45309'];
-let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=false;
+let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=false,DIROK=false;
+/* قفل بيانات الدليل برمز الدخول نفسه (v366) */
+async function dirCodeOk(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mawqif-salt-'+String(t||'').trim()));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')==='2a3b3915a8af21768064aa64489967cb5f579a6e08c4a974dfc25a12621949c4'}catch(e){return false}}
+function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" type="password" inputmode="text" autocomplete="off" placeholder="رمز الدخول" style="width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
+ const go=async()=>{const v=$('dpIn').value;if(!v)return;if(await dirCodeOk(v)){DIROK=DIRFULL=true;closeSheet();renderDir()}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
+ $('dpX').onclick=()=>closeSheet();$('dpGo').onclick=go;$('dpIn').onkeydown=e=>{if(e.key==='Enter')go()};
+ $('ov').classList.add('show');setTimeout(()=>{try{$('dpIn').focus()}catch(e){}},120)}
 const dirName=v=>v.sec||'بدون شعبة';
 const DL=(k,d)=>(S.dirLbl||{})[k]||d;
 function dirStyle(v){const t=v.st||{};return (t.f?'font-family:'+t.f+';':'')+(t.c?'color:'+t.c+';':'')+(t.z?'font-size:'+t.z+'px;':'')+(t.b?'font-weight:900;':'')+(t.u?'text-decoration:underline;':'')}
@@ -3415,7 +3421,7 @@ function showDir(on){
   if(on)document.body.classList.remove('tbl');
   $('viewLetters').classList.add('hide');$('viewSettings').classList.add('hide');$('viewDir').classList.toggle('hide',!on);$('viewMain').classList.toggle('hide',on);$('actionBar').classList.toggle('hide',on);
   document.querySelector('.monthbar').classList.toggle('hide',on);$('tabs').classList.toggle('hide',on);$('modeSeg').classList.toggle('hide',on);
-  if(on){DIRFULL=false;renderDir()}else render();window.scrollTo(0,0)}
+  if(on){DIRFULL=DIROK;renderDir();if(!DIROK)setTimeout(dirAsk,150)}else render();window.scrollTo(0,0)}
 const dirNorm=t=>String(t||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\s\-+().]+/g,' ').trim().toLowerCase();
 const dirIsShift=v=>!!(v.shift&&String(v.shift).trim());
 function renderDir(){
@@ -3592,7 +3598,7 @@ const dirLk=()=>{if(S.dirLock){toast('التعديل مقفل — افتحه م�
  ['pointerup','pointercancel','pointerleave'].forEach(n=>L.addEventListener(n,end));
  L.addEventListener('contextmenu',e=>{if(e.target.closest('tr[data-di]'))e.preventDefault()});
  L.addEventListener('click',e=>{if(Date.now()-(window.__dirLP||0)<900){e.stopPropagation();e.preventDefault()}},true)})();
-$('viewDir').addEventListener('click',e=>{if(e.target.closest('#dirFullB')){DIRFULL=!DIRFULL;renderDir();return}if(e.target.closest('#dirLockB')){S.dirLock=!S.dirLock;save();renderDir();toast(S.dirLock?'تم قفل التعديل':'تم فتح التعديل')}else if(e.target.closest('#dirColsB'))dirColsSheet()});
+$('viewDir').addEventListener('click',e=>{if(e.target.closest('#dirFullB')){if(DIRFULL){DIRFULL=DIROK=false;renderDir()}else dirAsk();return}if(e.target.closest('#dirLockB')){S.dirLock=!S.dirLock;save();renderDir();toast(S.dirLock?'تم قفل التعديل':'تم فتح التعديل')}else if(e.target.closest('#dirColsB'))dirColsSheet()});
 $('dirAdd').onclick=()=>{if(dirLk())return;S.dir=S.dir||[];const id='d'+Date.now();S.dir.push({id,name:'منتسب جديد',title:'',sec:DIRSEC==='بدون شعبة'?'':DIRSEC,shift:'',phone:'',status:'',addrCard:'',addrNow:'',mother:'',spouseAllow:'',st:{f:'',c:'',z:'',b:0,u:0}});save();renderDir();dirSheet(id)};
 $('dirImp').onclick=()=>{if(dirLk())return;$('dirFile').click()};
 const DIR_XH=[['name','الاسم'],['title','العنوان الوظيفي'],['sec','الشعبة'],['shift','الوجبة'],['status','الصفة'],['phone','رقم الهاتف'],['addrNow','السكن الحالي'],['addrCard','السكن حسب البطاقة'],['mother','اسم الأم']];
