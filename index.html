@@ -2142,12 +2142,22 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
   </div>
   <div class="card">
+    <h2 class="sec">🔐 الخزنة المشفّرة</h2>
+    <p class="hint">كل البيانات وصور المستمسكات تُشفَّر على جهازج بكلمة سر خاصة قبل الرفع، ومحد يكدر يقرأها بدونها. ارفعي من الموبايل ونزّلي على الحاسبة.</p>
+    <div class="hint" id="vaultInfo" style="background:#f6f8fb;border-radius:8px;padding:6px 8px;margin:4px 0 8px"></div>
+    <div class="row2" style="margin-top:0">
+      <button class="btn gh" type="button" id="vaultUp">⬆️ رفع مشفّر</button>
+      <button class="btn gh" type="button" id="vaultDown">⬇️ تنزيل للجهاز</button>
+    </div>
+    <button class="btn" type="button" id="vaultSet" style="width:100%;margin-top:8px">⚙ إعداد الخزنة</button>
+  </div>
+  <div class="card">
     <h2 class="sec">البصمة الذكية (تجريبي)</h2>
     <p class="hint">إظهار أو إخفاء أيقونة «البصمة الذكية» في الصفحة الرئيسية على هذا الجهاز فقط، ولا تتأثر أجهزة المنتسبين.</p>
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 366 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 367 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3866,6 +3876,69 @@ $('restoreFile').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const rd=
     if($('viewSettings').classList.contains('hide'))render();else showSettings(true);
   }catch(e){toast('الملف غير صالح')}};rd.readAsText(f);ev.target.value=''};
 
+/* ---------- الخزنة المشفّرة (v367): كل بيانات التطبيق + صور المستمسكات تُشفَّر AES-256-GCM على الجهاز ثم تُرفع إلى vault/data.bin ---------- */
+const VREPO='mosul-gas/mosul-gas.github.io',VPATH='vault/data.bin',VPW='mawqif_vpw',VTK='mawqif_ghtok',VAT='mawqif_vat';
+const vLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){return ''}};
+const vB64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+async function vKey(pw,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function vGz(u8,on){if(!window.CompressionStream||!window.DecompressionStream)return null;const s=new Blob([u8]).stream().pipeThrough(on?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function vEnc(obj,pw){let p=new TextEncoder().encode(JSON.stringify(obj)),z=0;const c=await vGz(p,1);if(c){p=c;z=1}
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await vKey(pw,salt);
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,p)),o=new Uint8Array(34+ct.length);o.set([77,71,86,49,z,0]);o.set(salt,6);o.set(iv,22);o.set(ct,34);return o}
+async function vDec(u8,pw){if(u8.length<50||u8[0]!==77||u8[1]!==71||u8[2]!==86||u8[3]!==49)throw new Error('fmt');
+ const k=await vKey(pw,u8.slice(6,22));let p;try{p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8.slice(22,34)},k,u8.slice(34)))}catch(e){throw new Error('pw')}
+ if(u8[4])p=await vGz(p,0);return JSON.parse(new TextDecoder().decode(p))}
+async function vImgs(){const d=await idDB();return new Promise((ok,no)=>{const st=d.transaction('i').objectStore('i'),o={};const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){o[c.key]=c.value;c.continue()}else ok(o)};q.onerror=()=>no(q.error)})}
+async function vGet(){const tk=vLS(VTK),u='https://api.github.com/repos/'+VREPO+'/contents/'+VPATH+'?ref=main&t='+Date.now();
+ let r;try{r=await fetch(u,{cache:'no-store',headers:Object.assign({Accept:'application/vnd.github.raw'},tk?{Authorization:'Bearer '+tk}:{})})}catch(e){}
+ if(!r||(!r.ok&&r.status!==404))try{r=await fetch('https://raw.githubusercontent.com/'+VREPO+'/main/'+VPATH+'?t='+Date.now(),{cache:'no-store'})}catch(e){throw new Error('net')}
+ if(r.status===404)throw new Error('none');if(!r.ok)throw new Error('net');return new Uint8Array(await r.arrayBuffer())}
+async function vPut(u8){const tk=vLS(VTK),u='https://api.github.com/repos/'+VREPO+'/contents/'+VPATH,h={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};
+ let sha,g;try{g=await fetch(u+'?ref=main&t='+Date.now(),{headers:h,cache:'no-store'})}catch(e){throw new Error('net')}
+ if(g.ok)sha=(await g.json()).sha;else if(g.status===401||g.status===403)throw new Error('auth');
+ const r=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'تحديث الخزنة المشفّرة',content:vB64(u8),sha,branch:'main'})});
+ if(!r.ok)throw new Error(r.status===401||r.status===403||r.status===404?'auth':'net')}
+const VERR={pw:'كلمة السر غير صحيحة',none:'الخزنة فارغة — ارفعي البيانات أولاً من الجهاز الأصلي',net:'تعذّر الاتصال — تأكدي من الإنترنت',auth:'مفتاح GitHub غير صالح أو منتهي — من «إعداد الخزنة» حطي مفتاح جديد',fmt:'ملف الخزنة تالف'};
+const vMsg=e=>VERR[e&&e.message]||'صار خطأ — حاولي مرة ثانية';
+const vWhen=t=>{const d=new Date(t);return isNaN(d)?'':d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function vInfo(){const b=$('vaultInfo');if(!b)return;const a=vLS(VAT);b.innerHTML=(vLS(VPW)?'🔐 كلمة السر محفوظة على هذا الجهاز':'⚠️ لم تُضبط كلمة السر بعد')+(vLS(VTK)?' — مفتاح الرفع موجود':'')+(a?'<br>آخر رفع/تنزيل: '+vWhen(+a):'')}
+function vSheet(html,bind){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔐 الخزنة المشفّرة</div><div class="edtop"><button class="xtop" type="button" id="vX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div class="vbox" style="padding:10px 4px">${html}</div>`;$('vX').onclick=()=>closeSheet();bind&&bind();$('ov').classList.add('show')}
+const VIN='width:100%;font-size:17px;padding:11px;border-radius:12px;border:2px solid #d4af37;margin:4px 0 8px;direction:ltr;text-align:center';
+const VTOKURL='https://github.com/settings/personal-access-tokens/new?name='+encodeURIComponent('رفع الخزنة')+'&description='+encodeURIComponent('رفع البيانات المشفرة لتطبيق المحطة')+'&target_name=mosul-gas&expires_in=366&contents=write';
+function vSetup(after){const hasPw=!!vLS(VPW);
+ vSheet(`<b>كلمة السر</b> (12 حرف أو رقم أو أكثر — نفسها على كل أجهزتج)
+ <input id="vP1" type="password" autocomplete="new-password" placeholder="${hasPw?'محفوظة — اكتبي جديدة للتغيير':'كلمة السر'}" style="${VIN}"><input id="vP2" type="password" autocomplete="new-password" placeholder="أعيدي كتابة كلمة السر" style="${VIN}">
+ <div style="background:#fff7e0;border:1px solid #d4af37;border-radius:10px;padding:8px;font-size:13px;margin-bottom:10px">إذا نسيتي كلمة السر محد يكدر يفك الخزنة. اكتبيها بمكان أمين.</div>
+ <b>مفتاح الرفع</b> (بالموبايل الأصلي بس)
+ <a class="btn" href="${VTOKURL}" target="_blank" rel="noopener" style="display:block;text-align:center;margin:6px 0">🔑 افتحي صفحة إنشاء المفتاح</a>
+ <div style="font-size:13px;line-height:1.8">بالصفحة: «Repository access» ← <b>Only select repositories</b> ← اختاري <b>mosul-gas.github.io</b> ← انزلي ودوسي <b>Generate token</b> ← انسخي المفتاح والصقيه هنا:</div>
+ <input id="vTk" type="password" autocomplete="off" placeholder="${vLS(VTK)?'المفتاح محفوظ':'github_pat_…'}" style="${VIN}">
+ <div id="vErr" style="color:#b42318;font-weight:700;text-align:center;min-height:20px"></div>
+ <button type="button" class="btn pri" id="vSave" style="width:100%">حفظ</button>
+ ${hasPw?'<button type="button" class="btn red" id="vForget" style="width:100%;margin-top:8px">مسح كلمة السر والمفتاح من هذا الجهاز</button>':''}`,()=>{
+  $('vSave').onclick=()=>{const a=$('vP1').value,b=$('vP2').value,t=$('vTk').value.trim(),er=$('vErr');
+   if(a||!hasPw){if(a.length<12){er.textContent='كلمة السر لازم 12 حرف أو رقم أو أكثر';return}if(a!==b){er.textContent='كلمتا السر غير متطابقتين';return}vLS(VPW,a)}
+   if(t){if(!/^(github_pat_|ghp_)/.test(t)){er.textContent='هذا مو مفتاح GitHub — لازم يبدي بـ github_pat_';return}vLS(VTK,t)}
+   closeSheet();vInfo();toast('تم الحفظ');after&&after()};
+  const f=$('vForget');if(f)f.onclick=()=>{if(!confirm('مسح كلمة السر ومفتاح الرفع من هذا الجهاز؟ (بياناتج تبقى)'))return;vLS(VPW,'');vLS(VTK,'');closeSheet();vInfo()}})}
+function vAskPw(next){vSheet(`<b>اكتبي كلمة سر الخزنة</b><input id="vP" type="password" autocomplete="current-password" style="${VIN}"><div id="vErr" style="color:#b42318;font-weight:700;text-align:center;min-height:20px"></div><button type="button" class="btn pri" id="vGo" style="width:100%">متابعة</button>`,()=>{
+  const go=()=>{const p=$('vP').value;if(!p)return;closeSheet();next(p)};$('vGo').onclick=go;$('vP').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('vP').focus()}catch(e){}},120)})}
+let vBusy=0;
+async function vaultUp(){if(vBusy)return;const pw=vLS(VPW);if(!pw||!vLS(VTK)){vSetup(vaultUp);return}
+ vBusy=1;toast('⏳ جاري التشفير…');try{let img={};try{img=await vImgs()}catch(e){}
+  const u8=await vEnc({kind:'mgvault',t:Date.now(),S,img},pw);toast('⏳ جاري الرفع المشفّر…');await vPut(u8);vLS(VAT,String(Date.now()));vInfo();toast('✅ تم الرفع المشفّر — '+Object.keys(img).length+' صورة')}
+ catch(e){toast('❌ '+vMsg(e));if(e&&e.message==='auth')vSetup()}finally{vBusy=0}}
+async function vaultDown(pw){if(vBusy)return;pw=pw||vLS(VPW);if(!pw){vAskPw(p=>vaultDown(p));return}
+ vBusy=1;toast('⏳ جاري التنزيل…');let d;try{d=await vDec(await vGet(),pw)}catch(e){vBusy=0;toast('❌ '+vMsg(e));if(e&&e.message==='pw'){vLS(VPW,'');vAskPw(p=>vaultDown(p))}return}
+ vBusy=0;if(!d||d.kind!=='mgvault'||!d.S||!d.S.emps){toast('❌ ملف الخزنة تالف');return}
+ const n=(d.S.emps||[]).length,m=(d.S.dir||[]).length;
+ if(!sure('نسخة الخزنة المرفوعة بتاريخ '+vWhen(d.t)+' ('+n+' اسم بالحضور، '+m+' بالدليل).\nستستبدل كل بيانات هذا الجهاز. متأكدة؟'))return;
+ const k0=gkey();S=normalize(d.S);fixNames(S);if(!S.gk&&k0)S.gk=k0;if(S.gk)gkPut(S.gk);save();
+ try{for(const k in (d.img||{}))await idPut(k,d.img[k])}catch(e){}
+ if(!vLS(VPW))vLS(VPW,pw);vLS(VAT,String(Date.now()));toast('✅ تم تنزيل البيانات');setTimeout(()=>location.reload(),900)}
+window.vaultDown=()=>vaultDown();
+$('vaultUp').onclick=()=>vaultUp();$('vaultDown').onclick=()=>vaultDown();$('vaultSet').onclick=()=>vSetup();vInfo();
+
 /* ---------- قراءة صور الموقف (Gemini) ---------- */
 const GKEY=KEY+'_gkey';
 function gkCookie(){try{const m=document.cookie.match(/(?:^|; )mgk=([^;]*)/);return m?decodeURIComponent(m[1]):''}catch(e){return ''}}
@@ -5458,7 +5531,7 @@ html body #viewSettings p:has(>.rcred){display:table;margin:10px auto 4px!import
  addEventListener('resize',()=>{document.querySelectorAll('.b3').forEach(e=>{e._b3s=null});go()});
  setInterval(go,1500);go();
  // v350: جهاز جديد بلا أسماء — زر استرجاع النسخة الاحتياطية
- try{if(window.__noNames){const nb=document.createElement('div');nb.id='noNames';nb.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;background:#0b2447;color:#fff;border:2px solid #d4af37;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px';nb.innerHTML='<span style="flex:1 1 200px">لا توجد أسماء منتسبين على هذا الجهاز. استرجع النسخة الاحتياطية لتظهر الأسماء.</span><button type="button" id="nbGo" class="btn pri" style="margin:0">استرجاع نسخة</button><button type="button" id="nbX" class="btn" style="margin:0" aria-label="إغلاق">✕</button>';document.body.appendChild(nb);document.getElementById('nbGo').onclick=()=>{nb.remove();const f=document.getElementById('restoreFile');if(f)f.click()};document.getElementById('nbX').onclick=()=>nb.remove()}}catch(e){}
+ try{if(window.__noNames){const nb=document.createElement('div');nb.id='noNames';nb.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;background:#0b2447;color:#fff;border:2px solid #d4af37;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px';nb.innerHTML='<span style="flex:1 1 200px">لا توجد أسماء منتسبين على هذا الجهاز. استرجع النسخة الاحتياطية لتظهر الأسماء.</span><button type="button" id="nbV" class="btn pri" style="margin:0">🔐 من الخزنة</button><button type="button" id="nbGo" class="btn" style="margin:0">استرجاع نسخة</button><button type="button" id="nbX" class="btn" style="margin:0" aria-label="إغلاق">✕</button>';document.body.appendChild(nb);document.getElementById('nbGo').onclick=()=>{nb.remove();const f=document.getElementById('restoreFile');if(f)f.click()};document.getElementById('nbX').onclick=()=>nb.remove();document.getElementById('nbV').onclick=()=>{nb.remove();window.vaultDown&&window.vaultDown()}}}catch(e){}
  // اسم المصممة بالشاشة الرئيسية
  const hg=document.getElementById('hGrid');if(hg&&!document.querySelector('.hcred')){const d=document.createElement('div');d.className='hcred';d.innerHTML='<small>إعداد وتصميم</small><span class="rcred">المهندسة ريم هيثم جمال</span>';hg.parentNode.insertBefore(d,hg.nextSibling)}
 })();
