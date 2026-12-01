@@ -2139,7 +2139,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 352 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 353 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -2374,6 +2374,18 @@ function fixNames(st){const n=t=>String(t||'').replace(/^\s*م\s*\.\s*|^\s*م\s+
 if(fixNames(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* v350: لا أسماء مدمجة بالكود العام — الأسماء تأتي من النسخة الاحتياطية على الجهاز */
 window.__noNames=!S.emps.length;
+/* v353: منع تكرار الأسماء — المنقول من المناوبين إلى شعبة صباحية يبقى بالشعبة فقط، وتنتقل تأشيراته معه */
+function empNN(t){return String(t||'').replace(/^\s*م\s*\./,'').replace(/[أإآ]/g,'ا').replace(/ة(?=\s|$)/g,'ه').replace(/ى(?=\s|$)/g,'ي').replace(/[\s.]+/g,' ').trim()}
+function dedupEmps(){let n=0;try{
+  S.emps.forEach(e=>{if(e.sec&&e.shift){delete e.shift;n++}});
+  const bySec={};S.emps.forEach(e=>{if(e.sec)bySec[empNN(e.name)]=e});
+  const drop=new Set();
+  S.emps.forEach(e=>{if(e.sec||!e.shift)return;const k=bySec[empNN(e.name)];if(!k||k===e)return;
+    Object.keys(S.rec).forEach(key=>{const i=key.indexOf('|');if(key.slice(i+1)!==e.id)return;const nk=key.slice(0,i)+'|'+k.id;if(!S.rec[nk])S.rec[nk]=S.rec[key];delete S.rec[key]});
+    drop.add(e.id)});
+  if(drop.size){S.emps=S.emps.filter(e=>!drop.has(e.id));n+=drop.size}
+  if(n)save()}catch(e){}return n}
+dedupEmps();
 /* v347–v349: ترحيلات الأسماء طُبِّقت على الأجهزة وأُزيلت من الكود العام في v350 */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -2661,19 +2673,19 @@ function specDay(secId){
     rows:emps.map(e=>{const c=monthLeaves(e,LD.y,LD.m,upto);return {name:e.name,cells:days.map(dd=>cellInfo(S.rec[rk(dd.s,e.id)])),tail:[c?String(c):''],over:c>LEAVE_LIMIT}})};
 }
 function sheetHTML(sp,forWord){
-  const bd='border:1px solid #222;';const F="font-family:'Simplified Arabic','Traditional Arabic',Arial,sans-serif;";
+  const bd='border:1px solid #'+G_LINE+';';const F="font-family:'Simplified Arabic','Traditional Arabic',Arial,sans-serif;";
   const dt=today.getFullYear()+'/'+pad(today.getMonth()+1)+'/'+pad(today.getDate());
   const n=sp.rows.length;const rp=n>16?'3px':n>12?'4px':'6px';const fs=n>16?'11pt':'12pt';
   let t=`<div class="psheet" style="${F}direction:rtl;${forWord?'':'page-break-after:always;'}">
   ${sp.plain?'':`<div style="text-align:right;font-weight:700;font-size:13pt;line-height:1.45">${esc(S.h1)}<br>${esc(S.h2)}<br>${esc(S.h3)}</div>`}
   <div style="text-align:center;font-weight:800;font-size:16pt;margin:2px 0 6px;text-decoration:underline">${esc(sp.title)}</div>
   <table style="width:100%;border-collapse:collapse;text-align:center;${F}">
-  <tr style="background:#8ec3ee"><th style="${bd}padding:4px;width:24px;font-size:11pt">ت</th><th style="${bd}padding:4px;width:30%;font-size:12pt">الاسم</th>`;
-  sp.heads.forEach(x=>t+=`<th style="${bd}padding:3px;font-size:11pt;white-space:nowrap">${esc(x).replace('\n','<br>')}</th>`);
+  <tr style="background:#${G_HEAD};color:#fff"><th style="${bd}padding:4px;width:24px;font-size:11pt">ت</th><th style="${bd}padding:4px;width:30%;font-size:12pt">الاسم</th>`;
+  sp.heads.forEach(x=>t+=`<th style="${bd}padding:3px;font-size:11pt;white-space:nowrap;background:#${G_DAY}">${esc(x).replace('\n','<br>')}</th>`);
   sp.tail.forEach(x=>t+=`<th style="${bd}padding:3px;font-size:10pt;width:${x.length>2?'52pt':'28pt'}">${esc(x)}</th>`);
   t+='</tr>';
   sp.rows.forEach((r,i)=>{
-    t+=`<tr style="background:${i%2?'#b9dcf3':'#e9f6fe'}"><td style="${bd}padding:${rp};font-size:11pt;font-weight:700">${i+1}</td><td style="${bd}padding:${rp} 6px;text-align:center;vertical-align:middle;white-space:nowrap;font-size:${fs};font-weight:800">${esc(r.name)}</td>`;
+    t+=`<tr style="background:#${i%2?G_ALT:G_ROW}"><td style="${bd}padding:${rp};font-size:11pt;font-weight:700">${i+1}</td><td style="${bd}padding:${rp} 6px;text-align:center;vertical-align:middle;white-space:nowrap;font-size:${fs};font-weight:800">${esc(r.name)}</td>`;
     r.cells.forEach(c=>t+=`<td style="${bd}padding:${rp};color:#${c.c==='1A7A3F'?'000000':c.c};font-size:${fs};font-weight:800;vertical-align:middle">${esc(c.t)}</td>`);
     r.tail.forEach(x=>t+=`<td style="${bd}padding:${rp};font-weight:800;font-size:12pt;${r.over?'color:#b30000;':''}">${esc(x)}</td>`);
     t+='</tr>';
@@ -2784,7 +2796,7 @@ function buildDocx(specs){
   const D=window.docx;const FONT='Simplified Arabic';
   const P=(text,o={})=>new D.Paragraph({bidirectional:false,alignment:o.al||D.AlignmentType.CENTER,spacing:{before:o.before||0,after:o.after||0,line:o.line||240},keepNext:!!o.keep,
     children:String(text).split('\n').map((ln,i)=>new D.TextRun({text:'\u202B'+ln+'\u202C',break:i?1:0,bold:o.b!==0,size:o.sz||24,color:o.c||'000000',font:{ascii:FONT,hAnsi:FONT,cs:FONT},rightToLeft:true,boldComplexScript:o.b!==0,sizeComplexScript:o.sz||24,underline:o.u?{}:undefined}))});
-  const B={style:D.BorderStyle.SINGLE,size:8,color:'222222'};const borders={top:B,bottom:B,left:B,right:B};
+  const B={style:D.BorderStyle.SINGLE,size:8,color:G_LINE};const borders={top:B,bottom:B,left:B,right:B};
   const cell=(text,o={})=>new D.TableCell({borders,verticalAlign:D.VerticalAlign.CENTER,shading:o.fill?{fill:o.fill,type:D.ShadingType.CLEAR,color:'auto'}:undefined,
     width:{size:o.w,type:D.WidthType.DXA},margins:{top:20,bottom:20,left:50,right:50},children:[P(text,{...o,al:D.AlignmentType.CENTER})]});
   const NB={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'};const nob={top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB};
@@ -2792,9 +2804,9 @@ function buildDocx(specs){
   const sections=specs.map(sp=>{
     const n=Math.max(sp.rows.length,1);const avail=(sp.plain?9300:7600)-(sp.note?500:0);const rh=Math.max(260,Math.min(1300,Math.floor(avail/n)));const fs=Math.max(18,Math.min(32,Math.floor(rh*0.06)));
     const total=15400,wNo=700,wName=4200,wT=sp.tail.length>1?560:1150,wDay=Math.floor((total-wNo-wName-sp.tail.length*wT)/Math.max(sp.heads.length,1));
-    const head=new D.TableRow({tableHeader:true,children:[cell('ت',{fill:D_HEAD,w:wNo,sz:22}),cell('الاسم',{fill:D_HEAD,w:wName,sz:24}),
-      ...sp.heads.map(x=>cell(x,{fill:D_HEAD,w:wDay,sz:21})),...sp.tail.map(x=>cell(x,{fill:D_HEAD,w:wT,sz:20}))]});
-    const rows=sp.rows.map((r,i)=>{const f=i%2?D_ALT:D_ROW;
+    const head=new D.TableRow({tableHeader:true,children:[cell('ت',{fill:G_HEAD,c:'FFFFFF',w:wNo,sz:22}),cell('الاسم',{fill:G_HEAD,c:'FFFFFF',w:wName,sz:24}),
+      ...sp.heads.map(x=>cell(x,{fill:G_DAY,c:'FFFFFF',w:wDay,sz:21})),...sp.tail.map(x=>cell(x,{fill:G_HEAD,c:'FFFFFF',w:wT,sz:20}))]});
+    const rows=sp.rows.map((r,i)=>{const f=i%2?G_ALT:G_ROW;
       return new D.TableRow({cantSplit:true,height:{value:rh,rule:D.HeightRule.EXACT},children:[cell(i+1,{fill:f,w:wNo,sz:22}),cell(r.name,{fill:f,w:wName,sz:fs+2}),
         ...r.cells.map(ci=>cell(ci.t,{fill:f,w:wDay,c:ci.c==='1A7A3F'?'000000':ci.c,sz:fs})),...r.tail.map(x=>cell(x,{fill:f,w:wT,sz:24,c:r.over?'B30000':'000000'}))]})});
     const sig=P(sigLines().join('\n'),{sz:24,before:200,al:D.AlignmentType.LEFT,line:260});
@@ -2829,11 +2841,11 @@ async function buildXlsx(specs){
     ws.addRow([]);
     const tr=ws.addRow([sp.title]);ws.mergeCells(tr.number,1,tr.number,nCols);tr.getCell(1).font={bold:true,size:15,underline:true,name:'Arial'};tr.getCell(1).alignment={readingOrder:'rtl',horizontal:'center'};
     const hr=ws.addRow(['ت','الاسم',...sp.heads,...sp.tail]);hr.height=34;
-    hr.eachCell(c=>{c.font={bold:true,name:'Arial',size:11};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+D_HEAD}};c.border=B;c.alignment={readingOrder:'rtl',horizontal:'center',vertical:'middle',wrapText:true}});
+    hr.eachCell((c,col)=>{c.font={bold:true,name:'Arial',size:11,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+(col>2&&col<=2+sp.heads.length?G_DAY:G_HEAD)}};c.border=B;c.alignment={readingOrder:'rtl',horizontal:'center',vertical:'middle',wrapText:true}});
     sp.rows.forEach((r,i)=>{
       const row=ws.addRow([i+1,r.name,...r.cells.map(c=>c.t),...r.tail]);row.height=24;
       row.eachCell({includeEmpty:true},(c,col)=>{c.border=B;c.alignment={readingOrder:'rtl',horizontal:'center',vertical:'middle',wrapText:true};c.font={name:'Arial',size:col===2?12:10,bold:col===2};
-        c.fill={type:'pattern',pattern:'solid',fgColor:{argb:i%2?'FF'+D_ALT:'FF'+D_ROW}};
+        c.fill={type:'pattern',pattern:'solid',fgColor:{argb:i%2?'FF'+G_ALT:'FF'+G_ROW}};
         if(col>2&&col<=2+r.cells.length){c.font={...c.font,color:{argb:'FF'+r.cells[col-3].c}}}
         if(col>2+r.cells.length&&r.over)c.font={...c.font,bold:true,color:{argb:'FFB30000'}}});
     });
@@ -2901,8 +2913,8 @@ function sheetCanvas(sp){
   const noteL=sp.note?wrapLines(x,'*'+sp.note,tw,10.5):[];const noteH=noteL.length*10.5*PT*1.35+(noteL.length?2*MM:0);
   const sigH=sp.plain?4*MM:4*12*PT*1.75+6*MM,hh=12*MM*Math.min(2,Math.max(.6,G.hh)),n=Math.max(sp.rows.length,1);
   const rh=Math.max(4.5*MM,Math.min(24*MM,(H-m-sigH-noteH-y-hh-2*MM)/n*Math.min(1,G.rh))),pt=Math.min(16,rh*0.5/PT);
-  y=drawRows(x,y,right,ws,[{cells:[{t:'ت',f:CV_HEAD,c:'#fff'},{t:'الاسم',f:CV_HEAD,c:'#fff'},...sp.heads.map(h=>({t:h,f:CV_DAY,c:'#000'})),...sp.tail.map(t=>({t,f:CV_HEAD,c:'#fff'}))],fill:CV_HEAD,h:hh,pt:11}]);
-  sp.rows.forEach((r,i)=>{y=drawRows(x,y,right,ws,[{cells:[{t:i+1},{t:r.name},...r.cells.map(ci=>({t:ci.t,c:'#'+(ci.c==='1A7A3F'?'000000':ci.c),f:(ci.c==='B30000'?'F6CFCF':ci.c==='B35F00'?'FFE98A':(ci.t?'FFFFFF':'FFFFFF'))})),...r.tail.map(t=>({t,c:r.over?'#B30000':'#000'}))],fill:i%2?D_ALT:D_ROW,h:rh,pt}])});
+  y=drawRows(x,y,right,ws,[{cells:[{t:'ت',f:G_HEAD,c:'#fff'},{t:'الاسم',f:G_HEAD,c:'#fff'},...sp.heads.map(h=>({t:h,f:G_DAY,c:'#fff'})),...sp.tail.map(t=>({t,f:G_HEAD,c:'#fff'}))],fill:G_HEAD,h:hh,pt:11}]);
+  sp.rows.forEach((r,i)=>{y=drawRows(x,y,right,ws,[{cells:[{t:i+1},{t:r.name},...r.cells.map(ci=>({t:ci.t,c:'#'+(ci.c==='1A7A3F'?'000000':ci.c),})),...r.tail.map(t=>({t,c:r.over?'#B30000':'#000'}))],fill:i%2?G_ALT:G_ROW,h:rh,pt}])});
   y+=2*MM;noteL.forEach(l=>{y+=10.5*PT*0.7;txt(x,l,W/2,y,'center',10.5);y+=10.5*PT*0.65});
   if(!sp.plain)drawSig(x,left,H-m,12);return c;
 }
@@ -2937,6 +2949,8 @@ function wordFrame(sp){const D=window.docx;const b={style:D.BorderStyle.DOUBLE,s
 function cvFrame(x,W,H){x.strokeStyle='#1F3864';x.lineWidth=0.7*MM;x.strokeRect(6*MM,6*MM,W-12*MM,H-12*MM);x.lineWidth=0.25*MM;x.strokeRect(7.4*MM,7.4*MM,W-14.8*MM,H-14.8*MM)}
 function setPage(css){let el=document.getElementById('pgStyle');if(!el){el=document.createElement('style');el.id='pgStyle';document.head.appendChild(el)}el.textContent=css?'@media print{@page{'+css+'}}':''}
 const D_HEAD='8EC3EE',D_ALT='B9DCF3',D_ROW='E9F6FE',CV_HEAD='2F7FD6',CV_DAY='FFE08A';
+/* v353: جداول التحضير الأسبوعي والشهري بالرمادي والأبيض */
+const G_HEAD='595959',G_DAY='8C8C8C',G_ALT='EDEDED',G_ROW='FFFFFF',G_LINE='7F7F7F';
 const GSV=()=>Object.assign({nw:1,cw:1,rh:1,hh:1},S.gs||{});
 const SEC_COLS=['BBD7FF','BFEBC9','FFD8A8','DCCBFF','FFC9D6','FFF0A0','B8EEF0'];
 function rowFill(r,i){return i%2?D_ALT:D_ROW}
@@ -3101,7 +3115,7 @@ $('empList').addEventListener('click',ev=>{
     if(sure('هل أنت متأكد من حذف «'+(e?e.name:'')+'» من القائمة؟')){S.emps=S.emps.filter(e=>e.id!==del.dataset.del);save();renderEmps();toast('تم الحذف')}
   }
 });
-$('addEmp').onclick=()=>{const v=$('newEmp').value.trim();if(!v){toast('اكتب الاسم أولاً');$('newEmp').focus();return}const e={id:'e'+(S.nextId++),name:v};setGroup(e,SET_SH);S.emps.push(e);$('newEmp').value='';save();renderEmps();toast('تمت الإضافة')};
+$('addEmp').onclick=()=>{const v=$('newEmp').value.trim();if(!v){toast('اكتب الاسم أولاً');$('newEmp').focus();return}{const ex=S.emps.find(x=>empNN(x.name)===empNN(v));if(ex){if(inGroup(ex,SET_SH)){toast('الاسم موجود بنفس القائمة');return}if(confirm('«'+ex.name+'» موجود '+(ex.sec?'بشعبة '+(secById(ex.sec).short||secById(ex.sec).name):'بالوجبة '+SHIFT[ex.shift])+'.\nنقله إلى هذه القائمة بدل تكراره؟')){setGroup(ex,SET_SH);$('newEmp').value='';save();renderEmps();toast('تم النقل بدون تكرار')}return}}const e={id:'e'+(S.nextId++),name:v};setGroup(e,SET_SH);S.emps.push(e);$('newEmp').value='';save();renderEmps();toast('تمت الإضافة')};
 
 /* ===== Official letters (كتب رسمية) ===== */
 const LT_TYPES=[
