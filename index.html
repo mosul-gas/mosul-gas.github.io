@@ -1973,14 +1973,41 @@ body .mnav2.on i i.ic3.icx,body .mnav.on i i.ic3.icx{color:#ffd86b!important}
 <script>window.__MOB=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);</script>
 <script>(function(){var s=document.getElementById('splash');if(!s)return;var d=false;function go(){if(d)return;d=true;s.classList.add('out');setTimeout(function(){s.remove()},800)}s.addEventListener('click',go);setTimeout(go,1800)})();</script>
 <div id="scOv" class="hide"><div class="scbar"><span id="scT">سكانر المستندات</span><button id="scLib" type="button">🖼️ من المكتبة</button><button id="scX" type="button"><span class="xb">✕</span><span>إغلاق</span></button></div><div id="scStage"><video id="scVid" playsinline muted autoplay></video><canvas id="scCv"></canvas></div><div class="scfoot" id="scFoot"></div><input type="file" id="scFile" accept="image/*" class="hide"><input type="file" id="scCap" accept="image/*" capture="environment" class="hide"></div>
-<div id="gate" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#0f2a5c,#1F3864 60%,#2c4f94);color:#fff;font-family:Cairo,Arial,sans-serif;direction:rtl;align-items:center;justify-content:center;text-align:center;padding:24px"><div style="max-width:330px;width:100%"><img src="logo-moe-t.png" alt="" style="width:92px;filter:drop-shadow(0 2px 6px #0006)"><div style="margin:14px 0 16px;font-size:14.5px;opacity:.9">أدخل رمز الدخول للمتابعة</div><input id="gateIn" type="password" inputmode="numeric" autocomplete="off" placeholder="رمز الدخول" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:0;font-size:20px;text-align:center;letter-spacing:6px"><div id="gateErr" style="min-height:22px;margin:8px 0;color:#ffd0d0;font-size:13px"></div><button id="gateBtn" style="width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;font-weight:800;background:#fff;color:#1F3864">دخول</button></div></div>
-<script>(function(){const H='2a3b3915a8af21768064aa64489967cb5f579a6e08c4a974dfc25a12621949c4',K='mawqif_gate';
-async function h(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mawqif-salt-'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-let ok=false;try{ok=localStorage.getItem(K)===H||(localStorage.getItem('mawqif_lock')!=='1'&&(()=>{try{const d=JSON.parse(localStorage.getItem('mawqif_v1')||'{}');return Object.keys(d.rec||{}).length>0}catch(e){return false}})());if(ok)localStorage.setItem(K,H)}catch(e){}
-if(ok)return;const g=document.getElementById('gate');g.style.display='flex';document.documentElement.style.overflow='hidden';
-const go=async()=>{const v=document.getElementById('gateIn').value.trim();let r=false;try{r=(await h(v))===H}catch(e){}
-if(r){try{localStorage.setItem(K,H);localStorage.removeItem('mawqif_lock')}catch(e){}g.remove();document.documentElement.style.overflow=''}else{document.getElementById('gateErr').textContent='الرمز غير صحيح';document.getElementById('gateIn').value=''}};
-document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').onkeydown=e=>{if(e.key==='Enter')go()}})();</script>
+<div id="gate" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#0f2a5c,#1F3864 60%,#2c4f94);color:#fff;font-family:Cairo,Arial,sans-serif;direction:rtl;align-items:center;justify-content:center;text-align:center;padding:24px"><div style="max-width:330px;width:100%"><img src="logo-moe-t.png" alt="" style="width:92px;filter:drop-shadow(0 2px 6px #0006)"><div id="gateMsg" style="margin:14px 0 16px;font-size:14.5px;opacity:.9">أدخل رمز الدخول للمتابعة</div><input id="gateIn" data-nomic type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمز الدخول" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:0;font-size:19px;text-align:center;direction:ltr"><input id="gateIn2" data-nomic type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="أعد كتابة الرمز" style="display:none;width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:0;font-size:19px;text-align:center;direction:ltr;margin-top:8px"><label style="display:block;margin-top:8px;font-size:13px;opacity:.85;cursor:pointer"><input type="checkbox" id="gateEye" style="vertical-align:middle"> إظهار الرمز</label><div id="gateErr" style="min-height:22px;margin:8px 0;color:#ffd0d0;font-size:13px"></div><button id="gateBtn" style="width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;font-weight:800;background:#fff;color:#1F3864">دخول</button></div></div>
+<script>/* رمز الدخول (v371): رمز طويل (10 خانات أو أكثر، حروف وأرقام) يُفحص بـ PBKDF2-SHA256 بـ 600 ألف دورة وملح عشوائي.
+   الرمز نفسه لا يُكتب بأي ملف. PUB = سطر «بصمة الرمز» الذي تولّده المالكة من الإعدادات ← رمز الدخول، وينسخ هنا قبل النشر.
+   PUB فارغ = الجهاز الجديد يطلب إنشاء رمز (للتجربة فقط؛ لا يُنشر على main وهو فارغ). */
+window.MGATE=(function(){
+const PUB='';
+const LK='mawqif_gatekey',K='mawqif_gate',FK='mawqif_gatefail',IT=600000;
+const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const norm=t=>String(t||'').normalize('NFC').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const valid=r=>/^p2\$\d{5,7}\$[A-Za-z0-9+/=]{20,}\$[A-Za-z0-9+/=]{40,}$/.test(r||'');
+function local(){try{const l=localStorage.getItem(LK);return valid(l)?l:''}catch(e){return ''}}
+function rec(){return local()||(valid(PUB)?PUB:'')}
+async function der(pw,salt,it){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(pw)),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},m,256))}
+function tag(){const r=rec();return r?'ok2:'+r.slice(-16):''}
+function wait(){try{const f=JSON.parse(localStorage.getItem(FK)||'{}');if(f.n>=5){const w=f.t+30000-Date.now();if(w>0)return Math.ceil(w/1000)}}catch(e){}return 0}
+function fail(bad){try{if(!bad){localStorage.removeItem(FK);return}const f=JSON.parse(localStorage.getItem(FK)||'{}');const n=f.n>=5?1:(f.n||0)+1;localStorage.setItem(FK,JSON.stringify({n,t:Date.now()}))}catch(e){}}
+async function check(pw){const r=rec();if(!r||!norm(pw))return false;const p=r.split('$');let d;try{d=await der(pw,ub(p[2]),+p[1])}catch(e){return false}const h=ub(p[3]);let x=d.length^h.length;for(let i=0;i<d.length&&i<h.length;i++)x|=d[i]^h[i];fail(x!==0);return x===0}
+function rule(pw){const t=norm(pw);if(t.length<10)return 'الرمز لازم يكون 10 خانات أو أكثر';if(!/\p{L}/u.test(t)||!/\d/.test(t))return 'لازم يكون بالرمز حروف وأرقام سوا';return ''}
+async function set(pw){const s=crypto.getRandomValues(new Uint8Array(16));const r='p2$'+IT+'$'+b64(s)+'$'+b64(await der(pw,s,IT));try{localStorage.setItem(LK,r);localStorage.setItem(K,'ok2:'+r.slice(-16));localStorage.removeItem('mawqif_lock');localStorage.removeItem(FK)}catch(e){}return r}
+return{rec,check,rule,set,tag,wait,K,hasPub:()=>valid(PUB),hasLocal:()=>!!local()};
+})();
+(function(){const G=window.MGATE,K=G.K,$g=id=>document.getElementById(id);let pass=false;
+try{const t=G.tag();pass=(!!t&&localStorage.getItem(K)===t)||(localStorage.getItem('mawqif_lock')!=='1'&&(()=>{try{const d=JSON.parse(localStorage.getItem('mawqif_v1')||'{}');return Object.keys(d.rec||{}).length>0}catch(e){return false}})());if(pass&&t)localStorage.setItem(K,t)}catch(e){}
+if(pass)return;const g=$g('gate');g.style.display='flex';document.documentElement.style.overflow='hidden';
+const setup=!G.rec();
+if(setup){$g('gateMsg').textContent='أنشئ رمز دخول جديد: 10 خانات أو أكثر، حروف وأرقام سوا';$g('gateIn').placeholder='الرمز الجديد';$g('gateIn2').style.display='';$g('gateBtn').textContent='حفظ الرمز والدخول'}
+$g('gateEye').onchange=e=>{const t=e.target.checked?'text':'password';$g('gateIn').type=t;$g('gateIn2').type=t};
+const done=()=>{g.remove();document.documentElement.style.overflow=''};let busy=false;
+const go=async()=>{if(busy)return;const e=$g('gateErr'),a=$g('gateIn').value;const w=G.wait();if(w){e.textContent='محاولات كثيرة، انتظر '+w+' ثانية';return}if(!a.trim())return;
+ busy=true;$g('gateBtn').disabled=true;e.textContent='جارٍ التحقق…';
+ try{if(setup){const r=G.rule(a);if(r){e.textContent=r;return}if(a!==$g('gateIn2').value){e.textContent='الرمزان غير متطابقين';return}await G.set(a);done();return}
+  if(await G.check(a)){try{localStorage.setItem(K,G.tag());localStorage.removeItem('mawqif_lock')}catch(_){}done()}else{e.textContent='الرمز غير صحيح';$g('gateIn').value=''}}
+ finally{busy=false;const b=$g('gateBtn');if(b)b.disabled=false}};
+$g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e.key==='Enter')go()}})();</script>
 
 <button type="button" id="fsBtn" class="fsbtn" aria-label="شاشة كاملة" title="شاشة كاملة (F11)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><header class="top">
   <div class="brand">
@@ -2179,6 +2206,12 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
   </div>
   <div class="card">
+    <h2 class="sec">🔑 رمز الدخول</h2>
+    <p class="hint">رمز فتح التطبيق وقفل بيانات دليل المنتسبين: 10 خانات أو أكثر، حروف وأرقام سوا، ولا يكون اسم أو تاريخ.</p>
+    <div class="hint" id="gcInfo" style="background:#f6f8fb;border-radius:8px;padding:6px 8px;margin:4px 0 8px"></div>
+    <button class="btn" type="button" id="gcSet" style="width:100%">تغيير رمز الدخول</button>
+  </div>
+  <div class="card">
     <h2 class="sec">🔐 الخزنة المشفّرة</h2>
     <p class="hint">كل البيانات وصور المستمسكات تُشفَّر على جهازج بكلمة سر خاصة قبل الرفع، ومحد يكدر يقرأها بدونها. ارفعي من الموبايل ونزّلي على الحاسبة.</p>
     <div class="hint" id="vaultInfo" style="background:#f6f8fb;border-radius:8px;padding:6px 8px;margin:4px 0 8px"></div>
@@ -2194,7 +2227,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 371 — 02/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 372 — 02/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3507,9 +3540,10 @@ const DIR_FONTS=['','Cairo','Arial','Tahoma','Times New Roman','Simplified Arabi
 const DIR_COL=['','#0b1a2e','#b42318','#1a7f37','#1F4E9A','#7a3db8','#b45309'];
 let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=false,DIROK=false;
 /* قفل بيانات الدليل برمز الدخول نفسه (v366) */
-async function dirCodeOk(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mawqif-salt-'+String(t||'').trim()));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')==='2a3b3915a8af21768064aa64489967cb5f579a6e08c4a974dfc25a12621949c4'}catch(e){return false}}
-function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" type="password" inputmode="text" autocomplete="off" placeholder="رمز الدخول" style="width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
- const go=async()=>{const v=$('dpIn').value;if(!v)return;if(await dirCodeOk(v)){DIROK=DIRFULL=true;closeSheet();renderDir()}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
+async function dirCodeOk(t){try{return !!window.MGATE&&await window.MGATE.check(t)}catch(e){return false}}
+function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" data-nomic type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمز الدخول" style="width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
+ if(!window.MGATE||!MGATE.rec()){$('dpErr').textContent='ما محدد رمز دخول بعد';$('dpGo').textContent='تحديد رمز الدخول';$('dpGo').onclick=()=>gcSetup();$('dpIn').style.display='none';$('ov').classList.add('show');return}
+ const go=async()=>{const v=$('dpIn').value;if(!v)return;const w=MGATE.wait();if(w){$('dpErr').textContent='محاولات كثيرة، انتظري '+w+' ثانية';return}$('dpErr').textContent='جارٍ التحقق…';if(await dirCodeOk(v)){DIROK=DIRFULL=true;closeSheet();renderDir()}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
  $('dpX').onclick=()=>closeSheet();$('dpGo').onclick=go;$('dpIn').onkeydown=e=>{if(e.key==='Enter')go()};
  $('ov').classList.add('show');setTimeout(()=>{try{$('dpIn').focus()}catch(e){}},120)}
 const dirName=v=>v.sec||'بدون شعبة';
@@ -4026,6 +4060,33 @@ async function vaultDown(pw){if(vBusy)return;pw=pw||vLS(VPW);if(!pw){vAskPw(p=>v
  if(!vLS(VPW))vLS(VPW,pw);vLS(VAT,String(Date.now()));toast('✅ تم تنزيل البيانات');setTimeout(()=>location.reload(),900)}
 window.vaultDown=()=>vaultDown();
 $('vaultUp').onclick=()=>vaultUp();$('vaultDown').onclick=()=>vaultDown();$('vaultSet').onclick=()=>vSetup();vInfo();
+
+/* ---------- رمز الدخول (v371): التغيير من الإعدادات، والرمز لا يُحفظ، فقط بصمته PBKDF2 ---------- */
+function gcInfo(){const G=window.MGATE,el=$('gcInfo');if(!G||!el)return;el.textContent=G.hasLocal()?'رمز خاص مفعّل على هذا الجهاز'+(G.hasPub()?'':' (بعده ما مفعّل على باقي الأجهزة)'):G.hasPub()?'رمز التطبيق العام مفعّل':'ما محدد رمز دخول بعد'}
+function gcSheet(html,bind){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔑 رمز الدخول</div><div class="edtop"><button class="xtop" type="button" id="gcX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:10px 4px">${html}</div>`;$('gcX').onclick=()=>closeSheet();bind&&bind();$('ov').classList.add('show')}
+function gcSetup(){const G=window.MGATE;if(!G)return;const has=!!G.rec();
+ gcSheet(`${has?`<b>الرمز الحالي</b><input id="gc0" data-nomic type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="${VIN}">`:''}
+ <b>الرمز الجديد</b> (10 خانات أو أكثر، حروف وأرقام سوا)
+ <input id="gc1" data-nomic type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" style="${VIN}"><input id="gc2" data-nomic type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="أعيدي كتابة الرمز الجديد" style="${VIN}">
+ <label style="display:block;font-size:13px;margin-bottom:8px"><input type="checkbox" id="gcEye"> إظهار الرمز</label>
+ <div style="background:#fff7e0;border:1px solid #d4af37;border-radius:10px;padding:8px;font-size:13px;margin-bottom:10px">لا تكتبين الرمز بأي محادثة أو رسالة. احفظيه بمكان أمين.</div>
+ <div id="gcErr" style="color:#b42318;font-weight:700;text-align:center;min-height:20px"></div>
+ <button type="button" class="btn pri" id="gcSave" style="width:100%">حفظ الرمز الجديد</button>`,()=>{
+  $('gcEye').onchange=e=>{['gc0','gc1','gc2'].forEach(k=>{const x=$(k);if(x)x.type=e.target.checked?'text':'password'})};
+  let busy=false;
+  $('gcSave').onclick=async()=>{if(busy)return;const er=$('gcErr'),a=$('gc1').value,b=$('gc2').value;
+   const w=G.wait();if(w){er.textContent='محاولات كثيرة، انتظري '+w+' ثانية';return}
+   const r=G.rule(a);if(r){er.textContent=r;return}if(a!==b){er.textContent='الرمزان الجديدان غير متطابقين';return}
+   busy=true;er.textContent='جارٍ الحفظ…';
+   try{if(has&&!(await G.check($('gc0').value))){er.textContent='الرمز الحالي غير صحيح';$('gc0').value='';return}
+    const line=await G.set(a);DIROK=DIRFULL=false;gcInfo();
+    gcSheet(`<div style="font-weight:800;color:#166534;text-align:center;margin-bottom:8px">✓ تم. الرمز الجديد يشتغل هسه على هذا الجهاز</div>
+     <div style="font-size:13.5px;line-height:1.8">حتى يشتغل على كل الأجهزة، انسخي هذا السطر وأرسليه لـ Claude. هذا السطر مو الرمز، وما ينطلع منه الرمز:</div>
+     <textarea id="gcLine" data-nomic readonly style="width:100%;height:92px;direction:ltr;font-size:12px;border:2px solid #d4af37;border-radius:10px;padding:8px;margin:6px 0">${line}</textarea>
+     <button type="button" class="btn pri" id="gcCopy" style="width:100%">📋 نسخ السطر</button>`,()=>{
+      $('gcCopy').onclick=async()=>{const t=$('gcLine');try{await navigator.clipboard.writeText(t.value);toast('تم النسخ')}catch(e){t.select();try{document.execCommand('copy');toast('تم النسخ')}catch(_){}}}})}
+   finally{busy=false}}})}
+$('gcSet').onclick=()=>gcSetup();gcInfo();
 
 /* ---------- قراءة صور الموقف (Gemini) ---------- */
 const GKEY=KEY+'_gkey';
