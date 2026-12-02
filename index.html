@@ -2194,7 +2194,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 370 — 02/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 371 — 02/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -5289,22 +5289,25 @@ function rDb(){const d=DDAY,list=emps().filter(inGrp),S2=list.map(e=>({e,s:statu
   $('thDay').onchange=e=>{DDAY=e.target.value||ymd(new Date());rDb()};$('thTd').onclick=()=>{DDAY=ymd(new Date());rDb()};
   bindChips(rDb);
   $('thImpGo').onclick=async()=>{const r=await importTxt($('thImp').value);const p=[];if(r.n)p.push(r.n+' تسجيل');if(r.l)p.push(r.l+' طلب إجازة');if(r.reg)p.push(r.reg+' موبايل اعتُمد');if(r.pend)p.push(r.pend+' موبايل جديد بانتظار موافقتك (الإعدادات)');
-    tst(p.length?'تمت إضافة '+p.join(' و')+(r.bad?' — '+r.bad+' رسالة مرفوضة':''):(r.bad?'الرسائل معدّلة أو غير صالحة — رُفضت':'لا توجد تسجيلات جديدة'));rDb()};
+    const lx=r.lvx?' — '+r.lvx+' رسالة موافقة/رفض إجازة لم تُعتمد (الموافقة من تبويب الإجازات فقط)':'';
+    tst(p.length?'تمت إضافة '+p.join(' و')+(r.bad?' — '+r.bad+' رسالة مرفوضة':'')+lx:(r.bad?'الرسائل معدّلة أو غير صالحة — رُفضت'+lx:(lx?lx.slice(3):'لا توجد تسجيلات جديدة')));rDb()};
   $('thBd').querySelectorAll('[data-man]').forEach(b=>b.onclick=()=>{const e=empBy(b.dataset.man);if(!e||!confirm('تسجيل '+e.name+' حاضراً يدوياً؟'))return;
     const t=prompt('وقت الدخول',st().start);if(!t||!/^\d{1,2}:\d{2}$/.test(t.trim()))return;
     st().recs.push({id:'r'+Date.now().toString(36),e:e.id,d,t:t.trim().padStart(5,'0'),ty:'in',dist:0,acc:0,site:'',src:'manual'});sv();rDb()});
   $('thSum').onclick=()=>{const L=k=>S2.filter(x=>x.s.k===k).map(x=>'• '+x.e.name+(k==='l'?' ('+x.s.in+')':k==='v'?' ('+x.s.lv.ty+')':'')).join('\n');
     waOpen(`📊 موقف الحضور — ${DAYS[new Date(d+'T12:00').getDay()]} ${dLbl(d)}${GRP!=='all'?' — '+GRP:''}\n✅ حاضر ${pres} من ${list.length} (${pc}%)\n⏰ متأخر ${c.l} | ❌ غائب ${c.a} | 🗓️ مجاز ${c.v}`+(c.l?'\n\nالمتأخرون:\n'+L('l'):'')+(c.a?'\n\nالغائبون:\n'+L('a'):'')+(c.v?'\n\nالمجازون:\n'+L('v'):''))}}
 function bindChips(f){$('thBd').querySelectorAll('.thchip').forEach(b=>b.onclick=()=>{GRP=b.dataset.g;f()})}
-async function importTxt(t){const T=st();let n=0,l=0,bad=0,reg=0,pend=0;T.keys=T.keys||{};T.pend=T.pend||[];T.devs=T.devs||{};
+async function importTxt(t){const T=st();let n=0,l=0,bad=0,reg=0,pend=0,lvx=0;T.keys=T.keys||{};T.pend=T.pend||[];T.devs=T.devs||{};
   String(t||'').replace(/#(TH1\|[^\s|]+\|(?:in|out)\|\d{8}\|\d{4}\|\d+\|\d+\|[^|\s]*)\|([0-9a-z]+)/g,(m,b,h)=>{if(sig(b)!==h){bad++;return m}
     const f=b.split('|'),d=f[3].slice(0,4)+'-'+f[3].slice(4,6)+'-'+f[3].slice(6),t2=f[4].slice(0,2)+':'+f[4].slice(2);
     if(!empBy(f[1])){bad++;return m}
     if(!T.recs.find(r=>r.e===f[1]&&r.d===d&&r.ty===f[2]&&r.t===t2)){T.recs.push({id:'r'+Date.now().toString(36)+n,e:f[1],d,t:t2,ty:f[2],dist:+f[5],acc:+f[6],site:f[7],src:'import'});n++}return m});
   String(t||'').replace(/#(THL\|[^|\s]+\|[^|\s]+\|\d\|\d{8}\|\d{8}\|[par])\|([0-9a-z]+)(?:\n([^\n#]*))?/g,(m,b,h,note)=>{if(sig(b)!==h){bad++;return m}
     const f=b.split('|'),D=x=>x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6);if(!empBy(f[2])){bad++;return m}
-    const ex=T.lv.find(x=>x.id===f[1]);if(ex){if(ex.st!==f[6]&&f[6]!=='p'){ex.st=f[6];l++}return m}
-    T.lv.push({id:f[1],e:f[2],ty:LVT[+f[3]]||LVT[0],from:D(f[4]),to:D(f[5]),st:f[6],note:(note||'').trim(),at:Date.now()});l++;return m});
+    /* v371: الموافقة والرفض تصير فقط من أزرار هذا التطبيق. رمز الرسالة مكشوف بالكود العام فأي أحد يگدر يكتب «موافق»،
+       لذلك كل رسالة إجازة مستوردة تُعامل كطلب جديد بانتظار الموافقة، ولا تغيّر حالة طلب موجود */
+    if(f[6]!=='p')lvx++;const ex=T.lv.find(x=>x.id===f[1]);if(ex)return m;
+    T.lv.push({id:f[1],e:f[2],ty:LVT[+f[3]]||LVT[0],from:D(f[4]),to:D(f[5]),st:'p',note:(note||'').trim(),at:Date.now(),src:'import'});l++;return m});
   String(t||'').replace(/#(TH2\|[^|\n]+\|(?:in|out)\|\d{8}\|\d{4}\|\d+\|\d+\|[^|\s]*)\|([0-9a-z]+)/g,(m,b,h)=>{if(sig(b)!==h){bad++;return m}
     const f=b.split('|'),e=empByName(f[1]);if(!e){bad++;return m}const d=f[3].slice(0,4)+'-'+f[3].slice(4,6)+'-'+f[3].slice(6),t2=f[4].slice(0,2)+':'+f[4].slice(2);
     if(!T.recs.find(r=>r.e===e.id&&r.d===d&&r.ty===f[2]&&r.t===t2)){T.recs.push({id:'r'+Date.now().toString(36)+n,e:e.id,d,t:t2,ty:f[2],dist:+f[5],acc:+f[6],site:f[7],src:'import'});n++}return m});
@@ -5316,7 +5319,7 @@ async function importTxt(t){const T=st();let n=0,l=0,bad=0,reg=0,pend=0;T.keys=T
     else{if(sig(payloadX(o))!==o.g){bad++;continue}if(key&&key.ok&&!fl.includes('nouv')&&!String(o.dv).startsWith('K'))fl.push('nouv')}
     if(String(o.dv).startsWith('K'))tr='k';else{const L=T.devs[o.dv]=T.devs[o.dv]||[];if(!L.includes(e.id))L.push(e.id);if(L.length>1)fl.push('share')}
     if(!T.recs.find(r=>r.e===e.id&&r.d===o.d&&r.ty===o.ty&&r.t===o.t)){T.recs.push({id:'x'+Date.now().toString(36)+n,e:e.id,d:o.d,t:o.t,ty:o.ty,rs:o.rs||'',dist:+o.di||0,acc:+o.ac||0,site:o.s||'',src:'import',tr,fl:[...new Set(fl)]});n++}}
-  if(n||l||reg||pend)sv();return {n,l,bad,reg,pend}}
+  if(n||l||reg||pend)sv();return {n,l,bad,reg,pend,lvx}}
 
 /* ===== الإجازات ===== */
 function lvDays(l,mon){let c=0;const a=new Date(l.from+'T12:00'),b=new Date(l.to+'T12:00');for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){if(mon&&ymd(d).slice(0,7)!==mon)continue;const w=d.getDay();if(w!==5&&w!==6)c++}return c}
