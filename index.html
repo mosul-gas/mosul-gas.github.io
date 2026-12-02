@@ -957,6 +957,23 @@ body.isfs .fsbtn svg path{d:path("M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5")}
 .ltvi{font-size:30px;line-height:1}
 .ltdir{display:inline-block;font-style:normal;font-weight:800;font-size:12px;padding:1px 8px;border-radius:9px;margin-inline-end:6px;background:#e3ebf7;color:#12315a}
 .ltdir.in{background:#dff3e8;color:#1b6b4a}
+.ltzseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e8eef7;border:2px solid #12315a;border-radius:12px;padding:3px;margin:2px 0 8px}
+.ltzseg button{min-height:38px;border:0;border-radius:9px;background:transparent;font-family:Cairo,inherit;font-weight:800;font-size:14px;color:#12315a;cursor:pointer}
+.ltzseg button em{font-style:normal;font-size:12px;opacity:.75}
+.ltzseg button.on{background:linear-gradient(160deg,#21468a,#0b2447);color:#fff;box-shadow:inset 0 0 0 1.5px #d4af37}
+.ltzact{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:6px;margin-bottom:8px}
+.ltzact button{min-height:42px;border-radius:12px;border:2px solid #d4af37;background:linear-gradient(160deg,#21468a,#0b2447);color:#fff;font-family:Cairo,inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #071a33;white-space:nowrap}
+.ltzact button:active{transform:translateY(2px);box-shadow:0 1px 0 #071a33}
+.ltzact button:disabled{opacity:.6}
+#ltzXl{background:linear-gradient(160deg,#2e7d4f,#14502f)}
+.ltzai{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#0b2447;color:#fff;font-size:13.5px;font-weight:700;margin-bottom:8px;border:1.5px solid #d4af37}
+.ltzai.hide{display:none}
+.ltzai span{flex:1}
+.ltzai button{border:1.5px solid #d4af37;background:transparent;color:#f3cf56;border-radius:8px;min-height:34px;padding:0 10px;font-family:inherit;font-weight:800;cursor:pointer}
+.ltzinfo{font-size:12.5px;color:#43546b;font-weight:700;margin:0 2px 2px}
+.ltzsn{margin:3px 0 0;font-size:12.5px;color:#43546b;line-height:1.6}
+#ltArchive mark{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
+.ltzmore{display:block;width:100%;min-height:42px;margin-top:8px;border-radius:12px;border:2px dashed #12315a;background:#fff;color:#12315a;font-family:inherit;font-weight:800;cursor:pointer}
 #lvT{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;min-height:150px}
 #ltArchCard .dsearch{margin-bottom:8px}
 #ltArchCard .dsearch #ltGo{border:0;background:transparent;color:#1F3864;padding:0;display:grid;place-items:center;width:30px;height:30px;cursor:pointer}
@@ -1980,7 +1997,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button class="hg" data-hg="mnt"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#12315a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(24 0) scale(-1 1)"><path d="m15 12-8.4 8.4a1.4 1.4 0 1 1-2-2L13 10"/><path d="m18 15 3-3"/><path d="m21 12-1.7-1.7a2 2 0 0 1-.6-1.4V7.5l-2.3-2.3a6 6 0 0 0-4.2-1.7L9 3.2l.9.8A6 6 0 0 1 12 8.4V10l2 2h1.2a2 2 0 0 1 1.4.6L18.5 14.5"/></g><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z" transform="translate(0 0)"/></svg><span class="hgt"><b>صيانة الوحدات</b><small>الأعمال والاستمارات</small></span></button>
     <button class="hg" data-hg="wf"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#12315a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="4.5" rx="1"/><rect x="2.5" y="17" width="6" height="4.5" rx="1"/><rect x="15.5" y="17" width="6" height="4.5" rx="1"/><path d="M12 7v4.5M5.5 17v-3h13v3M12 11.5v2.5"/></svg><span class="hgt"><b>سير العمل والصلاحيات</b><small>مجموعة ← شعبة ← قسم</small></span></button>
     <button class="hg" data-hg="l"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#12315a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6.5l4 1-3 12-4-1z"/></svg><span class="hgt"><b>الكتب الرسمية</b><small>صياغة الكتب وطباعتها</small></span></button>
-    <button class="hg" data-hg="ocr"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#12315a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="hgt"><b>قراءة المستندات</b><small>تصوير واستخراج النص</small></span></button>
+    <button class="hg" data-hg="ocr"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#12315a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="hgt"><b>الأرشيف الذكي</b><small>أرشفة وسكانر وبحث ذكي</small></span></button>
     <button class="hg" data-hg="acad"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#12315a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.8"/><path d="M22 9v6"/></svg><span class="hgt"><b>الأكاديمية</b><small>المنهاج التدريبي</small></span></button>
     <button class="hg" data-hg="stats"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#12315a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="hgt"><b>الإحصائيات والتقارير</b><small>تقرير شهري للمدير</small></span></button>
     <button class="hg" data-hg="lad"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#12315a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><path d="M17 4h4v4"/></svg><span class="hgt"><b>التدرج الوظيفي</b><small>درجات المهندس وسنواتها</small></span></button>
@@ -1996,7 +2013,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
   <div class="card" id="statsCard">
     <div class="stats" id="stats"></div>
   </div>
-  <button class="btn" id="btnOcr"><span class="cam">📷</span><span>قراءة المستندات</span></button>
+  <button class="btn" id="btnOcr"><span class="cam">📷</span><span>الأرشيف الذكي</span></button>
   <input type="file" id="ocrFile" accept="image/*" multiple class="hide">
   <p class="hint" id="mainHint">اضغط على أي خانة لتأشير الحالة. يؤشّر زر «حضور الجميع» أسفل اليوم بقية المنتسبين حاضرين دفعةً واحدة، ثم تُعدَّل حالات الغياب والإجازة فقط.</p>
   <div class="dwbar" id="dwBar"><button type="button" id="dwPrev">‹ الأيام السابقة</button><b id="dwLbl"></b><button type="button" id="dwNext">الأيام التالية ›</button><button type="button" id="dwSz"></button><button type="button" id="dwCal" class="no3d">📅 التقويم</button></div>
@@ -2028,7 +2045,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
 <button class="ditem" data-go="day"><i class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></i><span class="dt">الدوام الصباحي</span><em>‹</em></button>
 <div class="dsep">المستندات</div>
 <button class="ditem" id="btnLetters"><i class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6.5l4 1-3 12-4-1z"/></svg></i><span class="dt">الكتب الرسمية والأرشيف</span><em>‹</em></button>
-<button class="ditem" data-go="ocr"><i class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span class="dt">قراءة المستندات</span><em>‹</em></button>
+<button class="ditem" data-go="ocr"><i class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span class="dt">الأرشيف الذكي</span><em>‹</em></button>
 <div class="dsep">المحطة</div>
 <button class="ditem" data-go="units"><i class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z"/></svg></i><span class="dt">تشغيل الوحدات</span><em>‹</em></button>
 <button class="ditem" data-go="mnt"><i class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(24 0) scale(-1 1)"><path d="m15 12-8.4 8.4a1.4 1.4 0 1 1-2-2L13 10"/><path d="m18 15 3-3"/><path d="m21 12-1.7-1.7a2 2 0 0 1-.6-1.4V7.5l-2.3-2.3a6 6 0 0 0-4.2-1.7L9 3.2l.9.8A6 6 0 0 1 12 8.4V10l2 2h1.2a2 2 0 0 1 1.4.6L18.5 14.5"/></g><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z" transform="translate(0 0)"/></svg></i><span class="dt">صيانة الوحدات</span><em>‹</em></button>
@@ -2057,8 +2074,12 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
   </div>
   <div class="card hide" id="ltEditor"></div>
   <div class="card" id="ltArchCard">
-    <div class="ltah">🕘 آخر الكتب</div>
-    <div class="dsearch"><button id="ltGo" type="button" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><input id="ltSearch" type="search" autocomplete="off" placeholder="ابحث بالموضوع أو الجهة…"></div>
+    <div class="ltah">🗂️ سجل الأرشفة الذكي</div>
+    <div class="dsearch"><button id="ltGo" type="button" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><input id="ltSearch" type="search" autocomplete="off" placeholder="ابحث بالرقم أو الجهة أو الموضوع أو أي كلمة…"></div>
+    <div class="ltzseg" id="ltzSeg"><button type="button" class="no3d on" data-f="all">الكل <em></em></button><button type="button" class="no3d" data-f="out">صادر <em></em></button><button type="button" class="no3d" data-f="in">وارد <em></em></button></div>
+    <div class="ltzact"><button type="button" class="no3d" id="ltzAi">✨ اسأل الذكاء</button><button type="button" class="no3d" id="ltzCam">📷 صوّر كتاب</button><button type="button" class="no3d" id="ltzXl">📊 Excel</button></div><input type="file" id="ltzCamF" accept="image/*,application/pdf" class="hide">
+    <div id="ltzAiBar" class="ltzai hide"></div>
+    <div id="ltzInfo" class="ltzinfo"></div>
     <div id="ltArchive"></div>
   </div>
   <div class="card hide" style="display:none">
@@ -2157,7 +2178,7 @@ document.getElementById('gateBtn').onclick=go;document.getElementById('gateIn').
     <button type="button" class="btn pri" style="width:100%" id="thTgl">إظهار البصمة الذكية على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 367 — 01/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 368 — 02/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3263,11 +3284,50 @@ function ltEdit(){const E=$('ltEditor');E.classList.remove('hide');
     buildLetterDocx(LT).then(b=>{download((LT.subj||LT.type).replace(/[\\/:*?"<>|]/g,'-')+' '+today.getDate()+'-'+(today.getMonth()+1)+'.docx',b);toast('تم تنزيل الكتاب وحفظه في الأرشيف')}).catch(e=>toast('خطأ: '+e.message))};
   E.scrollIntoView({behavior:'smooth'});
 }
-function ltArchive(){const q=($('ltSearch').value||'').trim();const L=(S.letters||[]).filter(x=>!q||(x.subj+' '+x.to+' '+x.type+' '+x.body+' '+(x.no||'')+' '+(x.inNo||'')).includes(q));
-  $('ltArchive').innerHTML=L.length?L.map(x=>{const d=new Date(x.saved||x.created);return `<div class="ltar">
-   <div class="ltat"><b>${x.dir?`<i class="ltdir ${x.dir}">${x.dir==='in'?'وارد':'صادر'}${x.no?' '+x.no:''}</i>`:''}${esc(x.subj||x.type)}</b><div>${x.inNo?'عدد '+esc(x.inNo)+(x.inDate?' في '+esc(x.inDate):'')+' · ':''}${esc(x.type)} · ${esc(x.to)} · ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}</div></div>
-   <div class="ltab"><button type="button" class="o" data-lo="${x.id}">فتح</button><button type="button" class="c" data-lc="${x.id}">تكرار</button><button type="button" class="d" data-ld="${x.id}">🗑 حذف</button></div></div>`}).join(''):'<div class="hint">لا توجد كتب حديثة بعد.</div>';
+/* ===== سجل الأرشفة الذكي (v368) ===== */
+function ltzS(){return window.__ltz||(window.__ltz={f:'all',ai:null,lim:40})}
+const LTZD='٠١٢٣٤٥٦٧٨٩',LTZP='۰۱۲۳۴۵۶۷۸۹',LTZC={'ا':'[اأإآٱ]','ه':'[هة]','ي':'[يىئ]','و':'[وؤ]'};
+function ltzN(v){return String(v==null?'':v).replace(/[٠-٩]/g,d=>LTZD.indexOf(d)).replace(/[۰-۹]/g,d=>LTZP.indexOf(d)).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase()}
+function ltzL1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
+function ltzOk(t,h,w){return h.includes(t)||(t.length>=4&&w.some(v=>ltzL1(t,v)||(v.length>t.length&&(ltzL1(t,v.slice(0,t.length))||ltzL1(t,v.slice(0,t.length+1))))))}
+function ltzRe(T){if(!T.length)return null;return new RegExp(T.map(t=>[...t].map(c=>/\d/.test(c)?'['+c+LTZD[c]+LTZP[c]+']':(LTZC[c]||c.replace(/[.*+?^${}()|[\]\\\/-]/g,'\\$&'))).join('[\\u064B-\\u065F\\u0670\\u0640]*')).join('|'),'gi')}
+function ltzHl(t,re){t=String(t==null?'':t);if(!re)return esc(t);re.lastIndex=0;let o='',last=0,m;while((m=re.exec(t))){if(!m[0]){re.lastIndex++;continue}o+=esc(t.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length}return o+esc(t.slice(last))}
+const ltzT=x=>x.saved||x.created||0,ltzDir=x=>x.dir==='in'||x.dir==='out'?x.dir:'',ltzDt=x=>{const d=new Date(ltzT(x));return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+function ltArchive(){const Z=ltzS(),q=(($('ltSearch')||{}).value||'').trim(),A=S.letters||[];
+  const cnt={all:A.length,out:0,in:0};A.forEach(x=>{const d=ltzDir(x);if(d)cnt[d]++});
+  document.querySelectorAll('#ltzSeg [data-f]').forEach(b=>{b.classList.toggle('on',b.dataset.f===Z.f);const e=b.querySelector('em');if(e)e.textContent='('+cnt[b.dataset.f]+')'});
+  const T=Z.ai?[]:ltzN(q).split(/\s+/).filter(Boolean),re=ltzRe(T);
+  let L=A.filter(x=>(Z.f==='all'||ltzDir(x)===Z.f)&&(!Z.ai||Z.ai.set.has(x.id)));
+  if(T.length)L=L.filter(x=>{const h=ltzN([x.subj,x.to,x.type,x.body,x.no,x.inNo,x.inDate,x.voice,ltzDt(x),x.dir==='in'?'وارد':x.dir==='out'?'صادر':''].join(' ')),w=[...new Set(h.split(/[\s،,.:;\/\-()«»"'!؟?]+/).filter(v=>v.length>=3))];return T.every(t=>ltzOk(t,h,w))});
+  if(Z.ai)L.sort((a,b)=>Z.ai.ids.indexOf(a.id)-Z.ai.ids.indexOf(b.id));else L=L.slice().sort((a,b)=>ltzT(b)-ltzT(a));
+  const inf=$('ltzInfo');if(inf)inf.textContent=!A.length?'':L.length===A.length?A.length+' كتاب بالأرشيف':L.length+' من '+A.length+' كتاب';
+  const sn=x=>{const b=String(x.body||'').replace(/\s+/g,' ').trim();if(!b)return'';let v=b;if(re){re.lastIndex=0;const m=re.exec(b);if(m&&m.index>70)v='… '+b.slice(m.index-40)}return v.length>150?v.slice(0,150)+'…':v};
+  $('ltArchive').innerHTML=L.length?L.slice(0,Z.lim).map(x=>{const n=sn(x);return `<div class="ltar">
+   <div class="ltat"><b>${x.dir?`<i class="ltdir ${x.dir}">${x.dir==='in'?'وارد':'صادر'}${x.no?' '+ltzHl(x.no,re):''}</i>`:''}${ltzHl(x.subj||x.type||'',re)}</b><div>${x.inNo?'عدد '+ltzHl(x.inNo,re)+(x.inDate?' في '+ltzHl(x.inDate,re):'')+' · ':''}${esc(x.type||'')} · ${ltzHl(x.to||'',re)} · ${ltzHl(ltzDt(x),re)}</div>${n?`<p class="ltzsn">${ltzHl(n,re)}</p>`:''}</div>
+   <div class="ltab"><button type="button" class="o" data-lo="${esc(x.id)}">فتح</button><button type="button" class="c" data-lc="${esc(x.id)}">تكرار</button><button type="button" class="d" data-ld="${esc(x.id)}">🗑 حذف</button></div></div>`}).join('')+(L.length>Z.lim?`<button type="button" class="ltzmore" id="ltzMore">عرض المزيد (${L.length-Z.lim})</button>`:'')
+   :`<div class="hint">${!A.length?'لا توجد كتب بالأرشيف بعد.':Z.ai?'ما لقى الذكاء كتاب يطابق طلبك.':'لا يوجد كتاب يطابق البحث — جرّب كلمة ثانية أو «اسأل الذكاء».'}</div>`;
 }
+function ltzBar(){const Z=ltzS(),bar=$('ltzAiBar');if(!bar)return;if(!Z.ai){bar.classList.add('hide');bar.innerHTML='';return}bar.classList.remove('hide');
+  bar.innerHTML=`<span>✨ «${esc(Z.ai.q)}»: ${esc(Z.ai.note||'')} (${Z.ai.ids.length})</span><button type="button" id="ltzOff">رجوع</button>`;$('ltzOff').onclick=()=>{Z.ai=null;ltzBar();ltArchive()}}
+async function ltzAsk(){const Z=ltzS(),q=($('ltSearch').value||'').trim(),A=S.letters||[];
+  if(!q){toast('اكتبي طلبك بمربع البحث، مثل: كتب الشؤون الإدارية عن الإجازات الشهر الماضي');$('ltSearch').focus();return}
+  if(!gkey()){toast('للبحث الذكي أضيفي مفتاح Gemini من الإعدادات ← قراءة المستندات');return}
+  if(!A.length){toast('الأرشيف فارغ');return}
+  const b=$('ltzAi'),bar=$('ltzAiBar');b.disabled=true;bar.classList.remove('hide');bar.innerHTML='<span>⏳ يفكّر الذكاء بطلبك…</span>';
+  const list=A.slice().sort((x,y)=>ltzT(y)-ltzT(x)).slice(0,300).map(x=>({id:x.id,t:x.dir==='in'?'وارد':x.dir==='out'?'صادر':(x.type||''),n:x.no||'',a:x.inNo||'',d:x.inDate||ltzDt(x),p:x.to||'',s:x.subj||x.type||'',m:String(x.body||'').replace(/\s+/g,' ').slice(0,140)}));
+  const prompt='أنت موظف أرشيف في قسم السيطرة الذاتية بمحطة كهرباء الموصل الغازية. هذا أرشيف الكتب الرسمية بصيغة JSON: t=صادر أو وارد، n=التسلسل، a=عدد الكتاب، d=التاريخ يوم/شهر/سنة، p=الجهة، s=الموضوع، m=مقتطف من النص. تاريخ اليوم '+ltzDt({saved:Date.now()})+'.\n\nالطلب: «'+q+'»\n\nافهم المعنى وليس الكلمات فقط (المرادفات، اللهجة العراقية، الأشهر، «الشهر الماضي»). أعد JSON فقط بهذا الشكل: {"ids":["..."],"note":"جملة عربية قصيرة تشرح ما وجدته"}. ids معرّفات الكتب المطابقة من الأكثر صلة إلى الأقل، 30 كحد أقصى، وفارغة إذا لا يوجد.\n\nالأرشيف:\n'+JSON.stringify(list);
+  try{const j=qJson(await aiCall([{text:prompt}]));const has=new Set(A.map(x=>x.id));const ids=[...new Set((Array.isArray(j&&j.ids)?j.ids:[]).map(String))].filter(i=>has.has(i)).slice(0,50);
+    Z.ai={ids,set:new Set(ids),q,note:String(j&&j.note||'').slice(0,240)};Z.lim=40;ltzBar();ltArchive()}
+  catch(e){bar.classList.add('hide');toast(/503|429|demand|UNAVAILABLE/i.test(String(e&&e.message))?'خوادم Google مزدحمة — أعيدي المحاولة':'تعذّر البحث الذكي — أعيدي المحاولة')}
+  finally{b.disabled=false}}
+async function ltzXl(){const A=S.letters||[];if(!A.length){toast('الأرشيف فارغ');return}if(!window.ExcelJS){toast('مكتبة Excel لم تُحمَّل — حدّثي الصفحة');return}
+  try{const L=A.slice().sort((a,b)=>ltzT(a)-ltzT(b)),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('سجل الكتب',{views:[{rightToLeft:true,state:'frozen',ySplit:1}]});
+  ws.columns=[{header:'ت',width:6},{header:'النوع',width:9},{header:'التسلسل',width:12},{header:'العدد',width:12},{header:'التاريخ',width:13},{header:'الجهة',width:34},{header:'الموضوع',width:34},{header:'الخلاصة',width:60}];
+  L.forEach((x,i)=>ws.addRow([i+1,x.dir==='in'?'وارد':x.dir==='out'?'صادر':(x.type||''),x.no||'',x.inNo||'',x.inDate||ltzDt(x),x.to||'',x.subj||x.type||'',String(x.body||'').replace(/\s+/g,' ').slice(0,1500)]));
+  ws.eachRow((r,n)=>{r.eachCell(c=>{c.border={top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}};c.alignment=n>1?{vertical:'top',horizontal:'right',wrapText:true}:{vertical:'middle',horizontal:'center'}})});
+  const h=ws.getRow(1);h.height=24;h.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12315A'}}});
+  const buf=await wb.xlsx.writeBuffer();download('سجل الكتب الرسمية '+ltzDt({saved:Date.now()}).replace(/\//g,'-')+'.xlsx',new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));toast('تم تنزيل سجل الكتب Excel')}
+  catch(e){toast('تعذّر إنشاء ملف Excel')}}
 $('ltArchive').onclick=e=>{const b=e.target.closest('button');if(!b)return;const L=S.letters||[];
   if(b.dataset.lo){LT={...L.find(x=>x.id===b.dataset.lo)};ltEdit()}
   else if(b.dataset.lc){LT={...L.find(x=>x.id===b.dataset.lc),id:'L'+Date.now(),created:Date.now()};ltEdit();toast('نسخة جديدة — عدّلها ثم اطبعها')}
@@ -3330,7 +3390,8 @@ function ltAddRows(a){S.letters=S.letters||[];let add=0,dup=0;const now=Date.now
   S.letters.push({id:'L'+now+'_'+r+'_'+Math.random().toString(36).slice(2,5),dir,type:dir==='in'?'وارد':'صادر',imp:1,inNo:g('no'),inDate:g('date'),to:g('to'),subj:g('subj'),body:g('body'),names:[],namesLbl:'الأسماء',close:'مع التقدير.',created:now,saved:now});add++});
  return[add,dup]}
 $('ltImpB').onclick=()=>$('ltImpF').click();
-$('ltImpF').onchange=async ev=>{const F=[...ev.target.files];ev.target.value='';if(!F.length)return;let A=0,Dp=0,bad=[];
+$('ltImpF').onchange=ev=>{const F=[...ev.target.files];ev.target.value='';ltImport(F)};
+async function ltImport(F){if(!F||!F.length)return;let A=0,Dp=0,bad=[];
  for(let k=0;k<F.length;k++){const f=F[k];toast('⏳ جاري قراءة '+(F.length>1?(k+1)+' من '+F.length+': ':'')+f.name);
   try{const D=await readAnyDoc(f);let a=tableObjs(D.tables,ltXKey,v=>v.includes('subj')||(v.includes('to')&&v.includes('no')));
    if(!a.length){if(!gkey()&&D.text&&D.text.trim())a=[{subj:f.name.replace(/\.[^.]+$/,''),body:D.text.trim().slice(0,4000)}];else a=await aiRows(D,LT_AI)}
@@ -3368,7 +3429,7 @@ async function lvSave(dir,btn){lvStop();const t=($('lvT').value||'').trim();if(!
  toast((IN?'📥 سُجّل الوارد':'📤 سُجّل الصادر')+' بالتسلسل '+no);
  if(!IN){LT={...x};ltEdit()}else{const a=$('ltArchCard');if(a)a.scrollIntoView({behavior:'smooth'})}}
 document.querySelector('#viewLetters .ltvoice').onclick=e=>{const b=e.target.closest('[data-lv]');if(b)lvOpen(b.dataset.lv)};
-$('ltSearch').oninput=ltArchive;$('ltGo').onclick=()=>{$('ltSearch').blur();ltArchive()};$('ltSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ltGo').click()}});
+$('ltSearch').oninput=()=>{const Z=ltzS();if(Z.ai){Z.ai=null;ltzBar()}Z.lim=40;ltArchive()};$('ltArchive').addEventListener('click',e=>{if(e.target.closest('#ltzMore')){ltzS().lim+=40;ltArchive()}});$('ltzSeg').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const Z=ltzS();Z.f=b.dataset.f;Z.lim=40;ltArchive()};$('ltzAi').onclick=ltzAsk;$('ltzXl').onclick=ltzXl;$('ltzCam').onclick=()=>{if(!gkey()){toast('لقراءة صورة الكتاب أضيفي مفتاح Gemini من الإعدادات ← قراءة المستندات');return}$('ltzCamF').click()};$('ltzCamF').onchange=ev=>{const F=[...ev.target.files];ev.target.value='';ltImport(F)};$('ltGo').onclick=()=>{$('ltSearch').blur();ltArchive()};$('ltSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ltGo').click()}});
 const LT_FOLD=[['الدوام والبصمة','📁',['stay','att','start','duty','exit']],['الإجازات والانفكاك والاستدعاء','📁',['leave','release','join','call']],['المواد والمشتريات','📁',['buy','draw','consume']],['المخاطبات والتعاميم','📁',['reply','circ','committee']],['الأعمال والتقارير','📁',['work','report']]];let LTF={};
 const LTI={doc:'M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 15.5h5',cal:'M5 5h14v15H5zM5 9.5h14M9 3v4M15 3v4',check:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.2l2.8 2.8L16 9.5',play:'M5 12h10M11 7l5 5-5 5M19 4v16',brief:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',exit:'M10 4H5v16h5M14 8l5 4-5 4M19 12H9',unlink:'M9 15l6-6M7 11l-2 2a3.5 3.5 0 0 0 5 5l2-2M17 13l2-2a3.5 3.5 0 0 0-5-5l-2 2',userplus:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M18 8v6M15 11h6',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',cart:'M3 4h3l2.5 11h9L20 8H7M10 20h.01M17 20h.01',box:'M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5 12 12l9-4.5M12 12v9',reply:'M10 7 4 12l6 5M4 12h9a7 7 0 0 1 7 7',mega:'M4 10v4h3l8 4V6L7 10zM18 9a4 4 0 0 1 0 6',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c0-3 2.7-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5.5M18 14c1.8.6 3 2.1 3 4',wrench:'M15 4.5a4.5 4.5 0 0 0-4.2 6L4.4 16.9a2.1 2.1 0 0 0 3 3l6.4-6.4a4.5 4.5 0 0 0 6-4.2l-2.8 2.8-2.6-.6-.6-2.6L16.6 6A4.5 4.5 0 0 0 15 4.5z',chart:'M5 20V10M11 20V4M17 20v-7M3 20h18',pen:'M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19zM14 7l3 3'};
 const LTM={stay:'cal',att:'check',start:'play',duty:'brief',exit:'exit',leave:'cal',release:'unlink',join:'userplus',call:'bell',buy:'cart',draw:'box',consume:'box',reply:'reply',circ:'mega',committee:'users',work:'wrench',report:'chart',free:'pen'};
@@ -4052,7 +4113,7 @@ function scLive(on){clearInterval(SC.tm);SC.tm=0;const cv=scQ('scCv'),x=cv.getCo
     if(SC.live){const P=SC.live.map(p=>[ox+p.x*v.videoWidth*s,oy+p.y*v.videoHeight*s]);x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle='rgba(212,175,55,.18)';x.fill();x.lineWidth=3.5;x.strokeStyle='#f3cf56';x.stroke()}},260)}
 function scFromEl(el,w,h){const k=Math.min(1,2400/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d',{willReadFrequently:true}).drawImage(el,0,0,c.width,c.height);return c}
 function scShoot(){const v=scQ('scVid');if(!v.videoWidth)return;const live=SC.live;SC.src=scFromEl(v,v.videoWidth,v.videoHeight);SC.q=(live||scDetect(SC.src,SC.src.width,SC.src.height)||scDef()).map(p=>({...p}));scStageSet('crop')}
-function scFromFile(f){const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{SC.src=scFromEl(im,im.naturalWidth,im.naturalHeight);URL.revokeObjectURL(u);SC.q=(scDetect(SC.src,SC.src.width,SC.src.height)||scDef()).map(p=>({...p}));scQ('scOv').classList.remove('hide');document.body.style.overflow='hidden';scStageSet('crop')};im.onerror=()=>toast('تعذّر قراءة المستنداتة');im.src=u}
+function scFromFile(f){const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{SC.src=scFromEl(im,im.naturalWidth,im.naturalHeight);URL.revokeObjectURL(u);SC.q=(scDetect(SC.src,SC.src.width,SC.src.height)||scDef()).map(p=>({...p}));scQ('scOv').classList.remove('hide');document.body.style.overflow='hidden';scStageSet('crop')};im.onerror=()=>toast('تعذّر قراءة الصورة');im.src=u}
 function scDrawCrop(){
   const cv=scQ('scCv'),x=cv.getContext('2d'),f=scFit(SC.src.width,SC.src.height),d=window.devicePixelRatio||1;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,f.W,f.H);
   x.drawImage(SC.src,f.ox,f.oy,SC.src.width*f.s,SC.src.height*f.s);
@@ -4089,10 +4150,14 @@ async function scReadIt(){
   scQ('scCap').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scFromFile(f);};
   window.addEventListener('resize',()=>{if(scQ('scOv').classList.contains('hide'))return;if(SC.stage==='crop')scDrawCrop();else if(SC.stage==='res')scDrawRes()})})();
 $('btnOcr').onclick=()=>{edit=null;
-  $('sheet').innerHTML=`<div class="edhead"><div class="edsub">قراءة المستندات والسكانر</div><div class="edtop"><button class="xtop" type="button" id="ocX"><span class="xb">✕</span><span>إغلاق</span></button></div></div>
+  $('sheet').innerHTML=`<div class="edhead"><div class="edsub">الأرشيف الذكي</div><div class="edtop"><button class="xtop" type="button" id="ocX"><span class="xb">✕</span><span>إغلاق</span></button></div></div>
   <div class="ocopts"><button class="btn" id="ocScan"><b>📄 سكانر</b><small>تصوير الورقة بكاميرا الهاتف ثم قصّ الحواف وتحويلها إلى PDF</small></button>
   <button class="btn" id="ocLib"><b>🖼️ سكانر من مكتبة الصور</b><small>اختر صورة ورقة لتصحيحها وتحويلها إلى PDF</small></button>
-  <button class="btn" id="ocRead"><b>📋 قراءة صور الموقف</b><small>استخراج الحضور من صورة ورقة الموقف (يلزم مفتاح Gemini)</small></button></div>`;
+  <button class="btn" id="ocRead"><b>📋 قراءة صور الموقف</b><small>استخراج الحضور من صورة ورقة الموقف (يلزم مفتاح Gemini)</small></button>
+  <button class="btn" id="ocArc"><b>🗂️ أرشفة كتاب رسمي</b><small>صوّري الكتاب والذكاء يقرأه ويسجّله بسجل الأرشفة (يلزم مفتاح Gemini)</small></button>
+  <button class="btn" id="ocReg"><b>🔍 سجل الأرشفة الذكي</b><small>بحث فوري واسأل الذكاء بكل الكتب الصادرة والواردة</small></button></div>`;
+  $('ocArc').onclick=()=>{closeSheet();if(!gkey()){toast('يُرجى إدخال مفتاح Gemini في الإعدادات أولاً');showSettings(true);setTimeout(()=>$('gkey').focus(),300);return}showLetters(true);$('ltzCamF').click()};
+  $('ocReg').onclick=()=>{closeSheet();showLetters(true);setTimeout(()=>{const c=$('ltArchCard');if(c)c.scrollIntoView({behavior:'smooth'});$('ltSearch').focus()},250)};
   $('ov').classList.add('show');$('ocX').onclick=closeSheet;$('ocScan').onclick=scOpen;
   $('ocLib').onclick=()=>{closeSheet();scQ('scFile').click()};
   $('ocRead').onclick=()=>{closeSheet();if(!gkey()){toast('يُرجى إدخال مفتاح Gemini في الإعدادات أولاً');showSettings(true);setTimeout(()=>$('gkey').focus(),300);return}$('ocrFile').click()}};
@@ -4373,7 +4438,7 @@ function mEdit(k){const m=S.mnt[k];let o=$('uoMe');if(o)o.remove();o=document.cr
  $('uoOv').appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};$('uoMx').onclick=()=>o.remove();
  $('meS').onclick=()=>{if(!$('meD').value||!$('meT').value.trim()){toast('أكمل الحقول');return}m.u=+$('meU').value;m.t=$('meT').value.trim();m.d=$('meD').value;m.note=$('meN').value.trim();save();o.remove();draw(true);toast('تم حفظ التعديل')}}
 function guide(){let o=document.getElementById('guideOv');if(o)o.remove();o=document.createElement('div');o.id='guideOv';
- o.innerHTML='<div class="gh"><button type="button" id="gX">رجوع</button><div><b>دليل الاستخدام</b><small>محطة كهرباء الموصل الغازية</small></div></div><div class="gb"><details><summary>الموقف الرسمي للحضور</summary><p>افتح «الموقف الرسمي للحضور» ثم اختر الشهري أو الأسبوعي أو اليومي. اضغط على اسم المنتسب لتغيير حالته، وزر الطباعة يطبع الجدول رسمياً.</p></details><details><summary>المناوبين والدوام الصباحي</summary><p>بدّل بين جدول المناوبين وجدول الدوام الصباحي من الشريط العلوي. الضغط على الخانة يغيّر الحالة، ويمكن تعديل الأسماء والأيام.</p></details><details><summary>الكتب الرسمية</summary><p>«صادر بالصوت» أو «وارد بالصوت»: تكلّم والتطبيق يصيغ الكتاب ويسجّله بالأرشيف بتسلسل. اكتب بيانات الكتاب واختر النموذج، ثم انسخه أو اطبعه. «قراءة المستندات» تقرأ صورة الكتاب وتعبّي الحقول.</p></details><details><summary>تشغيل الوحدات</summary><p>الأعلى حمل المحطة الحالي بالميغاواط ونسبته. اضغط على أي وحدة من الـ 14 لتختار: شغال، احتياط، صيانة، عطل، وحدد حملها. اللون يدل على الحالة. اضغط مطولاً على أي اسم لتعديله.</p></details><details><summary>صيانة الوحدات</summary><p>أضف صيانة بتحديد الوحدة والنوع والتاريخ. لكل صيانة أزرار: تم الإنجاز، تعديل، طباعة أمر عمل، حذف. المتأخرة تظهر بالأحمر.</p></details><details><summary>أوامر العمل والتقارير</summary><p>سجّل أمر العمل مع أهميته (عادي، مهم، عاجل) وغيّر حالته. التقارير تعرض الوضع التشغيلي كاملاً للنسخ أو المشاركة أو الطباعة.</p></details><details><summary>دليل المنتسبين والنسخ الاحتياطي</summary><p>الدليل يحتوي بيانات المنتسبين وتعديلها. لإدخال أسماء كثيرة: «لصق أسماء» (اسم في كل سطر)، أو «استيراد ملف القاعدة» ويقرأ Excel وWord وPDF والصور (يمكن اختيار عدة ملفات مرة وحدة). النسخ الاحتياطي يحفظ كل بياناتك بملف، وتستعيده عند تغيير الجهاز.</p></details><details><summary>التحديث</summary><p>لتحديث الأداة اغلقها بالكامل وافتحها مرتين، وتأكد من رقم «نسخة الأداة» في الإعدادات.</p></details><div class="gc"><span class="rcred">المهندسة ريم هيثم جمال</span></div></div>';
+ o.innerHTML='<div class="gh"><button type="button" id="gX">رجوع</button><div><b>دليل الاستخدام</b><small>محطة كهرباء الموصل الغازية</small></div></div><div class="gb"><details><summary>الموقف الرسمي للحضور</summary><p>افتح «الموقف الرسمي للحضور» ثم اختر الشهري أو الأسبوعي أو اليومي. اضغط على اسم المنتسب لتغيير حالته، وزر الطباعة يطبع الجدول رسمياً.</p></details><details><summary>المناوبين والدوام الصباحي</summary><p>بدّل بين جدول المناوبين وجدول الدوام الصباحي من الشريط العلوي. الضغط على الخانة يغيّر الحالة، ويمكن تعديل الأسماء والأيام.</p></details><details><summary>الكتب الرسمية</summary><p>«صادر بالصوت» أو «وارد بالصوت»: تكلّم والتطبيق يصيغ الكتاب ويسجّله بالأرشيف بتسلسل. اكتب بيانات الكتاب واختر النموذج، ثم انسخه أو اطبعه. «الأرشيف الذكي»: صوّري الكتاب والذكاء يقرأه ويسجّله بالأرشيف، وابحثي بكل الكتب بحث فوري أو اسألي الذكاء بكلامك العادي.</p></details><details><summary>تشغيل الوحدات</summary><p>الأعلى حمل المحطة الحالي بالميغاواط ونسبته. اضغط على أي وحدة من الـ 14 لتختار: شغال، احتياط، صيانة، عطل، وحدد حملها. اللون يدل على الحالة. اضغط مطولاً على أي اسم لتعديله.</p></details><details><summary>صيانة الوحدات</summary><p>أضف صيانة بتحديد الوحدة والنوع والتاريخ. لكل صيانة أزرار: تم الإنجاز، تعديل، طباعة أمر عمل، حذف. المتأخرة تظهر بالأحمر.</p></details><details><summary>أوامر العمل والتقارير</summary><p>سجّل أمر العمل مع أهميته (عادي، مهم، عاجل) وغيّر حالته. التقارير تعرض الوضع التشغيلي كاملاً للنسخ أو المشاركة أو الطباعة.</p></details><details><summary>دليل المنتسبين والنسخ الاحتياطي</summary><p>الدليل يحتوي بيانات المنتسبين وتعديلها. لإدخال أسماء كثيرة: «لصق أسماء» (اسم في كل سطر)، أو «استيراد ملف القاعدة» ويقرأ Excel وWord وPDF والصور (يمكن اختيار عدة ملفات مرة وحدة). النسخ الاحتياطي يحفظ كل بياناتك بملف، وتستعيده عند تغيير الجهاز.</p></details><details><summary>التحديث</summary><p>لتحديث الأداة اغلقها بالكامل وافتحها مرتين، وتأكد من رقم «نسخة الأداة» في الإعدادات.</p></details><div class="gc"><span class="rcred">المهندسة ريم هيثم جمال</span></div></div>';
  document.body.appendChild(o);document.getElementById('gX').onclick=()=>o.remove()}
 window.guide=guide;
 const FD={type:'rep',no:'',d:'',u:'1',mt:'صيانة وقائية',pr:'اعتيادية',dv:'الورشة',t1:'',t2:'',desc:'',parts:'',act:'',notes:'',s1l:'مدير القسم',s1n:'',s2l:'المنفذ',s2n:'',s3l:'مسؤول الشعبة',s3n:''};
