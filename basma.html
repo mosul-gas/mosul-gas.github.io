@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البصمة الذكية — محطة كهرباء الموصل الغازية</title>
+<meta name="theme-color" content="#0b2447">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="البصمة الذكية">
+<link rel="manifest" href="basma.webmanifest">
+<link rel="icon" href="icon7-192.png?v=320">
+<link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Cairo,Tahoma,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#21468a 0%,#12315a 45%,#071a36 100%) fixed;color:#0b2447;-webkit-tap-highlight-color:transparent}
+.hd{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,#2a57a3,#12315a);border-bottom:2px solid #d4af37;box-shadow:0 6px 0 #8a6a12,0 12px 24px rgba(0,0,0,.5)}
+.hd img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.hd div{flex:1;color:#fff}.hd b{display:block;font-size:19px;color:#ffe9a6;text-shadow:0 2px 0 #5c470c,0 4px 8px rgba(0,0,0,.6)}.hd small{font-size:12.5px;color:#dbe6f6}
+.hd .kb{font:800 12px Cairo;color:#0b2447;background:#ffe9a6;border-radius:999px;padding:3px 10px}
+main{max-width:520px;margin:0 auto;padding:16px 14px calc(30px + env(safe-area-inset-bottom))}
+.c{position:relative;background:linear-gradient(165deg,#fff 0%,#fbf5e4 55%,#f1e3b8 100%);border:2.5px solid #d4af37;border-radius:20px;padding:16px;margin:0 0 16px;box-shadow:0 7px 0 #8a6a12,0 14px 26px rgba(0,0,0,.5),inset 0 2px 0 #fff}
+.clock{background:linear-gradient(180deg,#0f2d57,#0b2447);text-align:center}
+.clock b{display:block;font-size:56px;font-weight:900;direction:ltr;color:#ffe9a6;line-height:1.1;text-shadow:0 1px 0 #c9a227,0 2px 0 #b08d1f,0 3px 0 #8a6a12,0 4px 0 #6e540e,0 6px 12px rgba(0,0,0,.6)}
+.clock small{color:#dbe6f6;font-size:15px;font-weight:700}
+.lb{font-size:14px;font-weight:800;color:#12315a;margin:0 2px 6px}
+select,input{width:100%;font:800 17px Cairo;padding:11px 12px;border:2px solid #21468a;border-radius:14px;color:#0b2447;background:#fff;box-shadow:inset 0 3px 6px rgba(11,36,71,.18)}
+.me{display:flex;align-items:center;gap:10px}
+.me .av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0b2447;border:2px solid #d4af37;color:#ffe9a6;font-size:22px;font-weight:900}
+.me b{flex:1;font-size:18px}
+.lnk{font:800 13.5px Cairo;border:0;background:none;color:#1F4E9A;text-decoration:underline;padding:4px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.pad{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pad>b{font-size:18px;font-weight:900;text-shadow:0 1px 0 #fff}
+.go{width:136px;height:136px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;position:relative;transition:transform .12s,box-shadow .12s}
+.go.in{background:radial-gradient(circle at 35% 28%,#6ee7a0 0%,#22c55e 30%,#15803d 70%,#0f5c2c 100%);box-shadow:0 10px 0 #0b3d1f,0 16px 26px rgba(0,0,0,.5),inset 0 -8px 16px rgba(0,0,0,.35),inset 0 6px 10px rgba(255,255,255,.45),0 0 0 6px #fff,0 0 0 9px #d4af37}
+.go.out{background:radial-gradient(circle at 35% 28%,#fca5a5 0%,#ef4444 30%,#b91c1c 70%,#7f1d1d 100%);box-shadow:0 10px 0 #5c1414,0 16px 26px rgba(0,0,0,.5),inset 0 -8px 16px rgba(0,0,0,.35),inset 0 6px 10px rgba(255,255,255,.45),0 0 0 6px #fff,0 0 0 9px #d4af37}
+.go:active{transform:translateY(8px)}
+.go::after{content:'';position:absolute;top:10px;left:24px;width:56px;height:30px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));transform:rotate(-20deg);pointer-events:none}
+.dome{position:relative;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:rgba(0,0,0,.14);box-shadow:inset 0 4px 10px rgba(0,0,0,.4)}
+.scan{position:absolute;left:0;right:0;height:3px;top:-6px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 12px 3px rgba(255,255,255,.8);opacity:0}
+.go.sc .scan{opacity:1;animation:sc 1.1s ease-in-out infinite alternate}.go.sc{animation:pl 1.2s ease-out infinite}
+.go[disabled]:not(.sc){filter:saturate(.5) brightness(.9)}
+@keyframes sc{from{top:6px}to{top:78px}}
+@keyframes pl{0%{outline:3px solid rgba(212,175,55,.9);outline-offset:8px}100%{outline:3px solid rgba(212,175,55,0);outline-offset:30px}}
+.res{margin-top:16px;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.8;font-weight:800;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.ok{background:#e8f7ee;border:2px solid #15803d;color:#14532d}.no{background:#fde8e8;border:2px solid #b91c1c;color:#7f1d1d}.wt{background:#fff6d6;border:2px solid #d4af37;color:#8a6a12}
+.res small{display:block;font-weight:700;font-size:13.5px;opacity:.85}
+.btn{width:100%;margin-top:12px;font:900 16px Cairo;border:0;border-radius:16px;padding:13px;color:#fff;background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 5px 0 #0b3d1f,0 8px 14px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.4)}
+.btn.n{background:linear-gradient(180deg,#2a57a3,#12315a);color:#ffe9a6;box-shadow:0 5px 0 #8a6a12,0 8px 14px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.li{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid #eadfc2;font-size:15px;font-weight:700}.li:last-child{border:0}
+.li span:last-child{direction:ltr;color:#12315a}
+.tg{font-weight:900;padding:2px 10px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.15)}.tg.in{background:#dcfce7;color:#15803d}.tg.out{background:#fee2e2;color:#b91c1c}
+.li{gap:10px}
+h3{margin:0 0 10px;font-size:17px}
+.em{text-align:center;color:#5a6b8c;font-weight:700}
+.np-btn{margin-top:2px}
+.smart{margin-top:14px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#12315a,#21468a);color:#fff;border:2px solid #d4af37;box-shadow:0 5px 0 #8a6a12,0 8px 14px rgba(0,0,0,.3);font-weight:800;font-size:14.5px;line-height:1.6}
+.smart i{font-style:normal;font-size:26px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}.smart b{color:#ffe9a6}.smart small{display:block;color:#dbe6f6;font-weight:700;font-size:12.5px}
+.go.hint{animation:hint 1.5s ease-in-out infinite}
+@keyframes hint{0%,100%{outline:4px solid rgba(212,175,55,.0);outline-offset:4px}50%{outline:4px solid rgba(255,233,166,.95);outline-offset:10px}}
+.ft{text-align:center;color:#dbe6f6;font-size:12px;margin-top:8px}
+@media(max-width:370px){.go{width:118px;height:118px}.dome{width:76px;height:76px}}
+@media(prefers-reduced-motion:reduce){.go.sc,.go.sc .scan,.res{animation:none}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.tb{font:900 15px Cairo;border:0;border-radius:16px;padding:12px 6px;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s,box-shadow .1s}
+.tb i{font-style:normal;font-size:20px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.tb.o{background:linear-gradient(180deg,#fb923c,#c2410c);box-shadow:0 5px 0 #6b2306,0 8px 14px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.4)}
+.tb.b{background:linear-gradient(180deg,#3b82f6,#1F4E9A);box-shadow:0 5px 0 #0b2447,0 8px 14px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.4)}
+.tb:active{transform:translateY(4px);box-shadow:none}.tb[disabled]{filter:saturate(.4) brightness(.9)}
+.tb.hint{animation:hint 1.5s ease-in-out infinite}
+.sec{margin-top:12px;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;font-weight:800;font-size:13.5px;line-height:1.6}
+.sec.on{background:#e8f7ee;border:2px solid #15803d;color:#14532d}.sec.off{background:#fff6d6;border:2px solid #d4af37;color:#8a6a12}
+.sec i{font-style:normal;font-size:22px}.sec div{flex:1}
+.sec button{flex:none;font:900 13px Cairo;border:0;border-radius:12px;padding:8px 10px;color:#fff;background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 3px 0 #0b3d1f}
+.steps{margin-top:16px;border-radius:16px;padding:10px 12px;background:linear-gradient(135deg,#0b2447,#12315a);border:2px solid #d4af37;box-shadow:0 5px 0 #8a6a12;color:#fff}
+.st{display:flex;align-items:center;gap:10px;padding:6px 2px;font-weight:800;font-size:14.5px;color:#dbe6f6}
+.st i{font-style:normal;width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:15px;background:rgba(255,255,255,.12)}
+.st.s-run i{animation:spin 1s linear infinite;background:none;border:3px solid rgba(255,233,166,.25);border-top-color:#ffe9a6;width:22px;height:22px}
+.st.s-ok{color:#bbf7d0}.st.s-ok i{background:#15803d}.st.s-bad{color:#fecaca}.st.s-bad i{background:#b91c1c}.st.s-warn{color:#fde68a}.st.s-warn i{background:#a16207}
+.st small{display:block;font-weight:700;font-size:12px;opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
+.touch{margin:12px auto 4px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#ffe9a6;font-weight:900}
+.touch button{width:110px;height:110px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 28%,#ffe9a6 0%,#d4af37 45%,#8a6a12 100%);box-shadow:0 8px 0 #5c470c,0 14px 22px rgba(0,0,0,.5),inset 0 -6px 12px rgba(0,0,0,.3),0 0 0 6px #fff;display:grid;place-items:center;animation:pl 1.3s ease-out infinite}
+.touch button:active{transform:translateY(6px);box-shadow:0 2px 0 #5c470c}
+.touch small{color:#dbe6f6;font-weight:700}
+.rs{position:fixed;inset:0;z-index:30000;background:rgba(4,14,32,.72);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.rs>div{width:100%;max-width:520px;background:linear-gradient(180deg,#fffdf5,#f1e3b8);border-top:3px solid #d4af37;border-radius:24px 24px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.5);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px)}}
+.rs h3{text-align:center;margin:0 0 12px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rg button{font:900 16px Cairo;border:2px solid #d4af37;border-radius:18px;padding:16px 6px;background:linear-gradient(165deg,#fff,#f6ecd0);color:#0b2447;box-shadow:0 6px 0 #8a6a12,0 10px 16px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:6px}
+.rg button i{font-style:normal;font-size:30px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.rg button:active{transform:translateY(5px);box-shadow:0 1px 0 #8a6a12}
+.rs .x{width:100%;margin-top:14px;font:800 15px Cairo;border:2px solid #12315a;border-radius:14px;padding:10px;background:#fff;color:#0b2447}
+.tg.tout{background:#ffedd5;color:#c2410c}.tg.tback{background:#dbeafe;color:#1F4E9A}
+</style>
+</head>
+<body>
+<div class="hd"><img src="logo-gold3d.png" alt=""><div><b>البصمة الذكية</b><small>محطة كهرباء الموصل الغازية</small></div><span class="kb" id="kb" hidden>جهاز الباب</span></div>
+<main>
+ <div class="c clock"><b id="clk">--:--</b><small id="dt"></small></div>
+ <div class="c">
+  <div id="who"></div>
+  <div class="big">
+   <div class="pad"><button class="go in" id="bIn" type="button" aria-label="تسجيل دخول"><span class="dome"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v3.5c0 1.5-.4 3-1.2 4.3M8.6 12.5c.2-2 1.6-3.5 3.4-3.5s3.4 1.6 3.4 3.6c0 2.2-.4 4.3-1.2 6.2M5.5 15.5c.3-1 .4-2 .4-3a6.1 6.1 0 0 1 12.2 0c0 .8 0 1.6-.1 2.4M7 5.6A8.4 8.4 0 0 1 20.2 9M4.3 9.3a8.6 8.6 0 0 1 1-1.8"/></svg><em class="scan"></em></span></button><b>تسجيل دخول</b></div>
+   <div class="pad"><button class="go out" id="bOut" type="button" aria-label="تسجيل خروج"><span class="dome"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v3.5c0 1.5-.4 3-1.2 4.3M8.6 12.5c.2-2 1.6-3.5 3.4-3.5s3.4 1.6 3.4 3.6c0 2.2-.4 4.3-1.2 6.2M5.5 15.5c.3-1 .4-2 .4-3a6.1 6.1 0 0 1 12.2 0c0 .8 0 1.6-.1 2.4M7 5.6A8.4 8.4 0 0 1 20.2 9M4.3 9.3a8.6 8.6 0 0 1 1-1.8"/></svg><em class="scan"></em></span></button><b>تسجيل خروج</b></div>
+  </div>
+  <div class="row2"><button class="tb o" id="bTo" type="button"><i>🚶</i>خروج مؤقت</button><button class="tb b" id="bTb" type="button" style="display:none"><i>↩️</i>عودة</button></div>
+  <div id="res"></div>
+ </div>
+ <div class="c"><h3 id="lgT">🕘 تسجيلاتي اليوم</h3><div id="log"></div><div id="kAct"></div></div>
+ <div class="ft">قسم السيطرة الذاتية</div>
+</main>
+<script src="np3d.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+P2(d.getMonth()+1)+'-'+P2(d.getDate()),hm=d=>P2(d.getHours())+':'+P2(d.getMinutes());
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],dLbl=s=>s.split('-').reverse().join('/');
+const fmtD=m=>m>=1000?(m/1000).toFixed(1)+' كم':Math.round(m)+' م';
+const mn=t=>+t.slice(0,2)*60+ +t.slice(3);
+const RS=[['زمنية','⏳'],['إرسال','📨'],['واجب رسمي','🎖️'],['كارت اعتيادية','🪪']];
+const TYN={in:'دخول',out:'خروج',tout:'خروج مؤقت',tback:'عودة'};
+function sig(t){let h=2166136261;t='mosul-gas|'+t;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36).slice(-5)}
+const b64u=b=>{const u=b instanceof Uint8Array?b:new Uint8Array(b);let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const sha=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));
+const LK='basma',KIOSK=/[?&]kiosk=1/.test(location.search);
+let B;try{B=JSON.parse(localStorage.getItem(LK))||{}}catch(e){B={}}
+B.q=B.q||[];B.cfg=B.cfg||{};if(!B.dev){B.dev=b64u(crypto.getRandomValues(new Uint8Array(9)))}
+function sv(){try{localStorage.setItem(LK,JSON.stringify(B))}catch(e){}}sv();
+(function(){const q=new URLSearchParams(location.search);['wa','lat','lng','r','n'].forEach(k=>{if(q.get(k))B.cfg[k]=q.get(k)});if(KIOSK)B.cfg.kiosk=1;if(q.get('kiosk')==='0')delete B.cfg.kiosk;sv()})();
+const isK=KIOSK||B.cfg.kiosk===1;
+const WA_OK=!!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext);
+let APP=null;try{APP=JSON.parse(localStorage.getItem('mawqif_v1'))}catch(e){}
+function sites(){if(APP&&APP.th&&APP.th.sites&&APP.th.sites.length)return APP.th.sites;const c=B.cfg;return [{id:'st1',n:c.n||'محطة كهرباء الموصل الغازية',lat:+(c.lat||36.31897),lng:+(c.lng||43.10947),r:+(c.r||600)}]}
+function waNum(){const w=(APP&&APP.th&&APP.th.wa)||B.cfg.wa||'';return String(w).replace(/\D/g,'').replace(/^0/,'964')}
+let EMPS=[],KN='';
+async function loadEmps(){const SH=['','الأولى','الثانية','الثالثة','الرابعة'];
+  const mk=(list,secs)=>list.filter(e=>e&&e.name).map(e=>{const sc=(secs||[]).find(x=>x.id===e.sec);
+    return e.shift?{v:e.name,name:e.name,grp:'الوجبة '+(SH[e.shift]||e.shift),sub:'مناوب · الوجبة '+(SH[e.shift]||e.shift)}:{v:e.name,name:e.name,grp:sc?(sc.short||sc.name):'الدوام الصباحي',sub:'دوام صباحي'+(sc?' · '+sc.name:'')}});
+  if(APP&&Array.isArray(APP.emps)&&APP.emps.length){EMPS=mk(APP.emps,APP.sections);return}
+  /* v350: الأسماء تأتي مع رابط المسؤول بعد علامة # (لا تُرسل للخادم) وتُحفظ على هذا الموبايل */
+   try{const h=new URLSearchParams(location.hash.slice(1)).get('e');if(h){const raw=ub64u(h.slice(1));let s;if(h[0]==='z')s=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();else s=new TextDecoder().decode(raw);const j=JSON.parse(s);if(j&&Array.isArray(j.e)){B.nm=j;sv()}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+   const j=B.nm;if(j&&Array.isArray(j.e)){const secs=(j.s||[]).map(a=>({id:a[0],short:a[1],name:a[2]}));EMPS=mk(j.e.map(a=>typeof a[1]==='number'?{name:a[0],shift:a[1]}:{name:a[0],sec:a[1]}),secs)}else EMPS=[]}
+const itOf=n=>EMPS.find(x=>x.name===n)||(n?{v:n,name:n,grp:'',sub:''}:null);
+function hav(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const cur=()=>isK?KN:B.me;
+function wa(txt){const n=waNum();const a=document.createElement('a');a.href=(n?'https://wa.me/'+n:'https://wa.me/')+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+
+/* ===== رموز الرسائل ===== */
+const payload=o=>[o.n,o.ty,o.rs||'',o.d,o.t,o.di,o.ac,o.s,o.dv,o.tm,(o.fl||[]).join(',')].join('|');
+const tok=o=>'#THX:'+b64u(new TextEncoder().encode(JSON.stringify(o)));
+function msgOf(r){const ic={in:'✅',out:'🔴',tout:'🚶',tback:'↩️'}[r.ty];
+  return `${ic} ${TYN[r.ty]}${r.rs?' ('+r.rs+')':''} — ${r.n}\n🕘 ${r.t} — ${DAYS[new Date(r.d+'T12:00').getDay()]} ${dLbl(r.d)}\n📍 ${r.sn} (${fmtD(r.dist)})${r.uv?'\n🔐 موثّق ببصمة الموبايل':''}\n${r.tok}`}
+
+/* ===== بصمة الموبايل (WebAuthn) ===== */
+async function enroll(){if(!WA_OK){alert('هذا الموبايل أو المتصفح لا يدعم البصمة الآمنة. استخدم Chrome أو Safari حديث.');return}
+  try{const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'البصمة الذكية — محطة كهرباء الموصل الغازية',id:location.hostname},
+      user:{id:crypto.getRandomValues(new Uint8Array(16)),name:B.me,displayName:B.me},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:90000,attestation:'none'}});
+    const pk=cred.response.getPublicKey&&cred.response.getPublicKey(),alg=cred.response.getPublicKeyAlgorithm&&cred.response.getPublicKeyAlgorithm();
+    if(!pk){alert('المتصفح قديم ولا يدعم هذه الميزة — حدّث Chrome');return}
+    B.key={id:b64u(cred.rawId),alg,n:B.me,k:b64u(pk),at:Date.now(),sent:0};sv();who();
+    setTimeout(()=>{const b=$('regSend');b&&b.scrollIntoView({behavior:'smooth',block:'center'})},100);
+  }catch(e){if(e&&e.name==='NotAllowedError')return;alert('تعذّر التفعيل: '+(e&&e.message||e))}}
+function regTok(){const k=B.key;return '#THK:'+b64u(new TextEncoder().encode(JSON.stringify({n:k.n,dv:B.dev,k:k.k,a:k.alg,i:k.id,at:k.at})))}
+async function assert(P){const ch=await sha(P);
+  const a=await navigator.credentials.get({publicKey:{challenge:ch,rpId:location.hostname,allowCredentials:[{type:'public-key',id:ub64u(B.key.id)}],userVerification:'required',timeout:60000}});
+  return {a:b64u(a.response.authenticatorData),c:b64u(a.response.clientDataJSON),s:b64u(a.response.signature)}}
+
+/* ===== التحقق: الموقع والوقت ===== */
+const pos=()=>new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,timeout:20000,maximumAge:0}));
+async function twoFix(){const p1=await pos();await new Promise(r=>setTimeout(r,2200));let p2=null;try{p2=await pos()}catch(e){}
+  const c1=p1.coords,c2=p2&&p2.coords,st=!!(c2&&c2.latitude===c1.latitude&&c2.longitude===c1.longitude&&c2.accuracy===c1.accuracy&&c1.accuracy<=15);
+  const c=c2&&c2.accuracy<=c1.accuracy?c2:c1;return {la:c.latitude,ln:c.longitude,acc:c.accuracy||0,st,odd:(c.accuracy||0)<=1}}
+async function srvTime(){try{const r=await fetch('basma.html?t='+Date.now(),{method:'HEAD',cache:'no-store'});const h=r.headers.get('Date');if(!h)throw 0;const s=new Date(h);if(isNaN(s))throw 0;return {d:s,src:'s',skew:Math.round((Date.now()-s.getTime())/60000)}}catch(e){return {d:new Date(),src:'u',skew:0}}}
+
+/* ===== واجهة الخطوات ===== */
+function steps(list){$('res').innerHTML='<div class="steps">'+list.map(s=>`<div class="st s-${s[0]}"><i>${s[0]==='ok'?'✓':s[0]==='bad'?'✕':s[0]==='warn'?'!':s[0]==='run'?'':'•'}</i><div>${s[1]}${s[2]?'<small>'+s[2]+'</small>':''}</div></div>`).join('')+'</div><div id="res2"></div>'}
+let BUSY=false;
+async function punch(ty,rs){const n=cur();if(!n){NP3D&&$('selN').click();return}if(BUSY)return;
+  if(!navigator.geolocation){steps([['bad','هذا الموبايل لا يدعم تحديد الموقع']]);return}
+  const useKey=!isK&&WA_OK&&B.key&&B.key.n===n;
+  BUSY=true;setBtns(true);const S=[['run','تحديد الموقع بدقة…','قراءتان متتاليتان للتأكد من صحة الموقع'],['','التحقق من الوقت عبر الإنترنت'],['',useKey?'بصمة الموبايل':'تسجيل البصمة']];steps(S);
+  let L;try{L=await twoFix()}catch(e){S[0]=['bad',e&&e.code===1?'لم يُسمح بالموقع':'تعذّر تحديد الموقع',e&&e.code===1?'فعّل إذن الموقع للمتصفح ثم أعد المحاولة':'شغّل الـ GPS وأعد المحاولة'];steps(S);BUSY=false;setBtns(false);return}
+  let best=null;sites().forEach(s=>{const d=hav(L.la,L.ln,+s.lat,+s.lng);if(!best||d<best.d)best={s,d}});
+  if(L.acc>150){S[0]=['bad','دقة الموقع ضعيفة (±'+Math.round(L.acc)+' م)','اخرج لمكان مفتوح وانتظر ثوانٍ ثم أعد المحاولة'];steps(S);BUSY=false;setBtns(false);return}
+  if(!best||best.d>+best.s.r+Math.min(L.acc,100)){S[0]=['bad','أنت خارج نطاق المحطة — تبعد '+fmtD(best?best.d:0),'اقترب من المحطة وأعد المحاولة'];steps(S);BUSY=false;setBtns(false);return}
+  const fl=[];if(L.st)fl.push('static');if(L.odd)fl.push('gpsacc');
+  S[0]=[fl.length?'warn':'ok','داخل '+best.s.n+' — '+fmtD(best.d),fl.length?'تنبيه: قراءة الموقع غير طبيعية وستُعلَّم للمسؤول':'دقة ±'+Math.round(L.acc)+' م'];S[1]=['run','التحقق من الوقت عبر الإنترنت'];steps(S);
+  const T=await srvTime();let now=new Date();
+  if(T.src==='s'){if(Math.abs(T.skew)>3){fl.push('clock');now=T.d;S[1]=['warn','ساعة الموبايل غير مضبوطة','اعتُمد وقت الإنترنت '+hm(T.d)]}else S[1]=['ok','الوقت صحيح '+hm(now)]}
+  else{fl.push('utime');S[1]=['warn','لا يوجد إنترنت للتحقق من الوقت','سيُعلَّم التسجيل «وقت غير متحقق»']}
+  if(!isK&&!useKey)fl.push(WA_OK?'nokey':'nouvdev');
+  const o={v:3,n,ty,rs:rs||'',d:ymd(now),t:hm(now),di:Math.round(best.d),ac:Math.round(L.acc),s:best.s.id||'st1',dv:isK?'K'+B.dev:B.dev,tm:T.src,fl};
+  const P=payload(o);o.g=sig(P);
+  const fin=(w)=>{if(w){o.w=w}else if(useKey&&!w){o.fl.push('nouv');o.g=sig(payload(o))}
+    const r={id:Date.now().toString(36),n,ty,rs:o.rs,d:o.d,t:o.t,dist:o.di,acc:o.ac,s:o.s,sn:best.s.n,fl:o.fl,uv:!!w,tok:tok(o)};
+    const dup=B.q.find(x=>x.n===n&&x.d===r.d&&x.ty===ty&&Math.abs(mn(x.t)-mn(r.t))<3);
+    if(!dup){B.q.push(r);B.q=B.q.slice(-400);sv()}const R=dup||r;
+    S[2]=['ok',(dup?'مسجّل مسبقاً — ':'تم التسجيل — ')+TYN[ty]+(rs?' ('+rs+')':'')+' الساعة '+R.t,w?'🔐 موثّق ببصمة الموبايل':isK?'جهاز الباب':(useKey?'بدون بصمة الموبايل (سيُعلَّم)':'')];steps(S);
+    try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(_){}
+    if(!isK){$('res2').innerHTML='<button class="btn" id="snd" type="button">📤 إرسال إلى مسؤول الحضور (واتساب)</button>';$('snd').onclick=()=>wa(msgOf(R))}
+    else{setTimeout(()=>{KN='';who()},2500);setTimeout(()=>{if(!BUSY)$('res').innerHTML=''},7000)}
+    BUSY=false;setBtns(false);smart();log()};
+  if(useKey){S[2]=['','بصمة الموبايل','المس الزر الذهبي وضع إصبعك على حساس الموبايل'];steps(S);
+    $('res2').innerHTML='<div class="touch"><button id="tch" type="button" aria-label="تأكيد بالبصمة"><svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="#0b2447" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v3.5c0 1.5-.4 3-1.2 4.3M8.6 12.5c.2-2 1.6-3.5 3.4-3.5s3.4 1.6 3.4 3.6c0 2.2-.4 4.3-1.2 6.2M5.5 15.5c.3-1 .4-2 .4-3a6.1 6.1 0 0 1 12.2 0c0 .8 0 1.6-.1 2.4M7 5.6A8.4 8.4 0 0 1 20.2 9M4.3 9.3a8.6 8.6 0 0 1 1-1.8"/></svg></button>المس للتأكيد ببصمتك<small>يُطلب منك بصمة الإصبع أو الوجه أو رمز قفل الموبايل</small></div>';
+    $('tch').onclick=async()=>{try{const w=await assert(P);fin(w)}catch(e){
+      $('res2').innerHTML='<div class="steps"><div class="st s-bad"><i>✕</i><div>لم تتم البصمة<small>أعد المحاولة، أو سجّل بدون بصمة (سيظهر للمسؤول أنه غير موثّق)</small></div></div></div><div class="row2" style="margin-top:12px"><button class="tb b" id="tAg" type="button">↻ إعادة المحاولة</button><button class="tb o" id="tNo" type="button">بدون بصمة</button></div>';
+      $('tAg').onclick=()=>{BUSY=false;punch(ty,rs)};$('tNo').onclick=()=>fin(null)}}}
+  else fin(null)}
+function setBtns(d){['bIn','bOut','bTo','bTb'].forEach(id=>{const b=$(id);if(b)b.disabled=d})}
+function reasonSheet(){const n=cur();if(!n){$('selN').click();return}const d=document.createElement('div');d.className='rs';
+  d.innerHTML='<div><h3>🚶 سبب الخروج المؤقت</h3><div class="rg">'+RS.map(r=>`<button type="button" data-r="${r[0]}"><i>${r[1]}</i>${r[0]}</button>`).join('')+'</div><button class="x" type="button">إلغاء</button></div>';
+  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('[data-r]');if(b){d.remove();punch('tout',b.dataset.r)}else if(e.target===d||e.target.closest('.x'))d.remove()}}
+
+/* ===== العرض ===== */
+function who(){const n=cur(),it=itOf(n);
+  let sec='';
+  if(!isK&&n){if(!WA_OK)sec='<div class="sec off"><i>⚠️</i><div>هذا المتصفح لا يدعم بصمة الموبايل — ستُسجَّل البصمة بدون توثيق</div></div>';
+    else if(!B.key||B.key.n!==n)sec='<div class="sec off"><i>🔐</i><div>فعّل البصمة الآمنة: تُربط بصمة إصبعك بهذا الموبايل حتى لا يسجّل أحد باسمك</div><button id="enr" type="button">تفعيل</button></div>';
+    else sec='<div class="sec on"><i>🛡️</i><div>البصمة الآمنة مفعّلة — مربوطة ببصمة هذا الموبايل'+(B.key.sent?'':'<br><b>خطوة أخيرة:</b> أرسل طلب الاعتماد لمسؤول الحضور')+'</div>'+(B.key.sent?'':'<button id="regSend" type="button">إرسال</button>')+'</div>'}
+  $('who').innerHTML=`<div class="lb">${isK?'اختر اسمك ثم ابصم':n?'المنتسب':'اختر اسمك (مرة وحدة فقط)'}</div><button class="np-btn${it?'':' empty'}" id="selN" type="button">${NP3D.btn(it,isK?'اضغط واختر اسمك':'اختر اسمك')}</button>${sec}<div id="smart"></div>`;
+  $('selN').onclick=()=>{if(!isK&&B.me&&!confirm(B.key?'تغيير الاسم يلغي ربط البصمة الآمنة ويحتاج اعتماداً جديداً من المسؤول. متأكد؟':'تغيير الاسم المسجّل على هذا الموبايل؟'))return;
+    NP3D.open({title:'اختر اسمك',items:EMPS,selected:n,onPick:v=>{if(isK)KN=v;else{if(B.me!==v)delete B.key;B.me=v;sv()}$('res').innerHTML='';who()}})};
+  if($('enr'))$('enr').onclick=enroll;
+  if($('regSend'))$('regSend').onclick=()=>{wa('🔐 طلب اعتماد البصمة الآمنة — '+B.key.n+'\n'+regTok());B.key.sent=1;sv();setTimeout(who,800)};
+  smart();log()}
+function smart(){const n=cur(),bi=$('bIn'),bo=$('bOut'),to=$('bTo'),tb=$('bTb');[bi,bo,to,tb].forEach(b=>b&&b.classList.remove('hint'));
+  tb.style.display='none';to.style.display='';if(!n){$('smart').innerHTML='';return}
+  const d=ymd(new Date()),L=B.q.filter(r=>r.n===n&&r.d===d).sort((a,b)=>a.t.localeCompare(b.t)),last=L[L.length-1],fi=L.find(r=>r.ty==='in'),lo=[...L].reverse().find(r=>r.ty==='out');
+  const h=new Date().getHours(),first=String(n).replace(/^\s*(م\s*\.|م\/|ر\.|ف\.)\s*/,'').split(/\s+/)[0];
+  const dur=m=>{m=Math.max(0,m);return (m>=60?Math.floor(m/60)+' ساعة و':'')+(m%60)+' دقيقة'},nowM=()=>{const x=new Date();return x.getHours()*60+x.getMinutes()};
+  let ic,t,sub;
+  if(last&&last.ty==='tout'){ic='🚶';t='خارج مؤقتاً — <b>'+E(last.rs)+'</b> منذ '+dur(nowM()-mn(last.t));sub='عند رجوعك اضغط «عودة»';tb.style.display='';to.style.display='none';tb.classList.add('hint')}
+  else if(!fi){ic='☀️';t=(h<12?'صباح الخير':'مساء الخير')+' يا <b>'+E(first)+'</b>';sub='ابدأ دوامك: اضغط «تسجيل دخول»';bi.classList.add('hint')}
+  else if(!lo||mn(lo.t)<mn(fi.t)){ic='⏱️';t='داخل الدوام منذ <b>'+dur(nowM()-mn(fi.t))+'</b>';sub='دخلت '+fi.t+' — عند المغادرة اضغط «تسجيل خروج»';bo.classList.add('hint')}
+  else{ic='🏅';t='أكملت دوامك اليوم — <b>'+dur(mn(lo.t)-mn(fi.t))+'</b>';sub='دخول '+fi.t+' · خروج '+lo.t+' — بارك الله بجهودك'}
+  $('smart').innerHTML=`<div class="smart"><i>${ic}</i><div>${t}<small>${sub}</small></div></div>`}
+function log(){const d=ymd(new Date()),n=cur();
+  const L=B.q.filter(r=>r.d===d&&(isK||r.n===n)).sort((a,b)=>b.t.localeCompare(a.t));
+  $('lgT').textContent=isK?'🕘 تسجيلات اليوم على هذا الجهاز ('+L.length+')':'🕘 تسجيلاتي اليوم';
+  $('log').innerHTML=L.length?L.map(r=>{const it=itOf(r.n);return `<div class="li" style="align-items:center">${isK?NP3D.av(r.n,it&&it.grp,34):''}<span style="flex:1">${isK?E(r.n)+' — ':''}${TYN[r.ty]}${r.rs?' ('+E(r.rs)+')':''}${r.uv?' 🛡️':''}</span><span class="tg ${r.ty}">${r.t}</span></div>`}).join(''):'<div class="em">لا يوجد تسجيل اليوم</div>';
+  $('kAct').innerHTML=isK&&L.length?'<button class="btn n" id="sendAll" type="button">📤 إرسال كل تسجيلات اليوم لمسؤول الحضور</button>':'';
+  if($('sendAll'))$('sendAll').onclick=()=>wa('📋 تسجيلات جهاز الباب — '+dLbl(d)+' ('+L.length+')\n'+[...L].reverse().map(r=>TYN[r.ty]+(r.rs?' ('+r.rs+')':'')+' '+r.n+' '+r.t+'\n'+r.tok).join('\n'))}
+function clock(){const n=new Date();$('clk').textContent=hm(n);$('dt').textContent=DAYS[n.getDay()]+' '+dLbl(ymd(n))}
+$('bIn').onclick=()=>punch('in');$('bOut').onclick=()=>punch('out');$('bTo').onclick=reasonSheet;$('bTb').onclick=()=>punch('tback');
+if(isK)$('kb').hidden=false;
+clock();setInterval(clock,5000);setInterval(()=>{if(!BUSY&&$('smart'))smart()},30000);
+loadEmps().then(who);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
