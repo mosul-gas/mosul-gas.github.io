@@ -1990,7 +1990,8 @@ async function der(pw,salt,it){const m=await crypto.subtle.importKey('raw',new T
 function tag(){const r=rec();return r?'ok2:'+r.slice(-16):''}
 function wait(){try{const f=JSON.parse(localStorage.getItem(FK)||'{}');if(f.n>=5){const w=f.t+30000-Date.now();if(w>0)return Math.ceil(w/1000)}}catch(e){}return 0}
 function fail(bad){try{if(!bad){localStorage.removeItem(FK);return}const f=JSON.parse(localStorage.getItem(FK)||'{}');const n=f.n>=5?1:(f.n||0)+1;localStorage.setItem(FK,JSON.stringify({n,t:Date.now()}))}catch(e){}}
-async function check(pw){const r=rec();if(!r||!norm(pw))return false;const p=r.split('$');let d;try{d=await der(pw,ub(p[2]),+p[1])}catch(e){return false}const h=ub(p[3]);let x=d.length^h.length;for(let i=0;i<d.length&&i<h.length;i++)x|=d[i]^h[i];fail(x!==0);return x===0}
+async function one(pw,r){const p=r.split('$');let d;try{d=await der(pw,ub(p[2]),+p[1])}catch(e){return false}const h=ub(p[3]);let x=d.length^h.length;for(let i=0;i<d.length&&i<h.length;i++)x|=d[i]^h[i];return x===0}
+async function check(pw){if(!norm(pw))return false;/* v376: يقبل رمز هذا الجهاز أو الرمز العام، حتى لو الجهاز عليه رمز قديم مختلف */const L=[local(),valid(PUB)?PUB:''].filter((r,i,A)=>r&&A.indexOf(r)===i);if(!L.length)return false;let ok=false;for(const r of L){if(await one(pw,r)){ok=true;break}}fail(!ok);return ok}
 function rule(pw){const t=norm(pw);if(t.length<10)return 'الرمز لازم يكون 10 خانات أو أكثر';if(!/\p{L}/u.test(t)||!/\d/.test(t))return 'لازم يكون بالرمز حروف وأرقام سوا';return ''}
 async function set(pw){const s=crypto.getRandomValues(new Uint8Array(16));const r='p2$'+IT+'$'+b64(s)+'$'+b64(await der(pw,s,IT));try{localStorage.setItem(LK,r);localStorage.setItem(K,'ok2:'+r.slice(-16));localStorage.removeItem('mawqif_lock');localStorage.removeItem(FK)}catch(e){}return r}
 return{rec,check,rule,set,tag,wait,K,hasPub:()=>valid(PUB),hasLocal:()=>!!local()};
@@ -2239,7 +2240,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 375 — 03/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 376 — 03/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3553,7 +3554,7 @@ const DIR_COL=['','#0b1a2e','#b42318','#1a7f37','#1F4E9A','#7a3db8','#b45309'];
 let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=false,DIROK=false;
 /* قفل بيانات الدليل برمز الدخول نفسه (v366) */
 async function dirCodeOk(t){try{return !!window.MGATE&&await window.MGATE.check(t)}catch(e){return false}}
-function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" data-nomic type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمز الدخول" style="width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
+function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" data-nomic type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمز الدخول الجديد (10 خانات أو أكثر)" style="direction:ltr;width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
  if(!window.MGATE||!MGATE.rec()){$('dpErr').textContent='ما محدد رمز دخول بعد';$('dpGo').textContent='تحديد رمز الدخول';$('dpGo').onclick=()=>gcSetup();$('dpIn').style.display='none';$('ov').classList.add('show');return}
  const go=async()=>{const v=$('dpIn').value;if(!v)return;const w=MGATE.wait();if(w){$('dpErr').textContent='محاولات كثيرة، انتظري '+w+' ثانية';return}$('dpErr').textContent='جارٍ التحقق…';if(await dirCodeOk(v)){DIROK=DIRFULL=true;closeSheet();renderDir()}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
  $('dpX').onclick=()=>closeSheet();$('dpGo').onclick=go;$('dpIn').onkeydown=e=>{if(e.key==='Enter')go()};
