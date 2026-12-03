@@ -2213,6 +2213,12 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button class="btn" type="button" id="gcSet" style="width:100%">تغيير رمز الدخول</button>
   </div>
   <div class="card">
+    <h2 class="sec">☁️ المزامنة السحابية</h2>
+    <p class="hint">نفس البيانات على الموبايل والحاسبة تلقائياً. تتشفّر على الجهاز بكلمة سر الخزنة قبل الرفع.</p>
+    <div class="hint" id="cldInfo" style="background:#f6f8fb;border-radius:8px;padding:6px 8px;margin:4px 0 8px"></div>
+    <div class="row2" id="cldBtns" style="margin-top:0;flex-wrap:wrap"></div>
+  </div>
+  <div class="card">
     <h2 class="sec">🔐 الخزنة المشفّرة</h2>
     <p class="hint">كل البيانات وصور المستمسكات تُشفَّر على جهازج بكلمة سر خاصة قبل الرفع، ومحد يكدر يقرأها بدونها. ارفعي من الموبايل ونزّلي على الحاسبة.</p>
     <div class="hint" id="vaultInfo" style="background:#f6f8fb;border-radius:8px;padding:6px 8px;margin:4px 0 8px"></div>
@@ -2233,7 +2239,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 374 — 03/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 375 — 03/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred">المهندسة ريم هيثم جمال</span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -2492,7 +2498,7 @@ function dupAsk(){try{let o=document.getElementById('dupOv');const L=dupFind();i
     save();try{render()}catch(e){}toast(a==='mv'||a==='bs'||a==='bd'?'تم النقل':'تُرك كما هو');dupAsk()}}catch(e){}}
 setTimeout(()=>{if(S.emps.length)dupAsk()},1800);
 /* v347–v349: ترحيلات الأسماء طُبِّقت على الأجهزة وأُزيلت من الكود العام في v350 */
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على هذا الجهاز');return}try{window.__cldDirty&&window.__cldDirty()}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 const today=new Date();
@@ -4066,6 +4072,137 @@ async function vaultDown(pw){if(vBusy)return;pw=pw||vLS(VPW);if(!pw){vAskPw(p=>v
  if(!vLS(VPW))vLS(VPW,pw);vLS(VAT,String(Date.now()));toast('✅ تم تنزيل البيانات');setTimeout(()=>location.reload(),900)}
 window.vaultDown=()=>vaultDown();
 $('vaultUp').onclick=()=>vaultUp();$('vaultDown').onclick=()=>vaultDown();$('vaultSet').onclick=()=>vSetup();vInfo();
+/* ---------- المزامنة السحابية (v374): Supabase — حساب بالبريد، مساحة قسم وحدة، البيانات مشفّرة على الجهاز بكلمة سر الخزنة قبل الرفع ---------- */
+const SBU='https://envoqzgtjugwtvcvxftq.supabase.co',SBK='sb_publishable_g6gvpZK4X78Xz4l73tougA_k5GzwetM';
+const CK={ses:'mawqif_cld',ws:'mawqif_cldw',ver:'mawqif_cldv',dirty:'mawqif_clddirty',at:'mawqif_cldat',role:'mawqif_cldr',h:'mawqif_cldh'};
+let cBusy=0,cApplying=0,cT=0,cLastPull=0,cInfoMsg='';
+const cGet=()=>{try{return JSON.parse(vLS(CK.ses)||'null')}catch(e){return null}};
+const cSet=s=>vLS(CK.ses,s?JSON.stringify(s):'');
+const cB64d=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const CERR={net:'تعذّر الاتصال — تأكدي من الإنترنت',auth:'انتهت جلسة الدخول — سجّلي دخول مرة ثانية',perm:'ما عندج صلاحية لهذا',pw:'كلمة سر البيانات غير صحيحة',fmt:'بيانات السحابة تالفة'};
+function cMsg(e){const m=(e&&e.message)||'';if(CERR[m])return CERR[m];
+ if(/Invalid login credentials/i.test(m))return 'البريد أو كلمة السر غلط';
+ if(/Email not confirmed/i.test(m))return 'البريد غير مؤكَّد بعد — افتحي الإيميل اللي وصلج ودوسي رابط التأكيد (أعضاء القسم يتأكدون لمن تضيفهم المالكة)';
+ if(/already registered|already been registered/i.test(m))return 'هذا البريد عنده حساب — سجّلي دخول';
+ if(/Password should be|weak/i.test(m))return 'كلمة السر ضعيفة — خلّيها 10 خانات أو أكثر بحروف وأرقام';
+ if(/rate limit|too many/i.test(m))return 'محاولات كثيرة — انتظري شوية وحاولي';
+ if(/invalid.*email|email.*invalid/i.test(m))return 'البريد غير صحيح';
+ return m||'صار خطأ — حاولي مرة ثانية'}
+async function cHttp(path,body,tok){let r;try{r=await fetch(SBU+path,{method:'POST',cache:'no-store',headers:{apikey:SBK,Authorization:'Bearer '+(tok||SBK),'Content-Type':'application/json'},body:JSON.stringify(body||{})})}catch(e){throw new Error('net')}
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const m=j&&(j.msg||j.message||j.error_description||j.error);if(r.status===401&&tok)throw new Error('auth');if(j&&j.code==='42501')throw new Error(m||'perm');throw new Error(m||(r.status>=500?'net':'err'))}
+ return j}
+function cKeep(j,email){if(!j||!j.access_token)return null;const s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)*1000),email:(j.user&&j.user.email)||email||''};cSet(s);return s}
+async function cTok(){let s=cGet();if(!s)throw new Error('auth');if(Date.now()<s.exp-90000)return s.at;
+ let j;try{j=await cHttp('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.rt})}catch(e){if(e.message==='net')throw e;cSet(null);throw new Error('auth')}
+ s=cKeep(j,s.email);if(!s)throw new Error('auth');return s.at}
+const cRpc=async(fn,args)=>cHttp('/rest/v1/rpc/'+fn,args||{},await cTok());
+const cRole=()=>vLS(CK.role),cWs=()=>vLS(CK.ws),cCanW=()=>/^(owner|editor)$/.test(cRole());
+const cOn=()=>!!(cGet()&&cWs());
+const cRoleName=r=>({owner:'المالكة',editor:'محرّر (يقرأ ويعدّل)',viewer:'مشاهد (يقرأ فقط)'})[r]||r;
+function cSnap(){const o=JSON.parse(JSON.stringify(S));delete o.gk;return o}
+function cHash(o){const t=JSON.stringify(o||cSnap());let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)}return (h>>>0).toString(36)+'.'+t.length}
+const cIsDirty=()=>vLS(CK.dirty)==='1'&&cHash()!==vLS(CK.h);
+function cLocalCount(){try{return (S.emps||[]).length+(S.dir||[]).length+Object.keys(S.rec||{}).length}catch(e){return 0}}
+/* كلمة سر البيانات = كلمة سر الخزنة نفسها */
+function cPw(twice){return new Promise(ok=>{const p=vLS(VPW);if(p){ok(p);return}
+ cSheet(`<b>كلمة سر البيانات</b><div style="font-size:13px;margin:4px 0">البيانات تتشفّر على الجهاز بهاي الكلمة قبل ما تنرفع، ومحد يكدر يقراها بدونها — ولا حتى الشركة المستضيفة. هي نفسها كلمة سر الخزنة، ونفسها على كل الأجهزة.</div>
+ <input id="cP1" type="password" autocomplete="new-password" placeholder="كلمة السر (12 خانة أو أكثر)" style="${VIN}">${twice?`<input id="cP2" type="password" autocomplete="new-password" placeholder="أعيدي كتابتها" style="${VIN}"><div style="background:#fff7e0;border:1px solid #d4af37;border-radius:10px;padding:8px;font-size:13px;margin-bottom:10px">إذا نسيتيها ما تنفتح بيانات السحابة. اكتبيها بمكان أمين.</div>`:''}
+ <div id="cErr" style="color:#b42318;font-weight:700;text-align:center;min-height:20px"></div><button type="button" class="btn pri" id="cGo" style="width:100%">متابعة</button>`,()=>{
+  const go=()=>{const a=$('cP1').value,b=twice?$('cP2').value:a;if(a.length<12){$('cErr').textContent='لازم 12 خانة أو أكثر';return}if(a!==b){$('cErr').textContent='الكلمتين مو متطابقات';return}closeSheet();ok(a)};
+  $('cGo').onclick=go;setTimeout(()=>{try{$('cP1').focus()}catch(e){}},120)},()=>ok(''))})}
+function cSheet(html,bind,onX){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">☁️ المزامنة السحابية</div><div class="edtop"><button class="xtop" type="button" id="cX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div class="vbox" style="padding:10px 4px">${html}</div>`;$('cX').onclick=()=>{closeSheet();onX&&onX()};bind&&bind();$('ov').classList.add('show')}
+/* رفع */
+async function cPush(manual){if(!cOn()||!cCanW()||cBusy)return;const pw=vLS(VPW);if(!pw){if(manual){const p=await cPw(1);if(!p)return;vLS(VPW,p);vInfo()}else return}
+ const o=cSnap(),hh=cHash(o);if(!manual&&hh===vLS(CK.h)){vLS(CK.dirty,'');cInfo();return}
+ cBusy=1;cStat('⏳ جاري الرفع…');try{
+  const u8=await vEnc({kind:'mgcloud',t:Date.now(),S:o},vLS(VPW));const e=vB64(u8);
+  if(e.length>20e6)throw new Error('البيانات كبيرة جداً على المزامنة');
+  const r=(await cRpc('save_state',{p_ws:cWs(),p_doc:{e,t:Date.now(),n:(S.emps||[]).length},p_base:+vLS(CK.ver)||0}))[0]||{};
+  if(r.ok){vLS(CK.ver,String(r.version));vLS(CK.h,hh);vLS(CK.dirty,cHash()===hh?'':'1');vLS(CK.at,String(Date.now()));cStat('');if(manual)toast('✅ تم الرفع للسحابة')}
+  else{cBusy=0;cStat('');await cPull(true,true);return}}
+ catch(e){cStat('⚠️ '+cMsg(e));if(e.message==='auth')cOut(1);if(manual)toast('❌ '+cMsg(e))}finally{cBusy=0;cInfo()}}
+function cDirty(){if(cApplying||!cOn()||!cCanW())return;vLS(CK.dirty,'1');clearTimeout(cT);cT=setTimeout(()=>cPush(),4000)}
+window.__cldDirty=cDirty;
+/* تنزيل */
+async function cPull(manual,afterConflict){if(!cOn()||cBusy)return;cLastPull=Date.now();cBusy=1;let st;
+ try{st=(await cRpc('get_state',{p_ws:cWs()}))[0]}catch(e){cBusy=0;cStat('⚠️ '+cMsg(e));if(e.message==='auth')cOut(1);else if(e.message==='perm'||/صلاحية/.test(e.message)){vLS(CK.ws,'');vLS(CK.role,'')}if(manual)toast('❌ '+cMsg(e));cInfo();return}
+ cBusy=0;if(!st){cInfo();return}
+ const sv=+st.version||0,lv=+vLS(CK.ver)||0,dirty=cIsDirty();
+ if(sv===0||!st.doc||!st.doc.e){if(cCanW()&&(dirty||cLocalCount()))await cPush(manual);else if(manual)toast('السحابة فارغة');cInfo();return}
+ if(sv===lv&&!afterConflict){if(dirty)await cPush(manual);else if(manual)toast('✅ كل شي متزامن');cInfo();return}
+ if(!dirty||!cCanW()){await cApply(st,!manual);return}
+ cAsk(st)}
+async function cDec(st){let pw=vLS(VPW);for(let i=0;i<3;i++){if(!pw)pw=await cPw(0);if(!pw)return null;
+  try{const d=await vDec(cB64d(st.doc.e),pw);if(!vLS(VPW))vLS(VPW,pw);vInfo();return d}catch(e){if(e.message!=='pw'){toast('❌ '+cMsg(e));return null}vLS(VPW,'');pw='';toast('❌ كلمة سر البيانات غير صحيحة')}}return null}
+async function cApply(st,quiet){const d=await cDec(st);if(!d)return;if(d.kind!=='mgcloud'||!d.S||!d.S.emps){toast('❌ بيانات السحابة تالفة');return}
+ cApplying=1;try{const k0=gkey();S=normalize(d.S);fixNames(S);if(k0){S.gk=k0;gkPut(k0)}save()}finally{cApplying=0}
+ vLS(CK.ver,String(st.version));vLS(CK.h,cHash());vLS(CK.dirty,'');vLS(CK.at,String(Date.now()));
+ toast(quiet?'⬇️ وصلت تحديثات من السحابة':'✅ تم تنزيل بيانات السحابة');setTimeout(()=>location.reload(),900)}
+function cAsk(st){const when=vWhen(new Date(st.updated_at).getTime()),n=(st.doc&&st.doc.n)||0;
+ cSheet(`<div style="font-size:16px;font-weight:800;margin-bottom:8px">بيانات هذا الجهاز تختلف عن السحابة</div>
+ <div style="background:#f6f8fb;border-radius:10px;padding:8px;line-height:1.9;font-size:14px">☁️ السحابة: آخر تحديث ${when}${n?' — '+n+' اسم':''}<br>📱 هذا الجهاز: ${(S.emps||[]).length} اسم، فيه تعديلات ما انرفعت</div>
+ <div style="font-size:13px;margin:8px 0">اختاري وحدة تبقى. الثانية تنمسح. إذا ما متأكدة، نزّلي «نسخة احتياطية» من الإعدادات أولاً.</div>
+ <button type="button" class="btn pri" id="cUseC" style="width:100%">⬇️ خذي نسخة السحابة لهذا الجهاز</button>
+ <button type="button" class="btn" id="cUseL" style="width:100%;margin-top:8px">⬆️ ارفعي نسخة هذا الجهاز بدل السحابة</button>
+ <button type="button" class="btn" id="cLater" style="width:100%;margin-top:8px">لاحقاً</button>`,()=>{
+  $('cUseC').onclick=()=>{closeSheet();cApply(st,0)};
+  $('cUseL').onclick=()=>{if(!sure('نسخة هذا الجهاز راح تحل محل السحابة على كل الأجهزة. متأكدة؟'))return;closeSheet();vLS(CK.ver,String(st.version));vLS(CK.h,'');vLS(CK.dirty,'1');cPush(1)};
+  $('cLater').onclick=()=>closeSheet()})}
+/* حالة وواجهة */
+function cStat(t){cInfoMsg=t;cInfo()}
+function cInfo(){const b=$('cldInfo'),k=$('cldBtns');if(!b||!k)return;const s=cGet();let h='',bt='';
+ if(!s){h='غير مربوط. البيانات على هذا الجهاز فقط.';bt=`<button class="btn pri" type="button" id="cldIn">دخول</button><button class="btn gh" type="button" id="cldNew">حساب جديد</button>`}
+ else if(!cWs()){h='👤 '+esc(s.email)+'<br>'+(vLS('mawqif_cldcc')==='1'?'حسابج جاهز. أنشئي مساحة القسم حتى تبدي المزامنة.':'بانتظار إضافتج من المالكة. بعد ما تضيفج، دوسي «تحديث».');
+  bt=(vLS('mawqif_cldcc')==='1'?`<button class="btn pri" type="button" id="cldMk">إنشاء مساحة القسم</button>`:`<button class="btn pri" type="button" id="cldRe">تحديث</button>`)+`<button class="btn gh" type="button" id="cldOut">خروج</button>`}
+ else{const at=vLS(CK.at),d=cIsDirty();
+  h='👤 '+esc(s.email)+' — '+cRoleName(cRole())+'<br>'+(cInfoMsg||(d?'⏳ تعديلات بانتظار الرفع':'✅ متزامن'))+(at?' — آخر مزامنة: '+vWhen(+at):'')+(!vLS(VPW)?'<br>⚠️ اكتبي كلمة سر البيانات من «مزامنة الآن»':'')+(cRole()==='viewer'?'<br>حسابج للقراءة: تعديلاتج على هذا الجهاز ما تنرفع.':'');
+  bt=`<button class="btn pri" type="button" id="cldSync">🔄 مزامنة الآن</button>`+(cRole()==='owner'?`<button class="btn gh" type="button" id="cldMem">👥 الأعضاء</button>`:'')+`<button class="btn gh" type="button" id="cldOut">خروج</button>`}
+ b.innerHTML=h;k.innerHTML=bt;
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on('cldIn',()=>cLogin(0));on('cldNew',()=>cLogin(1));on('cldOut',()=>{if(sure('تسجيل خروج من المزامنة على هذا الجهاز؟ (بياناتج تبقى على الجهاز)'))cOut()});
+ on('cldRe',()=>cLink(1));on('cldMk',cMake);on('cldSync',async()=>{await cPull(1)});on('cldMem',cMembers)}
+function cOut(expired){const s=cGet();if(s&&!expired)cHttp('/auth/v1/logout',{},s.at).catch(()=>{});[CK.ses,CK.ws,CK.role,CK.ver,CK.dirty,CK.h,'mawqif_cldcc'].forEach(k=>vLS(k,''));cInfoMsg=expired?'⚠️ انتهت جلسة الدخول — سجّلي دخول مرة ثانية':'';cInfo()}
+function cLogin(isNew){cSheet(`<b>${isNew?'حساب جديد':'تسجيل الدخول'}</b>
+ <input id="cE" type="email" autocomplete="email" inputmode="email" placeholder="البريد الإلكتروني" style="${VIN}" data-nomic>
+ <input id="cW" type="password" autocomplete="${isNew?'new-password':'current-password'}" placeholder="كلمة سر الحساب${isNew?' (10 خانات أو أكثر)':''}" style="${VIN}" data-nomic>
+ ${isNew?`<input id="cW2" type="password" autocomplete="new-password" placeholder="أعيدي كتابة كلمة السر" style="${VIN}" data-nomic><div style="font-size:13px;line-height:1.8;margin-bottom:8px">المالكة: يوصلج إيميل تأكيد، دوسي الرابط بيه (إذا فتح صفحة ما تشتغل عادي) وارجعي سجّلي دخول.<br>أعضاء القسم: بعد الحساب، بلّغوا المالكة حتى تضيفكم من «الأعضاء».</div>`:''}
+ <div id="cErr" style="color:#b42318;font-weight:700;text-align:center;min-height:20px"></div>
+ <button type="button" class="btn pri" id="cGo" style="width:100%">${isNew?'إنشاء الحساب':'دخول'}</button>`,()=>{
+  const go=async()=>{const em=$('cE').value.trim().toLowerCase(),pw=$('cW').value,er=$('cErr');er.textContent='';
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='اكتبي البريد صحيح';return}
+   if(isNew){if(pw.length<10||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){er.textContent='كلمة السر 10 خانات أو أكثر، حروف وأرقام سوا';return}if(pw!==$('cW2').value){er.textContent='الكلمتين مو متطابقات';return}}
+   const b=$('cGo');b.disabled=true;b.textContent='⏳ …';
+   try{if(isNew){const j=await cHttp('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:em,password:pw});
+     if(!cKeep(j,em)){closeSheet();toast('✅ انسوّى الحساب');cSheet(`<div style="line-height:2;font-size:15px">✅ انسوّى الحساب: <b dir="ltr">${esc(em)}</b><br>• إذا أنتِ المالكة: افتحي بريدج ودوسي رابط التأكيد، بعدين ارجعي و«دخول».<br>• إذا عضو بالقسم: بلّغ المالكة حتى تضيفك، بعدين «دخول».</div><button type="button" class="btn pri" id="cOk" style="width:100%;margin-top:10px">تمام</button>`,()=>{$('cOk').onclick=()=>closeSheet()});cInfo();return}}
+    else cKeep(await cHttp('/auth/v1/token?grant_type=password',{email:em,password:pw}),em);
+    closeSheet();toast('✅ تم الدخول');await cLink(0)}
+   catch(e){er.textContent=cMsg(e);b.disabled=false;b.textContent=isNew?'إنشاء الحساب':'دخول'}};
+  $('cGo').onclick=go;$('cW').onkeydown=e=>{if(e.key==='Enter'&&!isNew)go()};setTimeout(()=>{try{$('cE').focus()}catch(e){}},120)})}
+async function cLink(manual){try{const r=(await cRpc('ws_info'))[0]||{};
+  if(r.workspace_id){const was=cWs();vLS(CK.ws,r.workspace_id);vLS(CK.role,r.role);vLS('mawqif_cldcc','');
+   if(!was){vLS(CK.ver,'0');vLS(CK.h,'');vLS(CK.dirty,cCanW()&&cLocalCount()?'1':'')}cInfo();await cPull(manual)}
+  else{vLS(CK.ws,'');vLS(CK.role,'');vLS('mawqif_cldcc',r.can_create?'1':'');cInfo();if(manual)toast(r.can_create?'أنشئي مساحة القسم':'لسه ما انضافيتي — بلّغي المالكة')}}
+ catch(e){toast('❌ '+cMsg(e));if(e.message==='auth')cOut(1)}}
+async function cMake(){const pw=await cPw(1);if(!pw)return;vLS(VPW,pw);vInfo();
+ try{await cRpc('create_workspace',{p_name:'قسم السيطرة الذاتية'});toast('✅ انسوّت مساحة القسم');await cLink(0)}catch(e){toast('❌ '+cMsg(e))}}
+async function cMembers(){let L=[];try{L=await cRpc('list_members',{p_ws:cWs()})}catch(e){toast('❌ '+cMsg(e));return}
+ const rows=L.map(m=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid #e5e9f0;padding:7px 0"><div style="flex:1;min-width:0"><b>${esc(m.display_name||'—')}</b><div dir="ltr" style="font-size:12px;color:#556;text-align:right;overflow-wrap:anywhere">${esc(m.email)}</div><div style="font-size:12px">${cRoleName(m.role)}</div></div>${m.role==='owner'?'':`<button type="button" class="btn red sm" data-cdel="${esc(m.user_id)}" style="margin:0">إزالة</button>`}</div>`).join('');
+ cSheet(`<b>أعضاء مساحة القسم</b><div style="margin:6px 0 12px">${rows||'—'}</div>
+ <b>إضافة عضو</b><div style="font-size:13px;margin:4px 0">الشخص يسوي «حساب جديد» من التطبيق بموبايله أولاً، بعدين اكتبي بريده هنا. الإضافة تفعّل حسابه.</div>
+ <input id="cmE" type="email" inputmode="email" placeholder="بريده الإلكتروني" style="${VIN}" data-nomic>
+ <input id="cmN" type="text" placeholder="الاسم (يظهر بالقائمة)" style="${VIN};direction:rtl">
+ <select id="cmR" style="${VIN};direction:rtl"><option value="editor">محرّر — يقرأ ويعدّل</option><option value="viewer">مشاهد — يقرأ فقط</option></select>
+ <div style="background:#fff7e0;border:1px solid #d4af37;border-radius:10px;padding:8px;font-size:13px;margin-bottom:8px">العضو يحتاج كلمة سر البيانات حتى يفتحها. أعطيها بس للي تثقين بيهم.</div>
+ <div id="cErr" style="color:#b42318;font-weight:700;text-align:center;min-height:20px"></div><button type="button" class="btn pri" id="cmAdd" style="width:100%">إضافة</button>`,()=>{
+  $('cmAdd').onclick=async()=>{const em=$('cmE').value.trim();if(!em){$('cErr').textContent='اكتبي البريد';return}
+   try{await cRpc('add_member',{p_ws:cWs(),p_email:em,p_role:$('cmR').value,p_name:$('cmN').value.trim()||null});toast('✅ تمت الإضافة');cMembers()}catch(e){$('cErr').textContent=cMsg(e)}};
+  $('sheet').querySelectorAll('[data-cdel]').forEach(b=>b.onclick=async()=>{if(!sure('إزالة هذا العضو من مساحة القسم؟'))return;
+   try{await cRpc('remove_member',{p_ws:cWs(),p_user:b.dataset.cdel});toast('تمت الإزالة');cMembers()}catch(e){toast('❌ '+cMsg(e))}})})}
+cInfo();
+window.addEventListener('online',()=>{if(cOn()&&cIsDirty())cPush()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cOn()&&Date.now()-cLastPull>60000)cPull(0)});
+if(cGet())setTimeout(()=>{if(cWs()){if(cCanW()&&vLS(CK.h)&&cHash()!==vLS(CK.h))vLS(CK.dirty,'1');cPull(0)}else cLink(0)},2500);
 
 /* ---------- رمز الدخول (v371): التغيير من الإعدادات، والرمز لا يُحفظ، فقط بصمته PBKDF2 ---------- */
 function gcInfo(){const G=window.MGATE,el=$('gcInfo');if(!G||!el)return;el.textContent=G.hasLocal()?'رمز خاص مفعّل على هذا الجهاز'+(G.hasPub()?'':' (بعده ما مفعّل على باقي الأجهزة)'):G.hasPub()?'رمز التطبيق العام مفعّل':'ما محدد رمز دخول بعد'}
