@@ -2242,7 +2242,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 379 — 03/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 380 — 05/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -5771,7 +5771,7 @@ function setBtn(){const b=document.getElementById('instBtn'),h=document.getEleme
 function bindBtn(){const b=document.getElementById('instBtn');if(!b)return;setBtn();b.onclick=()=>{if(dp){dp.prompt();dp.userChoice.then(r=>{if(r.outcome==='accepted'){try{localStorage.setItem('mawqif_inst','1')}catch(_){}setBtn()}dp=null})}else guide()}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindBtn);else bindBtn();
 if(SA())return;const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),And=/Android/.test(ua);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;show()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setBtn()}); /* v380: بدون شريط تثبيت تلقائي */
 window.addEventListener('appinstalled',()=>{dp=null;setTimeout(setBtn,0);const b=document.getElementById('insB');if(b)b.remove();try{localStorage.setItem('mawqif_inst','1')}catch(_){}});
 function hidden(){try{const t=+localStorage.getItem('mawqif_insX')||0;return localStorage.getItem('mawqif_inst')==='1'||t>0}catch(_){return false}}
 function show(){if(SA()||hidden()||document.getElementById('insB'))return;const b=document.createElement('div');b.id='insB';
@@ -5782,8 +5782,7 @@ function guide(){let g=document.getElementById('insG');if(g)g.remove();g=documen
  const st=iOS?(/CriOS/.test(ua)?['اضغط زر المشاركة <b>⬆︎</b> بأعلى الشاشة (جنب الرابط)','اختر <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«إضافة»</b>']:['اضغط زر المشاركة <b>⬆︎</b> بأسفل الشاشة','انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«إضافة»</b>']):And?['اضغط النقاط الثلاث <b>⋮</b> بأعلى المتصفح','اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«تثبيت»</b>']:['افتح الرابط بمتصفح <b>Chrome</b> أو <b>Edge</b>','اضغط أيقونة التثبيت <b>⊕</b> بآخر شريط العنوان، أو القائمة <b>⋮</b> ← «تثبيت التطبيق»','اضغط <b>«تثبيت»</b> — تطلع الأيقونة على سطح المكتب'];
  g.innerHTML='<div class="igc"><img src="icon3-192.png" alt=""><h3>تثبيت تطبيق السيطرة الذاتية</h3><ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol><button type="button" id="insOk">تمام</button></div>';
  document.body.appendChild(g);g.onclick=e=>{if(e.target===g||e.target.id==='insOk')g.remove()}}
-const go=()=>setTimeout(()=>{if(dp||iOS||!('BeforeInstallPromptEvent' in window))show()},2500);
-if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
+void show;})();
 </script>
 <script>
 /* v328 زر مسح لأي حقل كتابة (عند الخطأ) + تراجع */
@@ -6052,7 +6051,7 @@ window.fillOwn=fillOwn;
   document.body.appendChild(m);
   m.querySelector('#nmLater').onclick=()=>m.remove();
   m.querySelector('#nmOk').onclick=()=>{const v=k=>m.querySelector(k).value.trim();S.ownN=v('#nmO');S.mgrN=v('#nmM');S.dSigN=v('#nmS');A.save();A.mgrApply();fillOwn();m.remove();A.toast('تم الحفظ')}}
- setTimeout(ask,2500)})();
+ /* v380: أُلغيت نافذة «الأسماء صارت خاصة» بطلب المالكة؛ الأسماء الثلاثة تُكتب من الإعدادات وتجي مع النسخة الاحتياطية */})();
 </script>
 </body>
 </html>
