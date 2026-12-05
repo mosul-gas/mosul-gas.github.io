@@ -2242,7 +2242,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 378 — 03/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 379 — 03/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -4138,10 +4138,37 @@ async function cPull(manual,afterConflict){if(!cOn()||cBusy)return;cLastPull=Dat
  cAsk(st)}
 async function cDec(st){let pw=vLS(VPW);for(let i=0;i<3;i++){if(!pw)pw=await cPw(0);if(!pw)return null;
   try{const d=await vDec(cB64d(st.doc.e),pw);if(!vLS(VPW))vLS(VPW,pw);vInfo();return d}catch(e){if(e.message!=='pw'){toast('❌ '+cMsg(e));return null}vLS(VPW,'');pw='';toast('❌ كلمة سر البيانات غير صحيحة')}}return null}
-async function cApply(st,quiet){const d=await cDec(st);if(!d)return;if(d.kind!=='mgcloud'||!d.S||!d.S.emps){toast('❌ بيانات السحابة تالفة');return}
+/* حماية البيانات: نسخة سابقة قبل أي تنزيل، ورفض نسخة سحابية أقل أسماء بدون سؤال */
+function pvDB(){return new Promise((ok,no)=>{const r=indexedDB.open('mawqif_prev',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function pvPut(o){const db=await pvDB();return new Promise((ok,no)=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(o,'last');t.oncomplete=()=>ok();t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})}
+async function pvGet(){try{const db=await pvDB();return await new Promise(ok=>{const r=db.transaction('p').objectStore('p').get('last');r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}catch(e){return null}}
+function cNames(s){try{return Math.max((s.emps||[]).length,(s.dir||[]).length)}catch(e){return 0}}
+async function pvSnap(){if(!cLocalCount())return true;try{await pvPut({t:Date.now(),n:cNames(S),S:JSON.parse(JSON.stringify(S))});return true}catch(e){return false}}
+async function pvRestore(){const p=await pvGet();if(!p||!p.S){toast('ما كو بيانات سابقة محفوظة على هذا الجهاز');return}
+ if(!sure('ترجّعين بيانات هذا الجهاز مثل ما كانت بتاريخ '+vWhen(p.t)+' ('+(p.n||0)+' اسم)؟\nالبيانات الحالية تنحفظ بدالها، فتكدرين ترجعيها بنفس الزر.'))return;
+ const cur=cLocalCount()?{t:Date.now(),n:cNames(S),S:JSON.parse(JSON.stringify(S))}:null;
+ cApplying=1;try{const k0=gkey();S=normalize(p.S);fixNames(S);if(k0){S.gk=k0;gkPut(k0)}save()}finally{cApplying=0}
+ try{if(cur)await pvPut(cur)}catch(e){}
+ if(cOn())vLS(CK.dirty,'1');
+ toast('✅ رجعت البيانات السابقة');setTimeout(()=>location.reload(),900)}
+window.__pvRestore=pvRestore;window.__pvHas=async()=>!!(await pvGet());
+function cFewer(st,d,ln,cn,quiet){cSheet(`<div style="font-size:16px;font-weight:800;margin-bottom:8px">⚠️ نسخة السحابة فيها أسماء أقل</div>
+ <div style="background:#fff4e5;border-radius:10px;padding:8px;line-height:1.9;font-size:14px">☁️ السحابة: ${cn} اسم — آخر تحديث ${vWhen(new Date(st.updated_at).getTime())}<br>📱 هذا الجهاز: ${ln} اسم</div>
+ <div style="font-size:13px;margin:8px 0">إذا أخذتي نسخة السحابة، تختفي الأسماء الزايدة من هذا الجهاز. ما راح ينزل شي إلا بموافقتج.</div>
+ <button type="button" class="btn pri" id="cfKeep" style="width:100%">📱 أبقي بيانات هذا الجهاز</button>
+ ${cCanW()?'<button type="button" class="btn" id="cfUp" style="width:100%;margin-top:8px">⬆️ ارفعي نسخة هذا الجهاز بدل السحابة</button>':''}
+ <button type="button" class="btn gh" id="cfTake" style="width:100%;margin-top:8px">⬇️ خذي نسخة السحابة رغم ذلك</button>`,()=>{
+  $('cfKeep').onclick=()=>{vLS('mawqif_cldskip',String(st.version));closeSheet();toast('بقت بيانات هذا الجهاز كما هي')};
+  if($('cfUp'))$('cfUp').onclick=()=>{if(!sure('نسخة هذا الجهاز راح تحل محل السحابة على كل الأجهزة. متأكدة؟'))return;closeSheet();vLS(CK.ver,String(st.version));vLS(CK.h,'');vLS(CK.dirty,'1');cPush(1)};
+  $('cfTake').onclick=()=>{if(!sure('تنزل نسخة السحابة ('+cn+' اسم) بدل بيانات هذا الجهاز ('+ln+' اسم). تنحفظ نسخة من بيانات الجهاز وتكدرين ترجعيها من «رجّعي البيانات السابقة». تكملين؟'))return;closeSheet();cApply(st,quiet,1,d)}},
+  ()=>vLS('mawqif_cldskip',String(st.version)))}
+async function cApply(st,quiet,force,dd){const d=dd||await cDec(st);if(!d)return;if(d.kind!=='mgcloud'||!d.S||!d.S.emps){toast('❌ بيانات السحابة تالفة');return}
+ const ln=cNames(S),cn=cNames(d.S);
+ if(!force&&ln>cn){if(quiet&&vLS('mawqif_cldskip')===String(st.version))return;cFewer(st,d,ln,cn,quiet);return}
+ if(!(await pvSnap())&&!sure('تعذّر حفظ نسخة من بيانات هذا الجهاز قبل التنزيل. تكملين بدونها؟'))return;
  cApplying=1;try{const k0=gkey();S=normalize(d.S);fixNames(S);if(k0){S.gk=k0;gkPut(k0)}save()}finally{cApplying=0}
  vLS(CK.ver,String(st.version));vLS(CK.h,cHash());vLS(CK.dirty,'');vLS(CK.at,String(Date.now()));
- toast(quiet?'⬇️ وصلت تحديثات من السحابة':'✅ تم تنزيل بيانات السحابة');setTimeout(()=>location.reload(),900)}
+ vLS('mawqif_cldskip','');toast(quiet?'⬇️ وصلت تحديثات من السحابة':'✅ تم تنزيل بيانات السحابة');setTimeout(()=>location.reload(),900)}
 function cAsk(st){const when=vWhen(new Date(st.updated_at).getTime()),n=(st.doc&&st.doc.n)||0;
  cSheet(`<div style="font-size:16px;font-weight:800;margin-bottom:8px">بيانات هذا الجهاز تختلف عن السحابة</div>
  <div style="background:#f6f8fb;border-radius:10px;padding:8px;line-height:1.9;font-size:14px">☁️ السحابة: آخر تحديث ${when}${n?' — '+n+' اسم':''}<br>📱 هذا الجهاز: ${(S.emps||[]).length} اسم، فيه تعديلات ما انرفعت</div>
@@ -4161,8 +4188,9 @@ function cInfo(){const b=$('cldInfo'),k=$('cldBtns');if(!b||!k)return;const s=cG
  else{const at=vLS(CK.at),d=cIsDirty();
   h='👤 '+esc(s.email)+' — '+cRoleName(cRole())+'<br>'+(cInfoMsg||(d?'⏳ تعديلات بانتظار الرفع':'✅ متزامن'))+(at?' — آخر مزامنة: '+vWhen(+at):'')+(!vLS(VPW)?'<br>⚠️ اكتبي كلمة سر البيانات من «مزامنة الآن»':'')+(cRole()==='viewer'?'<br>حسابج للقراءة: تعديلاتج على هذا الجهاز ما تنرفع.':'');
   bt=`<button class="btn pri" type="button" id="cldSync">🔄 مزامنة الآن</button>`+(cRole()==='owner'?`<button class="btn gh" type="button" id="cldMem">👥 الأعضاء</button>`:'')+`<button class="btn gh" type="button" id="cldOut">خروج</button>`}
- b.innerHTML=h;k.innerHTML=bt;
- const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ b.innerHTML=h;k.innerHTML=bt+`<button class="btn gh" type="button" id="cldPrev" style="display:none">↩️ رجّعي البيانات السابقة</button>`;
+ pvGet().then(p=>{const e=$('cldPrev');if(p&&e){e.style.display='';e.title='نسخة بتاريخ '+vWhen(p.t)+' — '+(p.n||0)+' اسم'}});
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on('cldPrev',pvRestore);
  on('cldIn',()=>cLogin(0));on('cldNew',()=>cLogin(1));on('cldOut',()=>{if(sure('تسجيل خروج من المزامنة على هذا الجهاز؟ (بياناتج تبقى على الجهاز)'))cOut()});
  on('cldRe',()=>cLink(1));on('cldMk',cMake);on('cldSync',async()=>{await cPull(1)});on('cldMem',cMembers)}
 function cOut(expired){const s=cGet();if(s&&!expired)cHttp('/auth/v1/logout',{},s.at).catch(()=>{});[CK.ses,CK.ws,CK.role,CK.ver,CK.dirty,CK.h,'mawqif_cldcc'].forEach(k=>vLS(k,''));cInfoMsg=expired?'⚠️ انتهت جلسة الدخول — سجّلي دخول مرة ثانية':'';cInfo()}
@@ -5895,7 +5923,7 @@ html body #viewSettings p:has(>.rcred){display:table;margin:10px auto 4px!import
  addEventListener('resize',()=>{document.querySelectorAll('.b3').forEach(e=>{e._b3s=null});go()});
  setInterval(go,1500);go();
  // v350: جهاز جديد بلا أسماء — زر استرجاع النسخة الاحتياطية
- try{if(window.__noNames){const nb=document.createElement('div');nb.id='noNames';nb.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;background:#0b2447;color:#fff;border:2px solid #d4af37;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px';nb.innerHTML='<span style="flex:1 1 200px">لا توجد أسماء منتسبين على هذا الجهاز. استرجع النسخة الاحتياطية لتظهر الأسماء.</span><button type="button" id="nbV" class="btn pri" style="margin:0">🔐 من الخزنة</button><button type="button" id="nbGo" class="btn" style="margin:0">استرجاع نسخة</button><button type="button" id="nbX" class="btn" style="margin:0" aria-label="إغلاق">✕</button>';document.body.appendChild(nb);document.getElementById('nbGo').onclick=()=>{nb.remove();const f=document.getElementById('restoreFile');if(f)f.click()};document.getElementById('nbX').onclick=()=>nb.remove();document.getElementById('nbV').onclick=()=>{nb.remove();window.vaultDown&&window.vaultDown()}}}catch(e){}
+ try{if(window.__noNames){const nb=document.createElement('div');nb.id='noNames';nb.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;background:#0b2447;color:#fff;border:2px solid #d4af37;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px';nb.innerHTML='<span style="flex:1 1 200px">لا توجد أسماء منتسبين على هذا الجهاز. استرجع النسخة الاحتياطية لتظهر الأسماء.</span><button type="button" id="nbV" class="btn pri" style="margin:0">🔐 من الخزنة</button><button type="button" id="nbGo" class="btn" style="margin:0">استرجاع نسخة</button><button type="button" id="nbX" class="btn" style="margin:0" aria-label="إغلاق">✕</button>';document.body.appendChild(nb);document.getElementById('nbGo').onclick=()=>{nb.remove();const f=document.getElementById('restoreFile');if(f)f.click()};document.getElementById('nbX').onclick=()=>nb.remove();document.getElementById('nbV').onclick=()=>{nb.remove();window.vaultDown&&window.vaultDown()};if(window.__pvHas)window.__pvHas().then(h=>{if(!h||!nb.isConnected)return;const pb=document.createElement('button');pb.type='button';pb.className='btn';pb.style.margin='0';pb.textContent='↩️ البيانات السابقة';pb.onclick=()=>{nb.remove();window.__pvRestore()};nb.insertBefore(pb,document.getElementById('nbX'))})}}catch(e){}
  // اسم المصممة بالشاشة الرئيسية
  const hg=document.getElementById('hGrid');if(hg&&!document.querySelector('.hcred')){const d=document.createElement('div');d.className='hcred';d.innerHTML='<small>إعداد وتصميم</small><span class="rcred"></span>';hg.parentNode.insertBefore(d,hg.nextSibling)}
 })();
