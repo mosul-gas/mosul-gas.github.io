@@ -2242,7 +2242,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 381 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 382 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -2478,6 +2478,15 @@ function fixNames(st){const n=t=>String(t||'').replace(/^\s*م\s*\.\s*|^\s*م\s+
 if(fixNames(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* v350: لا أسماء مدمجة بالكود العام — الأسماء تأتي من النسخة الاحتياطية على الجهاز */
 window.__noNames=!S.emps.length;
+/* v382: الأسماء ثابتة على الجهاز — نسخة داخلية (IndexedDB) تنحفظ مع كل تعديل، وإذا انمسحت الأسماء ترجع تلقائياً بدون أي نافذة */
+function kpDB(n,st){return new Promise((ok,no)=>{const r=indexedDB.open(n,1);r.onupgradeneeded=()=>r.result.createObjectStore(st);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function kpGet(n,st,k){try{const db=await kpDB(n,st);return await new Promise(ok=>{const q=db.transaction(st).objectStore(st).get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function kpPut(o){const db=await kpDB('mawqif_keep','k');return new Promise((ok,no)=>{const t=db.transaction('k','readwrite');t.objectStore('k').put(o,'last');t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})}
+let kpT=0;function keepLater(){if(!S||!(S.emps||[]).length)return;clearTimeout(kpT);kpT=setTimeout(()=>{kpPut({t:Date.now(),S:JSON.parse(JSON.stringify(S))}).catch(()=>{})},1500)}
+(async()=>{try{if(S.emps.length){keepLater();return}if(sessionStorage.getItem('kpBack'))return;
+ let k=await kpGet('mawqif_keep','k','last');if(!k||!k.S||!(k.S.emps||[]).length){const p=await kpGet('mawqif_prev','p','last');if(p&&p.S&&(p.S.emps||[]).length)k=p}
+ if(!k||!k.S||!(k.S.emps||[]).length)return;sessionStorage.setItem('kpBack','1');
+ const g=S.gk;const r=normalize(k.S);fixNames(r);if(!r.gk&&g)r.gk=g;localStorage.setItem(KEY,JSON.stringify(r));location.reload()}catch(e){}})();
 /* v360: منع تكرار الأسماء — لا دمج تلقائي؛ تظهر قائمة بالمكرر والمالكة تختار «انقل» أو «اتركه» */
 function empNN(t){return String(t||'').replace(/^\s*م\s*\./,'').replace(/[أإآ]/g,'ا').replace(/ة(?=\s|$)/g,'ه').replace(/ى(?=\s|$)/g,'ي').replace(/[\s.]+/g,' ').trim()}
 function dupFind(){const out=[],sk=S.dupSkip||{};
@@ -2500,9 +2509,9 @@ function dupAsk(){try{let o=document.getElementById('dupOv');const L=dupFind();i
     if(a==='mv')dupMerge(x.d,x.m);else if(a==='kp')S.dupSkip[x.d.id+'>'+x.m.id]=1;
     else if(a==='bs')delete x.e.shift;else if(a==='bd')delete x.e.sec;else if(a==='bk')S.dupSkip['b|'+x.e.id]=1;
     save();try{render()}catch(e){}toast(a==='mv'||a==='bs'||a==='bd'?'تم النقل':'تُرك كما هو');dupAsk()}}catch(e){}}
-setTimeout(()=>{if(S.emps.length)dupAsk()},1800);
+/* v382: بدون نافذة تكرار الأسماء عند الفتح (قرار المالكة: لا نوافذ) */
 /* v347–v349: ترحيلات الأسماء طُبِّقت على الأجهزة وأُزيلت من الكود العام في v350 */
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على هذا الجهاز');return}try{window.__cldDirty&&window.__cldDirty()}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على هذا الجهاز');return}try{keepLater()}catch(e){}try{window.__cldDirty&&window.__cldDirty()}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 const today=new Date();
@@ -5818,7 +5827,7 @@ if(SA())return;const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(/M
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setBtn()}); /* v380: بدون شريط تثبيت تلقائي */
 window.addEventListener('appinstalled',()=>{dp=null;setTimeout(setBtn,0);const b=document.getElementById('insB');if(b)b.remove();try{localStorage.setItem('mawqif_inst','1')}catch(_){}});
 function hidden(){try{const t=+localStorage.getItem('mawqif_insX')||0;return localStorage.getItem('mawqif_inst')==='1'||t>0}catch(_){return false}}
-function show(){if(SA()||hidden()||document.getElementById('insB'))return;const b=document.createElement('div');b.id='insB';
+function show(){return;/* v382: بدون شريط التثبيت — التثبيت من الإعدادات */if(SA()||hidden()||document.getElementById('insB'))return;const b=document.createElement('div');b.id='insB';
  b.innerHTML='<button type="button" id="insGo"><img src="icon3-192.png" alt=""><span><b>ثبّت التطبيق على الشاشة</b><small>أيقونة وزارة الكهرباء — يفتح مثل التطبيق</small></span></button><button type="button" id="insX" aria-label="إغلاق">✕</button>';
  document.body.appendChild(b);document.getElementById('insX').onclick=()=>{b.remove();try{localStorage.setItem('mawqif_insX',Date.now())}catch(_){}};
  document.getElementById('insGo').onclick=()=>{if(dp){dp.prompt();dp.userChoice.then(r=>{if(r.outcome==='accepted')b.remove();dp=null})}else guide()}}
@@ -6108,7 +6117,7 @@ window.fillOwn=fillOwn;
   m.innerHTML='<div style="background:#fff;border:2px solid #d4af37;border-radius:18px;max-width:420px;width:100%;padding:18px;font-family:Cairo,sans-serif;text-align:center"><div style="font-size:20px;font-weight:900;color:#0b2447">📂 رجّعي بياناتك</div><div style="font-size:14.5px;color:#333;margin:8px 0 14px;line-height:1.9">'+(SA?'هذا التطبيق المثبّت جديد وفارغ. اختاري ملف «نسخة احتياطية السيطرة الذاتية» اللي حفظتيه، وترجع كل الأسماء والموقف والكتب.':'ما كو بيانات على هذا الجهاز. إذا عندك ملف «نسخة احتياطية السيطرة الذاتية» اختاريه وترجع كل البيانات.')+'</div><button type="button" id="rsPick" style="width:100%;border:0;border-radius:12px;padding:13px;background:#12315a;color:#fff;font:900 16px Cairo,sans-serif">📂 اختاري ملف النسخة الاحتياطية</button><button type="button" id="rsLater" style="width:100%;margin-top:8px;border:1.5px solid #12315a;background:#fff;color:#12315a;border-radius:12px;padding:10px;font:800 14px Cairo,sans-serif">لاحقاً</button></div>';
   document.body.appendChild(m);m.querySelector('#rsPick').onclick=()=>f.click();m.querySelector('#rsLater').onclick=()=>m.remove();
   f.addEventListener('change',()=>setTimeout(()=>{if(!empty())m.remove()},1500))}
- setTimeout(ask,1500)})();
+ /* v382: بدون نافذة (قرار المالكة: لا نوافذ أبداً) — الاسترجاع من الإعدادات، والأسماء ترجع تلقائياً من النسخة الداخلية */})();
 </script>
 </body>
 </html>
