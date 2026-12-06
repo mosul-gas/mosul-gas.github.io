@@ -906,7 +906,7 @@ body.subpage #viewDir .dstats button,body.subpage #viewDir .dstats>*{min-height:
 #dirTotal .dtt{text-align:center;font-weight:900;font-size:15px;color:#12315a;margin-bottom:6px}
 #dirTotal .dtr{display:flex;justify-content:space-between;padding:6px 8px;border-top:1px dashed #9db3cf;font-weight:800;font-size:14px}
 #dirTotal .dtr b{color:#12315a;font-size:17px}
-#dirTotal #dirBlank,#dirTotal #dirDup{width:100%;margin-top:8px;font-size:13px}#dirTotal #dirDup{background:#fff4e0;border-color:#d4af37;color:#7a4b00;font-weight:800}.dupg{border:1px solid #e3e8f0;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fbfcfe}.dupg b{display:block;color:#12315a}.dupg small{display:block;color:#7a4b00}
+.dctl .dlks{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:4px 10px!important;font-size:16px!important;min-height:0!important;height:34px!important;line-height:1!important}.dirtools .dempty{background:linear-gradient(180deg,#fff1f0,#f8cfcb)!important;color:#8a1c14!important;border-color:#b42318!important;box-shadow:0 3px 0 #8a1c14!important}#dirTotal #dirBlank,#dirTotal #dirDup{width:100%;margin-top:8px;font-size:13px}#dirTotal #dirDup{background:#fff4e0;border-color:#d4af37;color:#7a4b00;font-weight:800}.dupg{border:1px solid #e3e8f0;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fbfcfe}.dupg b{display:block;color:#12315a}.dupg small{display:block;color:#7a4b00}
 
 body:not(.tbl):not(.subpage) .hgrid{min-height:calc(100vh - 128px)!important;gap:13px!important;padding-bottom:10px}
 body:not(.tbl):not(.subpage) .hg{gap:9px!important}
@@ -1969,7 +1969,7 @@ body .mnav2.on i i.ic3.icx,body .mnav.on i i.ic3.icx{color:#ffd86b!important}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="spg"></div><div class="spc"><div class="spl"><svg class="spr" viewBox="0 0 200 200"><defs><linearGradient id="spgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6a12"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(212,175,55,.25)" stroke-width="2"/><circle class="spa" cx="100" cy="100" r="92" fill="none" stroke="url(#spgd)" stroke-width="5" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 100 100)"/></svg><div class="spd"><img src="logo-gold3d.png" alt=""></div></div><div class="spco">الشركة العامة لإنتاج الطاقة الكهربائية الشمالية</div><div class="spt">محطة كهرباء الموصل الغازية</div><div class="sps">قسم السيطرة الذاتية</div><div class="spb"><i></i></div><div class="spcr"><div class="spk">إعداد وتصميم</div><span class="rcred"></span></div></div></div>
+<div id="splash" aria-hidden="true"><div class="spg"></div><div class="spc"><div class="spl"><svg class="spr" viewBox="0 0 200 200"><defs><linearGradient id="spgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6a12"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(212,175,55,.25)" stroke-width="2"/><circle class="spa" cx="100" cy="100" r="92" fill="none" stroke="url(#spgd)" stroke-width="5" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 100 100)"/></svg><div class="spd"><img src="logo-gold3d.png" alt=""></div></div><div class="spco">الشركة العامة لإنتاج الطاقة الكهربائية الشمالية</div><div class="spt">محطة كهرباء الموصل الغازية</div><div class="sps">قسم السيطرة الذاتية</div><div class="spb"><i></i></div></div></div>
 <script>window.__MOB=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);</script>
 <script>(function(){var s=document.getElementById('splash');if(!s)return;var d=false;function go(){if(d)return;d=true;s.classList.add('out');setTimeout(function(){s.remove()},800)}s.addEventListener('click',go);setTimeout(go,1800)})();</script>
 <div id="scOv" class="hide"><div class="scbar"><span id="scT">سكانر المستندات</span><button id="scLib" type="button">🖼️ من المكتبة</button><button id="scX" type="button"><span class="xb">✕</span><span>إغلاق</span></button></div><div id="scStage"><video id="scVid" playsinline muted autoplay></video><canvas id="scCv"></canvas></div><div class="scfoot" id="scFoot"></div><input type="file" id="scFile" accept="image/*" class="hide"><input type="file" id="scCap" accept="image/*" capture="environment" class="hide"></div>
@@ -2149,7 +2149,8 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
   <div class="card dirhead dirtools2"><div class="dtl">إدارة القاعدة</div>
     <div class="dirtools"><button class="btn" id="dirAdd">＋ إضافة منتسب</button><button class="btn" id="dirDelMode">🗑 حذف منتسب</button></div>
     <div class="dirtools" style="margin-top:8px"><button class="btn" id="dirPaste">📋 لصق أسماء</button><button class="btn" id="dirXlT">📊 نموذج Excel</button></div>
-    <div class="dirtools" style="margin-top:8px"><button class="btn" id="dirImp">استيراد ملف القاعدة</button><button class="btn" id="dirExp">تصدير القاعدة</button><input type="file" id="dirFile" multiple accept=".json,.xlsx,.docx,.doc,.pdf,.csv,.txt,image/*,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hide"></div>
+    <div class="dirtools" style="margin-top:8px"><button class="btn" id="dirImp">استيراد ملف القاعدة</button><button class="btn" id="dirExp">تصدير القاعدة</button></div>
+    <div class="dirtools" style="margin-top:8px"><button class="btn" id="dirRef">✅ مطابقة مع القائمة الرسمية</button><button class="btn dempty" id="dirEmpty">🗑 تفريغ القاعدة</button><input type="file" id="dirFile" multiple accept=".json,.xlsx,.docx,.doc,.pdf,.csv,.txt,image/*,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hide"></div>
   </div>
 </main>
 <main id="viewSettings" class="hide">
@@ -2243,7 +2244,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 388 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 389 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3613,7 +3614,7 @@ function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div c
  const go=async()=>{const v=$('dpIn').value;if(!v)return;const w=MGATE.wait();if(w){$('dpErr').textContent='محاولات كثيرة، انتظري '+w+' ثانية';return}$('dpErr').textContent='جارٍ التحقق…';const who=await dirCodeOk(v);if(who){if(who==='owner'){try{window.NMV&&NMV.afterCode(v)}catch(e){}}DIROK=DIRFULL=true;DIRWHO=who==='owner'?'owner':'dep';closeSheet();renderDir();if(who!=='owner')toast('فُتحت البيانات — الوكيل '+who.slice(4))}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
  $('dpX').onclick=()=>closeSheet();$('dpGo').onclick=go;$('dpIn').onkeydown=e=>{if(e.key==='Enter')go()};
  $('ov').classList.add('show');setTimeout(()=>{try{$('dpIn').focus()}catch(e){}},120)}
-const dirName=v=>v.sec||'بدون شعبة';
+const dirName=v=>/[\u0621-\u064Aa-z]/i.test(v.sec||'')?String(v.sec).trim():'بدون شعبة';
 const DL=(k,d)=>(S.dirLbl||{})[k]||d;
 function dirStyle(v){const t=v.st||{};return (t.f?'font-family:'+t.f+';':'')+(t.c?'color:'+t.c+';':'')+(t.z?'font-size:'+t.z+'px;':'')+(t.b?'font-weight:900;':'')+(t.u?'text-decoration:underline;':'')}
 function showDir(on){
@@ -3640,7 +3641,7 @@ function renderDir(){
    f.sort((x,y)=>blank(x.name)-blank(y.name)||ak(x.name).localeCompare(ak(y.name),'ar'))}
   $('dirClr').classList.toggle('hide',!DIRQ);
   $('dirFound').innerHTML=(q||DIRSEC||DIRTYPE)?`عدد النتائج: <b>${f.length}</b> من ${D.length}`:'';
-  const nB=D.filter(v=>!String(v.name||'').trim()||String(v.name).trim()==='منتسب جديد').length,nDup=dirDupGroups().reduce((a,g)=>a+g.length-1,0);
+  const nB=D.filter(v=>!String(v.name||'').trim()||String(v.name).trim()==='منتسب جديد').length,nDup=dirDupGroups().reduce((a,g)=>a+g.length-1,0)+dirBadSecs().length;
   $('dirTotal').innerHTML=D.length?`<div class="dtt">إحصائية الدليل</div><div class="dtr"><span>العدد الكلي</span><b>${D.length}</b></div><div class="dtr"><span>الدوام الصباحي</span><b>${nM}</b></div><div class="dtr"><span>المناوبين</span><b>${nS}</b></div>`+(nDup?`<button type="button" class="btn" id="dirDup">🔁 دمج الأسماء المكررة (${nDup})</button>`:'')+(nB?`<button type="button" class="btn" id="dirBlank">حذف الأسماء الفارغة («منتسب جديد»: ${nB})</button>`:''):'';
   if(!D.length){$('dirList').innerHTML='';return}
   if(words.length&&DIRFULL){const FL=[['title','العنوان الوظيفي'],['sec','الشعبة'],['shift','الوجبة'],['phone','رقم الهاتف'],['status','الصفة'],['addrCard','السكن حسب البطاقة'],['addrNow','السكن الحالي'],['mother','اسم الأم'],['_mar','الحالة الزوجية'],['_kids','عدد الأطفال (المخصصات الزوجية)'],['_ids','المستمسكات']].concat((S.dirX||[]).map(f=>['x_'+f.k,f.l]));
@@ -3654,7 +3655,7 @@ function renderDir(){
   const rows=order.map(k=>f.filter(v=>dirName(v)===k)).flat();
   let n=0;const body=order.map(k=>{const g=f.filter(v=>dirName(v)===k);if(!g.length)return'';
     return `<tr class="dgrp"><td colspan="${cols.length+1}"><span>${esc(k)}</span><b>${g.length}</b></td></tr>`+g.map(v=>{n++;return `<tr data-di="${v.id}"><td class="dn0">${n}</td>`+cols.map(c=>{const t=c[2](v);return `<td class="${c[3]||''}${c[0]==='name'&&String(v.name).trim()==='منتسب جديد'?' dnew':''}">${t||'<i class="dem">—</i>'}</td>`}).join('')+`</tr>`}).join('')}).join('');
-  if(!DIRFULL)$('dirCtl').innerHTML=`<button type="button" class="btn" id="dirFullB" style="width:100%">🔒 بيانات المنتسبين</button>`;else{$('dirCtl').innerHTML=`<button type="button" class="btn dlock ${S.dirLock?'on':''}" id="dirLockB">${S.dirLock?'🔒 التعديل مقفل':'✎ التعديل مفتوح'}</button><button type="button" class="btn dcols" id="dirColsB">⚙ الأعمدة والحقول</button>`;$('dirCtl').insertAdjacentHTML('beforeend','<button type="button" class="btn" id="dirFullB">🔒 قفل البيانات</button>'+(DIRWHO==='owner'?'<button type="button" class="btn" id="dirDepB">👥 الوكلاء ('+(S.dirDeps||[]).length+')</button>':''))}
+  if(!DIRFULL)$('dirCtl').innerHTML=`<button type="button" class="btn dlks" id="dirFullB" title="فتح بيانات المنتسبين" aria-label="فتح بيانات المنتسبين">🔒</button>`;else{$('dirCtl').innerHTML=`<button type="button" class="btn dlock ${S.dirLock?'on':''}" id="dirLockB">${S.dirLock?'🔒 التعديل مقفل':'✎ التعديل مفتوح'}</button><button type="button" class="btn dcols" id="dirColsB">⚙ الأعمدة والحقول</button>`;$('dirCtl').insertAdjacentHTML('beforeend','<button type="button" class="btn dlks" id="dirFullB" title="قفل البيانات" aria-label="قفل البيانات">🔓</button>'+(DIRWHO==='owner'?'<button type="button" class="btn" id="dirDepB">👥 الوكلاء ('+(S.dirDeps||[]).length+')</button>':''))}
   $('dirList').innerHTML=(DIRFULL?salBanner():'')+(rows.length?`<div class="card dtw"><table class="dtab"><thead><tr><th class="dn0">ت</th>`+cols.map(c=>`<th class="${c[3]||''}">${esc(c[1])}</th>`).join('')+`</tr></thead><tbody>${body}</tbody></table></div>`:'<div class="card dnores"><div>لا يوجد اسم مطابق لـ «'+esc(DIRQ)+'» في القاعدة</div><small>القاعدة فيها '+D.length+' اسم فقط. إذا الأسماء ما كاملة، استورد ملف القاعدة.</small><button type="button" class="btn" id="dirImp2">استيراد ملف القاعدة</button></div>')}
 
 /* v287 الذاتية والراتب */
@@ -3791,7 +3792,7 @@ function dirDupGroups(){const G={},W={};(S.dir||[]).forEach(v=>{const w=dirWords
   ks.forEach(k=>{(R[root(k)]=R[root(k)]||[]).push(...G[k])});return Object.values(R).filter(g=>g.length>1)}
 const dirFill=v=>Object.keys(v).filter(k=>!['id','st','name'].includes(k)).reduce((a,k)=>{const x=v[k];return a+(x&&typeof x==='object'?Object.values(x).filter(y=>y&&(typeof y!=='object'||Object.keys(y).length)).length:(x!==''&&x!=null&&x!==0?1:0))},0);
 let DIRUNDO=null;
-async function dirDedupe(){const gs=dirDupGroups();if(!gs.length)return 0;DIRUNDO=JSON.stringify(S.dir);let rm=0;
+async function dirDedupe(){const fx=dirBadSecs().length,gs=dirDupGroups();if(!gs.length&&!fx)return 0;DIRUNDO=JSON.stringify(S.dir);dirFixSecs();let rm=0;
   for(const g of gs){const keep=g.slice().sort((a,b)=>dirFill(b)-dirFill(a))[0];
     keep.name=dirBestName(g);
     for(const v of g){if(v===keep)continue;
@@ -3803,12 +3804,12 @@ async function dirDedupe(){const gs=dirDupGroups();if(!gs.length)return 0;DIRUND
     const drop=new Set(g.filter(v=>v!==keep).map(v=>v.id));S.dir=S.dir.filter(v=>!drop.has(v.id))}
   save();return rm}
 function dirBestName(g){const L=g.map(v=>String(v.name||'').trim()).sort((a,b)=>dirWords(b).length-dirWords(a).length||b.length-a.length),n=L[0],t=L.map(x=>(x.match(/^\s*(م\s*\.\s*م\s*\.?|م\s*\.|د\s*\.)\s*/)||[])[0]).find(Boolean);return t&&!/^\s*(م|د)\s*\./.test(n)?t.trim().replace(/\s+/g,'')+' '+n:n}
-function dirDupSheet(){if(dirLk())return;const gs=dirDupGroups();edit=null;$('sheet').onclick=null;
+function dirDupSheet(){if(dirLk())return;const gs=dirDupGroups(),bs=dirBadSecs();edit=null;$('sheet').onclick=null;
   const n=gs.reduce((a,g)=>a+g.length-1,0);
   $('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔁 الأسماء المكررة</div><div class="edtop"><button class="xtop" type="button" id="dupX"><span class="xb">✕</span><span>إغلاق</span></button></div></div>
-  <p class="hint">${gs.length?`لگيت <b>${gs.length}</b> اسم مكرر (${n} سطر زايد). الدمج يخلّي سطر واحد لكل شخص بأكمل البيانات (العنوان، الشعبة، الهاتف، الصور…) ويحذف الباقي.`:'ماكو أسماء مكررة بالقاعدة ✅'}</p>
+  <p class="hint">${bs.length?`<b>${bs.length}</b> منتسب مكتوب بخانة الشعبة عنوان وظيفي (مثل «رئيس القسم»)، ينتقل للعنوان الوظيفي.<br>`:''}${gs.length?`لگيت <b>${gs.length}</b> اسم مكرر (${n} سطر زايد). الدمج يخلّي سطر واحد لكل شخص بأكمل البيانات (العنوان، الشعبة، الهاتف، الصور…) ويحذف الباقي.`:'ماكو أسماء مكررة بالقاعدة ✅'}</p>
   <div style="max-height:46vh;overflow:auto">${gs.map(g=>`<div class="dupg"><b>${esc(dirBestName(g))}</b>${g.map(v=>`<small>• ${esc(v.name)} — ${esc([v.title,v.sec,v.shift].filter(Boolean).join(' · ')||'بدون بيانات')}</small>`).join('')}</div>`).join('')}</div>
-  ${gs.length?'<button class="btn pri" type="button" id="dupGo" style="width:100%;margin-top:10px">دمج وحذف المكرر</button>':''}${DIRUNDO?'<button class="btn gh" type="button" id="dupUn" style="width:100%;margin-top:8px">↺ تراجع عن آخر دمج</button>':''}`;
+  ${gs.length||bs.length?'<button class="btn pri" type="button" id="dupGo" style="width:100%;margin-top:10px">دمج وحذف المكرر</button>':''}${DIRUNDO?'<button class="btn gh" type="button" id="dupUn" style="width:100%;margin-top:8px">↺ تراجع عن آخر دمج</button>':''}`;
   $('ov').classList.add('show');$('dupX').onclick=()=>closeSheet();
   const go=$('dupGo');if(go)go.onclick=async()=>{go.disabled=true;go.textContent='جارٍ الدمج…';const r=await dirDedupe();renderDir();toast('انحذف '+r+' سطر مكرر');dirDupSheet()};
   const un=$('dupUn');if(un)un.onclick=()=>{if(!confirm('ترجيع القاعدة مثل ما كانت قبل الدمج؟ (الصور المنقولة تبقى عند الاسم الباقي)'))return;S.dir=JSON.parse(DIRUNDO);DIRUNDO=null;save();renderDir();toast('رجعت القاعدة');closeSheet()}}
@@ -3828,6 +3829,34 @@ async function spaceClean(){const b=$('spaceClean');b.disabled=true;b.textConten
   storeInfo();try{renderDir()}catch(e){}b.disabled=false;b.textContent='🧹 توفير المساحة وحذف المكرر';
   alert(imgs||lets||dups?'تم التنظيف ✅\n• أسماء مكررة انحذفت: '+dups+'\n• كتب مكررة بالأرشيف: '+lets+'\n• صور مستمسكات مكررة أو لأشخاص محذوفين: '+imgs+'\n• المساحة المتوفرة: نحو '+freed+' كيلوبايت':'ماكو ملفات أو أسماء مكررة ✅ المساحة نظيفة.')}
 $('spaceClean').onclick=()=>{if(!confirm('راح يحذف: الأسماء المكررة بالدليل (يدمجها)، الكتب المكررة تماماً بالأرشيف، وصور المستمسكات المكررة أو اللي صاحبها محذوف. يُفضّل تنزيل نسخة احتياطية أولاً. نكمل؟'))return;spaceClean()};
+/* v389: شعبة مكتوب بيها عنوان وظيفي (رئيس القسم، مسؤول شعبة…) تنتقل للعنوان الوظيفي */
+const DIR_BADSEC=/^\s*(رئيس|مسؤول|مسؤوله|مسؤولة|مدير|معاون|م\.?\s*رئيس)/;
+const dirBadSecs=()=>(S.dir||[]).filter(v=>DIR_BADSEC.test(v.sec||''));
+function dirFixSecs(){let n=0;dirBadSecs().forEach(v=>{if(!String(v.title||'').trim())v.title=String(v.sec).trim();v.sec='';n++});return n}
+/* v389: تفريغ القاعدة */
+let DIREMPTY=null;
+$('dirEmpty').onclick=()=>{if(dirLk())return;const n=(S.dir||[]).length;if(!n){toast('القاعدة فارغة');return}
+  if(!confirm('راح تنمسح كل أسماء الدليل ('+n+' اسم) مع بياناتهم. يُفضّل «تصدير القاعدة» أولاً. نكمل؟'))return;
+  const t=prompt('للتأكيد اكتبي كلمة: تفريغ');if(String(t||'').trim()!=='تفريغ'){toast('ما انمسح شي');return}
+  DIREMPTY=JSON.stringify(S.dir);S.dir=[];save();renderDir();
+  toast('انفرغت القاعدة');setTimeout(()=>{if(DIREMPTY&&confirm('انفرغت القاعدة. إذا كان غلط دوسي «موافق» حتى ترجع الأسماء.')){S.dir=JSON.parse(DIREMPTY);DIREMPTY=null;save();renderDir();toast('رجعت الأسماء')}else DIREMPTY=null},400)};
+/* v389: مطابقة الدليل مع القائمة الرسمية (لصق الأسماء الصحيحة، والباقي ينعرض للحذف) */
+function dirRefSheet(){if(dirLk())return;edit=null;$('sheet').onclick=null;
+  $('sheet').innerHTML=`<div class="edhead"><div class="edsub">✅ مطابقة مع القائمة الرسمية</div><div class="edtop"><button class="xtop" type="button" id="rfX"><span class="xb">✕</span><span>إغلاق</span></button></div></div>
+  <p class="hint">الصقي هنا أسماء المنتسبين الصحيحة (اسم بكل سطر). التطبيق يطلعلج الأسماء اللي بالدليل وما موجودة بالقائمة حتى تحذفيها، والأسماء اللي بالقائمة وناقصة من الدليل.</p>
+  <textarea id="rfT" class="txt" rows="8" style="width:100%;box-sizing:border-box;font-family:inherit;font-size:16px" placeholder="اسم في كل سطر"></textarea>
+  <button class="btn pri" type="button" id="rfGo" style="width:100%;margin-top:8px">مطابقة</button><div id="rfR"></div>`;
+  $('ov').classList.add('show');$('rfX').onclick=()=>closeSheet();
+  $('rfGo').onclick=()=>{const L=$('rfT').value.split('\n').map(x=>x.replace(/^[\s\d٠-٩.\-–)(]+/,'').trim()).filter(Boolean).map(n=>({n,w:dirWords(n)})).filter(x=>x.w.length);
+    if(!L.length){toast('الصقي الأسماء أولاً');return}
+    const same=(a,b)=>{const k=Math.min(a.length,b.length);return k>=3?a.slice(0,k).join()===b.slice(0,k).join():a.join()===b.join()};
+    const D=S.dir||[],out=D.filter(v=>{const w=dirWords(v.name);return w.length&&!L.some(x=>same(x.w,w))}),miss=L.filter(x=>!D.some(v=>same(dirWords(v.name),x.w)));
+    $('rfR').innerHTML=`<div class="hint" style="margin-top:10px">القائمة: <b>${L.length}</b> اسم · الدليل: <b>${D.length}</b> اسم</div>`
+     +(out.length?`<div class="dupg"><b>بالدليل وما موجودين بالقائمة (${out.length})</b>${out.map(v=>`<label style="display:block;font-size:14px;margin:3px 0"><input type="checkbox" data-rf="${v.id}" checked> ${esc(v.name)}${v.sec?' — '+esc(v.sec):''}</label>`).join('')}</div><button class="btn red" type="button" id="rfDel" style="width:100%;margin-top:6px">حذف المؤشَّر عليهم</button>`:'<div class="dupg"><b>كل أسماء الدليل موجودة بالقائمة ✅</b></div>')
+     +(miss.length?`<div class="dupg"><b>بالقائمة وناقصين من الدليل (${miss.length})</b>${miss.map(x=>`<small>• ${esc(x.n)}</small>`).join('')}</div><button class="btn" type="button" id="rfAdd" style="width:100%;margin-top:6px">إضافة الناقصين للدليل</button>`:'');
+    const d=$('rfDel');if(d)d.onclick=()=>{const ids=new Set([...$('rfR').querySelectorAll('[data-rf]:checked')].map(c=>c.dataset.rf));if(!ids.size)return;if(!confirm('حذف '+ids.size+' اسم من الدليل؟'))return;DIRUNDO=JSON.stringify(S.dir);S.dir=S.dir.filter(v=>!ids.has(v.id));save();renderDir();toast('انحذف '+ids.size+' — صار الدليل '+S.dir.length);$('rfGo').click()};
+    const a=$('rfAdd');if(a)a.onclick=()=>{dirMerge(miss.map(x=>({name:x.n})));$('rfGo').click()}}}
+$('dirRef').onclick=()=>dirRefSheet();
 $('dirQ').addEventListener('input',e=>{DIRQ=e.target.value;renderDir()});
 $('dirStats').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;DIRTYPE=b.dataset.dt;renderDir()});
 $('dirGo').onclick=()=>{$('dirQ').blur();renderDir();$('dirList').scrollIntoView({behavior:'smooth',block:'start'})};
