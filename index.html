@@ -2241,7 +2241,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 380 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 381 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -5768,9 +5768,11 @@ let dp=null;
 /* v373 زر التثبيت الدائم بالإعدادات (لا يرجع شريط التثبيت إذا أُغلق) */
 function setBtn(){const b=document.getElementById('instBtn'),h=document.getElementById('instHint');if(!b)return;if(SA()){b.textContent='✔ التطبيق مثبّت على هذا الجهاز';b.disabled=true;if(h)h.textContent='أنت تستخدم النسخة المثبّتة من التطبيق.'}else if((()=>{try{return localStorage.getItem('mawqif_inst')==='1'}catch(_){return false}})()){b.textContent='✔ مثبّت — افتحه من أيقونته على سطح المكتب'}}
 function bindBtn(){const b=document.getElementById('instBtn');if(!b)return;setBtn();b.onclick=()=>{if(dp){dp.prompt();dp.userChoice.then(r=>{if(r.outcome==='accepted'){try{localStorage.setItem('mawqif_inst','1')}catch(_){}setBtn()}dp=null})}else guide()}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindBtn);else bindBtn();
+/* v380 زر تثبيت ثابت بالشاشة الرئيسية (بدل النافذة والشريط) */
+function homeBtn(){if(SA()||document.getElementById('instHome'))return;const g=document.getElementById('hGrid');if(!g)return;const b=document.createElement('button');b.type='button';b.id='instHome';b.className='btn pri';b.style.cssText='display:block;width:calc(100% - 24px);max-width:440px;margin:18px auto 0;font-size:17px;padding:13px';b.textContent='⬇ تثبيت التطبيق على الجهاز';g.parentNode.insertBefore(b,g.nextSibling);b.onclick=()=>{if(dp){dp.prompt();dp.userChoice.then(r=>{if(r.outcome==='accepted'){try{localStorage.setItem('mawqif_inst','1')}catch(_){}b.remove();setBtn()}dp=null})}else guide()}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{bindBtn();homeBtn()});else{bindBtn();homeBtn()}
 if(SA())return;const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),And=/Android/.test(ua);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;show()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setBtn()}); /* v380: بدون شريط تثبيت تلقائي */
 window.addEventListener('appinstalled',()=>{dp=null;setTimeout(setBtn,0);const b=document.getElementById('insB');if(b)b.remove();try{localStorage.setItem('mawqif_inst','1')}catch(_){}});
 function hidden(){try{const t=+localStorage.getItem('mawqif_insX')||0;return localStorage.getItem('mawqif_inst')==='1'||t>0}catch(_){return false}}
 function show(){if(SA()||hidden()||document.getElementById('insB'))return;const b=document.createElement('div');b.id='insB';
@@ -5781,8 +5783,7 @@ function guide(){let g=document.getElementById('insG');if(g)g.remove();g=documen
  const st=iOS?(/CriOS/.test(ua)?['اضغط زر المشاركة <b>⬆︎</b> بأعلى الشاشة (جنب الرابط)','اختر <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«إضافة»</b>']:['اضغط زر المشاركة <b>⬆︎</b> بأسفل الشاشة','انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«إضافة»</b>']):And?['اضغط النقاط الثلاث <b>⋮</b> بأعلى المتصفح','اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«تثبيت»</b>']:['افتح الرابط بمتصفح <b>Chrome</b> أو <b>Edge</b>','اضغط أيقونة التثبيت <b>⊕</b> بآخر شريط العنوان، أو القائمة <b>⋮</b> ← «تثبيت التطبيق»','اضغط <b>«تثبيت»</b> — تطلع الأيقونة على سطح المكتب'];
  g.innerHTML='<div class="igc"><img src="icon3-192.png" alt=""><h3>تثبيت تطبيق السيطرة الذاتية</h3><ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol><button type="button" id="insOk">تمام</button></div>';
  document.body.appendChild(g);g.onclick=e=>{if(e.target===g||e.target.id==='insOk')g.remove()}}
-const go=()=>setTimeout(()=>{if(dp||iOS||!('BeforeInstallPromptEvent' in window))show()},2500);
-if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
+void show;})();
 </script>
 <script>
 /* v328 زر مسح لأي حقل كتابة (عند الخطأ) + تراجع */
@@ -5885,7 +5886,7 @@ html body #viewSettings p:has(>.rcred){display:table;margin:10px auto 4px!import
 .hcred small{display:flex;align-items:center;justify-content:center;gap:10px;color:#9fc4ea;font:800 12.5px Cairo,Arial,sans-serif;letter-spacing:.5px;margin-bottom:2px}
 .hcred small::before,.hcred small::after{content:'';height:1px;width:46px;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
 .hcred .rcred{font-size:clamp(21px,6.6vw,31px)!important;line-height:1.55;white-space:nowrap}
-@media print{.hcred{display:none!important}}
+@media print{.hcred,#instHome{display:none!important}}
 @media (prefers-reduced-motion:reduce){.b3,html body #hGrid .hg,html body .mwt{transition:none}}
 </style>
 <script>
@@ -5922,7 +5923,7 @@ html body #viewSettings p:has(>.rcred){display:table;margin:10px auto 4px!import
  addEventListener('resize',()=>{document.querySelectorAll('.b3').forEach(e=>{e._b3s=null});go()});
  setInterval(go,1500);go();
  // v350: جهاز جديد بلا أسماء — زر استرجاع النسخة الاحتياطية
- try{if(window.__noNames){const nb=document.createElement('div');nb.id='noNames';nb.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;background:#0b2447;color:#fff;border:2px solid #d4af37;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px';nb.innerHTML='<span style="flex:1 1 200px">لا توجد أسماء منتسبين على هذا الجهاز. استرجع النسخة الاحتياطية لتظهر الأسماء.</span><button type="button" id="nbV" class="btn pri" style="margin:0">🔐 من الخزنة</button><button type="button" id="nbGo" class="btn" style="margin:0">استرجاع نسخة</button><button type="button" id="nbX" class="btn" style="margin:0" aria-label="إغلاق">✕</button>';document.body.appendChild(nb);document.getElementById('nbGo').onclick=()=>{nb.remove();const f=document.getElementById('restoreFile');if(f)f.click()};document.getElementById('nbX').onclick=()=>nb.remove();document.getElementById('nbV').onclick=()=>{nb.remove();window.vaultDown&&window.vaultDown()};if(window.__pvHas)window.__pvHas().then(h=>{if(!h||!nb.isConnected)return;const pb=document.createElement('button');pb.type='button';pb.className='btn';pb.style.margin='0';pb.textContent='↩️ البيانات السابقة';pb.onclick=()=>{nb.remove();window.__pvRestore()};nb.insertBefore(pb,document.getElementById('nbX'))})}}catch(e){}
+ try{if(false&&window.__noNames){/* v380: أُلغي شريط «لا توجد أسماء» بطلب المالكة؛ الاسترجاع من الإعدادات ومن بطاقة النسخ الاحتياطي */const nb=document.createElement('div');nb.id='noNames';nb.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;background:#0b2447;color:#fff;border:2px solid #d4af37;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px';nb.innerHTML='<span style="flex:1 1 200px">لا توجد أسماء منتسبين على هذا الجهاز. استرجع النسخة الاحتياطية لتظهر الأسماء.</span><button type="button" id="nbV" class="btn pri" style="margin:0">🔐 من الخزنة</button><button type="button" id="nbGo" class="btn" style="margin:0">استرجاع نسخة</button><button type="button" id="nbX" class="btn" style="margin:0" aria-label="إغلاق">✕</button>';document.body.appendChild(nb);document.getElementById('nbGo').onclick=()=>{nb.remove();const f=document.getElementById('restoreFile');if(f)f.click()};document.getElementById('nbX').onclick=()=>nb.remove();document.getElementById('nbV').onclick=()=>{nb.remove();window.vaultDown&&window.vaultDown()};if(window.__pvHas)window.__pvHas().then(h=>{if(!h||!nb.isConnected)return;const pb=document.createElement('button');pb.type='button';pb.className='btn';pb.style.margin='0';pb.textContent='↩️ البيانات السابقة';pb.onclick=()=>{nb.remove();window.__pvRestore()};nb.insertBefore(pb,document.getElementById('nbX'))})}}catch(e){}
  // اسم المصممة بالشاشة الرئيسية
  const hg=document.getElementById('hGrid');if(hg&&!document.querySelector('.hcred')){const d=document.createElement('div');d.className='hcred';d.innerHTML='<small>إعداد وتصميم</small><span class="rcred"></span>';hg.parentNode.insertBefore(d,hg.nextSibling)}
 })();
@@ -6051,7 +6052,7 @@ window.fillOwn=fillOwn;
   document.body.appendChild(m);
   m.querySelector('#nmLater').onclick=()=>m.remove();
   m.querySelector('#nmOk').onclick=()=>{const v=k=>m.querySelector(k).value.trim();S.ownN=v('#nmO');S.mgrN=v('#nmM');S.dSigN=v('#nmS');A.save();A.mgrApply();fillOwn();m.remove();A.toast('تم الحفظ')}}
- setTimeout(ask,2500)})();
+ /* v380: أُلغيت نافذة «الأسماء صارت خاصة» بطلب المالكة؛ الأسماء الثلاثة تُكتب من الإعدادات وتجي مع النسخة الاحتياطية */})();
 </script>
 </body>
 </html>
