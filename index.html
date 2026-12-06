@@ -5383,7 +5383,7 @@ const nrmN=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/^\s*(�
 function empByName(n){const k=nrmN(n);return k?(S.emps||[]).find(e=>e&&nrmN(e.name)===k):null}
 /* v346 البصمة الآمنة: رموز THX/THK، تحقق WebAuthn، خروج مؤقت */
 const TYN={in:'دخول',out:'خروج',tout:'خروج مؤقت',tback:'عودة'},RSN=[['زمنية','⏳'],['إرسال','📨'],['واجب رسمي','🎖️'],['كارت اعتيادية','🪪']];
-const FLN={static:'موقع ثابت بدقة عالية (للمراجعة: قد يكون برنامج تزوير موقع)',gpsacc:'دقة موقع غير طبيعية',clock:'ساعة الموبايل غير مضبوطة — اعتُمد وقت الإنترنت',utime:'وقت غير متحقق (بدون إنترنت)',nokey:'البصمة الآمنة غير مفعّلة على موبايله',nouvdev:'موبايله لا يدعم البصمة الآمنة',nouv:'سُجّل بدون بصمة الموبايل',nokeyadm:'لم يُعتمد موبايل هذا المنتسب بعد',share:'نفس الموبايل استُخدم لأكثر من اسم',dev:'موبايل غير الموبايل المعتمد'};
+const FLN={static:'موقع ثابت بدقة عالية (للمراجعة: قد يكون برنامج تزوير موقع)',gpsacc:'دقة موقع غير طبيعية',clock:'ساعة الموبايل غير مضبوطة — اعتُمد وقت الإنترنت',utime:'وقت غير متحقق (بدون إنترنت)',nokey:'البصمة الآمنة غير مفعّلة على موبايله',nouvdev:'موبايله لا يدعم البصمة الآمنة',nouv:'سُجّل بدون بصمة الموبايل',nokeyadm:'لم يُعتمد موبايل هذا المنتسب بعد',share:'نفس الموبايل استُخدم لأكثر من اسم',dev:'موبايل غير الموبايل المعتمد',unver:'غير موثّق: وصل بدون بصمة الموبايل، فممكن يكون مكتوب يدوياً',oldmsg:'وصل بعد أكثر من 3 أيام من تاريخه'};
 const b64u=b=>{const u=b instanceof Uint8Array?b:new Uint8Array(b);let x='';for(let i=0;i<u.length;i++)x+=String.fromCharCode(u[i]);return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const ub64u=x=>{x=String(x).replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0))};
 const sha=async b=>new Uint8Array(await crypto.subtle.digest('SHA-256',typeof b==='string'?new TextEncoder().encode(b):b));
@@ -5513,6 +5513,9 @@ function rDb(){const d=DDAY,list=emps().filter(inGrp),S2=list.map(e=>({e,s:statu
    <div class="thstats" style="margin-top:10px"><div class="thst p"><b>${c.p}</b>حاضر</div><div class="thst l"><b>${c.l}</b>متأخر</div><div class="thst a"><b>${c.a}</b>غائب</div><div class="thst v"><b>${c.v}</b>مجاز</div></div>
    <div class="thring"><div class="rg" style="background:conic-gradient(#15803d ${pc*3.6}deg,#e4e9f4 0)"><span>${pc}%</span></div><small>نسبة الالتزام بالدوام<br>${pres} من ${list.length} منتسب<br>بداية الدوام ${st().start} — سماح ${st().grace} دقيقة</small></div>
   </div>
+  ${(()=>{const q=(st().rq||[]);if(!q.length)return '';return `<div class="thc"><h3>⚠️ تسجيلات بدون بصمة الموبايل تحتاج تأكيدك (${q.length})</h3>
+   <div class="thhint" style="margin-top:0">هؤلاء عندهم موبايل معتمد، لكن الرسالة وصلت بدون بصمة الموبايل فممكن تكون مكتوبة يدوياً. أكّدي فقط إذا متأكدة إنه حضر فعلاً.</div>
+   ${q.map(r=>{const e=empBy(r.e);return `<div class="thli">${npAv(e,34)}<span class="nm">${E(e?e.name:'—')}<small>${TYN[r.ty]||r.ty}${r.rs?' ('+E(r.rs)+')':''} — ${dLbl(r.d)} الساعة ${r.t}</small></span><button class="thb g s" data-rqok="${E(r.id)}" type="button">تأكيد</button><button class="thb r s" data-rqno="${E(r.id)}" type="button">رفض</button></div>`}).join('')}</div>`})()}
   <div class="thc"><details><summary>📥 استلام التسجيلات من واتساب</summary>
    <div class="thhint">انسخ رسائل المنتسبين من الكروب (رسالة أو عدة رسائل معاً) والصقها هنا.</div>
    <textarea id="thImp" placeholder="الصق الرسائل هنا…"></textarea>
@@ -5523,8 +5526,11 @@ function rDb(){const d=DDAY,list=emps().filter(inGrp),S2=list.map(e=>({e,s:statu
   </div>`;
   $('thDay').onchange=e=>{DDAY=e.target.value||ymd(new Date());rDb()};$('thTd').onclick=()=>{DDAY=ymd(new Date());rDb()};
   bindChips(rDb);
-  $('thImpGo').onclick=async()=>{const r=await importTxt($('thImp').value);const p=[];if(r.n)p.push(r.n+' تسجيل');if(r.l)p.push(r.l+' طلب إجازة');if(r.reg)p.push(r.reg+' موبايل اعتُمد');if(r.pend)p.push(r.pend+' موبايل جديد بانتظار موافقتك (الإعدادات)');
-    const lx=r.lvx?' — '+r.lvx+' رسالة موافقة/رفض إجازة لم تُعتمد (الموافقة من تبويب الإجازات فقط)':'';
+  $('thBd').querySelectorAll('[data-rqok]').forEach(b=>b.onclick=()=>{const T=st(),i=(T.rq||[]).findIndex(x=>x.id===b.dataset.rqok);if(i<0)return;const r=T.rq.splice(i,1)[0];
+    r.id='x'+r.id.slice(1);r.src='import';r.ok=1;if(!T.recs.find(x=>x.e===r.e&&x.d===r.d&&x.ty===r.ty&&x.t===r.t))T.recs.push(r);sv();rDb();tst('تم تأكيد التسجيل')});
+  $('thBd').querySelectorAll('[data-rqno]').forEach(b=>b.onclick=()=>{const T=st();T.rq=(T.rq||[]).filter(x=>x.id!==b.dataset.rqno);sv();rDb()});
+  $('thImpGo').onclick=async()=>{const r=await importTxt($('thImp').value);const p=[];if(r.n)p.push(r.n+' تسجيل');if(r.l)p.push(r.l+' طلب إجازة');if(r.rq)p.push(r.rq+' تسجيل بدون بصمة الموبايل ينتظر تأكيدك (أعلى اللوحة)');if(r.pend)p.push(r.pend+' طلب ربط موبايل بانتظار اعتمادك (الإعدادات)');
+    const lx=(r.lvx?' — '+r.lvx+' رسالة موافقة/رفض إجازة لم تُعتمد (الموافقة من تبويب الإجازات فقط)':'')+(r.old?' — '+r.old+' رمز بالصيغة القديمة رُفض (يسجّل المنتسب من رابط البصمة الحالي)':'');
     tst(p.length?'تمت إضافة '+p.join(' و')+(r.bad?' — '+r.bad+' رسالة مرفوضة':'')+lx:(r.bad?'الرسائل معدّلة أو غير صالحة — رُفضت'+lx:(lx?lx.slice(3):'لا توجد تسجيلات جديدة')));rDb()};
   $('thBd').querySelectorAll('[data-man]').forEach(b=>b.onclick=()=>{const e=empBy(b.dataset.man);if(!e||!confirm('تسجيل '+e.name+' حاضراً يدوياً؟'))return;
     const t=prompt('وقت الدخول',st().start);if(!t||!/^\d{1,2}:\d{2}$/.test(t.trim()))return;
@@ -5532,29 +5538,34 @@ function rDb(){const d=DDAY,list=emps().filter(inGrp),S2=list.map(e=>({e,s:statu
   $('thSum').onclick=()=>{const L=k=>S2.filter(x=>x.s.k===k).map(x=>'• '+x.e.name+(k==='l'?' ('+x.s.in+')':k==='v'?' ('+x.s.lv.ty+')':'')).join('\n');
     waOpen(`📊 موقف الحضور — ${DAYS[new Date(d+'T12:00').getDay()]} ${dLbl(d)}${GRP!=='all'?' — '+GRP:''}\n✅ حاضر ${pres} من ${list.length} (${pc}%)\n⏰ متأخر ${c.l} | ❌ غائب ${c.a} | 🗓️ مجاز ${c.v}`+(c.l?'\n\nالمتأخرون:\n'+L('l'):'')+(c.a?'\n\nالغائبون:\n'+L('a'):'')+(c.v?'\n\nالمجازون:\n'+L('v'):''))}}
 function bindChips(f){$('thBd').querySelectorAll('.thchip').forEach(b=>b.onclick=()=>{GRP=b.dataset.g;f()})}
-async function importTxt(t){const T=st();let n=0,l=0,bad=0,reg=0,pend=0,lvx=0;T.keys=T.keys||{};T.pend=T.pend||[];T.devs=T.devs||{};
-  String(t||'').replace(/#(TH1\|[^\s|]+\|(?:in|out)\|\d{8}\|\d{4}\|\d+\|\d+\|[^|\s]*)\|([0-9a-z]+)/g,(m,b,h)=>{if(sig(b)!==h){bad++;return m}
-    const f=b.split('|'),d=f[3].slice(0,4)+'-'+f[3].slice(4,6)+'-'+f[3].slice(6),t2=f[4].slice(0,2)+':'+f[4].slice(2);
-    if(!empBy(f[1])){bad++;return m}
-    if(!T.recs.find(r=>r.e===f[1]&&r.d===d&&r.ty===f[2]&&r.t===t2)){T.recs.push({id:'r'+Date.now().toString(36)+n,e:f[1],d,t:t2,ty:f[2],dist:+f[5],acc:+f[6],site:f[7],src:'import'});n++}return m});
+async function importTxt(t){const T=st();let n=0,l=0,bad=0,reg=0,pend=0,lvx=0,old=0,rq=0;T.keys=T.keys||{};T.pend=T.pend||[];T.devs=T.devs||{};T.rq=T.rq||[];
+  /* v379: رموز التحقق البسيطة sig() مكشوفة بالكود العام، فأي أحد يگدر يكتب رمز «صحيح». لذلك:
+     - رموز #TH1/#TH2 القديمة تُرفض (ما توجد صفحة حالية ترسلها).
+     - التسجيل المستورد ما ياخذ ثقة «جهاز الباب» أبداً، والموثّق فقط اللي يتحقق ببصمة موبايل معتمد (WebAuthn).
+     - غير الموثّق لمنتسب عنده موبايل معتمد ما ينحسب، يروح لـ «تحتاج تأكيدك» (T.rq)، ولغيره ينحسب بعلامة ⚠️ unver.
+     - أول طلب ربط موبايل (#THK) ينتظر اعتماد المسؤول بدل الاعتماد التلقائي. */
+  const TD=ymd(new Date()),dAdd=(d,k)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+k);return ymd(x)};
+  old+=(String(t||'').match(/#TH[12]\|[^\s]*/g)||[]).length; /* v379: الصيغة القديمة مرفوضة */
   String(t||'').replace(/#(THL\|[^|\s]+\|[^|\s]+\|\d\|\d{8}\|\d{8}\|[par])\|([0-9a-z]+)(?:\n([^\n#]*))?/g,(m,b,h,note)=>{if(sig(b)!==h){bad++;return m}
     const f=b.split('|'),D=x=>x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6);if(!empBy(f[2])){bad++;return m}
     /* v371: الموافقة والرفض تصير فقط من أزرار هذا التطبيق. رمز الرسالة مكشوف بالكود العام فأي أحد يگدر يكتب «موافق»،
        لذلك كل رسالة إجازة مستوردة تُعامل كطلب جديد بانتظار الموافقة، ولا تغيّر حالة طلب موجود */
     if(f[6]!=='p')lvx++;const ex=T.lv.find(x=>x.id===f[1]);if(ex)return m;
     T.lv.push({id:f[1],e:f[2],ty:LVT[+f[3]]||LVT[0],from:D(f[4]),to:D(f[5]),st:'p',note:(note||'').trim(),at:Date.now(),src:'import'});l++;return m});
-  String(t||'').replace(/#(TH2\|[^|\n]+\|(?:in|out)\|\d{8}\|\d{4}\|\d+\|\d+\|[^|\s]*)\|([0-9a-z]+)/g,(m,b,h)=>{if(sig(b)!==h){bad++;return m}
-    const f=b.split('|'),e=empByName(f[1]);if(!e){bad++;return m}const d=f[3].slice(0,4)+'-'+f[3].slice(4,6)+'-'+f[3].slice(6),t2=f[4].slice(0,2)+':'+f[4].slice(2);
-    if(!T.recs.find(r=>r.e===e.id&&r.d===d&&r.ty===f[2]&&r.t===t2)){T.recs.push({id:'r'+Date.now().toString(36)+n,e:e.id,d,t:t2,ty:f[2],dist:+f[5],acc:+f[6],site:f[7],src:'import'});n++}return m});
   for(const m of String(t||'').matchAll(/#THK:([A-Za-z0-9_-]{20,})/g)){let o;try{o=jdec(m[1])}catch(e){bad++;continue}const e=empByName(o.n);if(!e||!o.k){bad++;continue}
-    const ex=T.keys[e.id];if(!ex){T.keys[e.id]={k:o.k,a:o.a,i:o.i,dv:o.dv,at:o.at||Date.now(),ok:true};reg++}else if(ex.k!==o.k&&!T.pend.some(p=>p.k===o.k)){T.pend.push({e:e.id,k:o.k,a:o.a,i:o.i,dv:o.dv,at:o.at||Date.now()});pend++}}
+    const ex=T.keys[e.id];if((!ex||ex.k!==o.k)&&!T.pend.some(p=>p.k===o.k)){T.pend.push({e:e.id,k:o.k,a:o.a,i:o.i,dv:o.dv,at:o.at||Date.now(),first:!ex});pend++}}
   for(const m of String(t||'').matchAll(/#THX:([A-Za-z0-9_-]{20,})/g)){let o;try{o=jdec(m[1])}catch(e){bad++;continue}const e=empByName(o.n);if(!e||!TYN[o.ty]||!/^\d{4}-\d\d-\d\d$/.test(o.d)){bad++;continue}
-    const fl=(o.fl||[]).slice();let tr='u';const key=T.keys[e.id];
-    if(o.w){if(key&&key.ok){if(!(await verifyW(o,key))){bad++;continue}tr='v';if(key.dv&&o.dv!==key.dv)fl.push('dev')}else{if(sig(payloadX(o))!==o.g){bad++;continue}fl.push('nokeyadm')}}
-    else{if(sig(payloadX(o))!==o.g){bad++;continue}if(key&&key.ok&&!fl.includes('nouv')&&!String(o.dv).startsWith('K'))fl.push('nouv')}
-    if(String(o.dv).startsWith('K'))tr='k';else{const L=T.devs[o.dv]=T.devs[o.dv]||[];if(!L.includes(e.id))L.push(e.id);if(L.length>1)fl.push('share')}
-    if(!T.recs.find(r=>r.e===e.id&&r.d===o.d&&r.ty===o.ty&&r.t===o.t)){T.recs.push({id:'x'+Date.now().toString(36)+n,e:e.id,d:o.d,t:o.t,ty:o.ty,rs:o.rs||'',dist:+o.di||0,acc:+o.ac||0,site:o.s||'',src:'import',tr,fl:[...new Set(fl)]});n++}}
-  if(n||l||reg||pend)sv();return {n,l,bad,reg,pend,lvx}}
+    if(!TYN[o.ty]||!/^\d\d:\d\d$/.test(o.t||'')||o.d>dAdd(TD,1)){bad++;continue}
+    const fl=(o.fl||[]).filter(f=>FLN[f]&&f!=='unver');let tr='u';const key=T.keys[e.id];
+    if(o.w&&key&&key.ok){if(!(await verifyW(o,key))){bad++;continue}tr='v';if(key.dv&&o.dv!==key.dv)fl.push('dev')}
+    else{if(sig(payloadX(o))!==o.g){bad++;continue}fl.push('unver');if(o.w)fl.push('nokeyadm')}
+    if(o.d<dAdd(TD,-3))fl.push('oldmsg');
+    if(!String(o.dv).startsWith('K')){const L=T.devs[o.dv]=T.devs[o.dv]||[];if(!L.includes(e.id))L.push(e.id);if(L.length>1)fl.push('share')}
+    const rec={id:'x'+Date.now().toString(36)+n,e:e.id,d:o.d,t:o.t,ty:o.ty,rs:o.rs||'',dist:+o.di||0,acc:+o.ac||0,site:o.s||'',src:'import',tr,fl:[...new Set(fl)]};
+    if(T.recs.find(r=>r.e===e.id&&r.d===o.d&&r.ty===o.ty&&r.t===o.t))continue;
+    if(tr!=='v'&&key&&key.ok){if(!T.rq.find(r=>r.e===e.id&&r.d===o.d&&r.ty===o.ty&&r.t===o.t)){rec.id='q'+rec.id.slice(1);T.rq.push(rec);rq++}continue}
+    T.recs.push(rec);n++}
+  if(n||l||reg||pend||rq)sv();return {n,l,bad,reg,pend,lvx,old,rq}}
 
 /* ===== الإجازات ===== */
 function lvDays(l,mon){let c=0;const a=new Date(l.from+'T12:00'),b=new Date(l.to+'T12:00');for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){if(mon&&ymd(d).slice(0,7)!==mon)continue;const w=d.getDay();if(w!==5&&w!==6)c++}return c}
@@ -5628,8 +5639,8 @@ function rSt(){const T=st();
    <button class="thb n w" id="lkK" type="button">🚪 فتح وضع جهاز الباب على هذا الموبايل</button>
    <div class="thhint">وضع الباب: كل منتسب يختار اسمه ويبصم على نفس الموبايل، وتنضاف التسجيلات هنا تلقائياً عند فتح البصمة الذكية على نفس الموبايل.</div></div>
   <div class="thc"><h3>🔐 أجهزة المنتسبين (البصمة الآمنة)</h3>
-   <div class="thhint" style="margin-top:0">كل منتسب يفعّل البصمة الآمنة من صفحة البصمة فتُربط بصمة إصبعه بموبايله، ويرسل طلب الاعتماد بواتساب. الصقي طلبه في «اللوحة ← استلام التسجيلات» فيُعتمد تلقائياً. بعدها لا يقبل التطبيق تسجيلاً باسمه إلا ببصمة موبايله.</div>
-   ${(T.pend||[]).length?'<div class="thlb">⏳ موبايلات جديدة بانتظار موافقتك</div>'+(T.pend||[]).map((p,i)=>{const e=empBy(p.e);return `<div class="thli">${npAv(e,34)}<span class="nm">${E(e?e.name:'—')}<small>طلب ربط موبايل جديد — ${dLbl(ymd(new Date(p.at)))}</small></span><button class="thb g s" data-kok="${i}" type="button">اعتماد</button><button class="thb r s" data-kno="${i}" type="button">رفض</button></div>`}).join(''):''}
+   <div class="thhint" style="margin-top:0">كل منتسب يفعّل البصمة الآمنة من صفحة البصمة فتُربط بصمة إصبعه بموبايله، ويرسل طلب الاعتماد بواتساب. الصقي طلبه في «اللوحة ← استلام التسجيلات» فيظهر هنا بانتظار اعتمادك — اعتمديه فقط إذا الطلب واصل من رقم المنتسب نفسه. بعدها أي تسجيل باسمه بدون بصمة موبايله ما ينحسب إلا بعد تأكيدك.</div>
+   ${(T.pend||[]).length?'<div class="thlb">⏳ موبايلات جديدة بانتظار موافقتك</div>'+(T.pend||[]).map((p,i)=>{const e=empBy(p.e);return `<div class="thli">${npAv(e,34)}<span class="nm">${E(e?e.name:'—')}<small>${p.first?'طلب ربط أول موبايل':'طلب ربط موبايل بديل'} — ${dLbl(ymd(new Date(p.at)))}</small></span><button class="thb g s" data-kok="${i}" type="button">اعتماد</button><button class="thb r s" data-kno="${i}" type="button">رفض</button></div>`}).join(''):''}
    ${Object.keys(T.keys||{}).length?Object.entries(T.keys).map(([id,k])=>{const e=empBy(id);return `<div class="thli">${npAv(e,34)}<span class="nm">${E(e?e.name:'—')}<small>🛡️ معتمد منذ ${dLbl(ymd(new Date(k.at)))}</small></span><button class="thb r s" data-kdel="${E(id)}" type="button">إلغاء</button></div>`}).join(''):'<div class="thempty">لا توجد أجهزة معتمدة بعد</div>'}
   </div>
   <div class="thc"><h3>🗂️ إدارة السجلات (التحديد والحذف)</h3>

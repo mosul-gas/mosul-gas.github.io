@@ -207,7 +207,7 @@ async function punch(ty,rs){const n=cur();if(!n){NP3D&&$('selN').click();return}
     const r={id:Date.now().toString(36),n,ty,rs:o.rs,d:o.d,t:o.t,dist:o.di,acc:o.ac,s:o.s,sn:best.s.n,fl:o.fl,uv:!!w,tok:tok(o)};
     const dup=B.q.find(x=>x.n===n&&x.d===r.d&&x.ty===ty&&Math.abs(mn(x.t)-mn(r.t))<3);
     if(!dup){B.q.push(r);B.q=B.q.slice(-400);sv()}const R=dup||r;
-    S[2]=['ok',(dup?'مسجّل مسبقاً — ':'تم التسجيل — ')+TYN[ty]+(rs?' ('+rs+')':'')+' الساعة '+R.t,w?'🔐 موثّق ببصمة الموبايل':isK?'جهاز الباب':(useKey?'بدون بصمة الموبايل (سيُعلَّم)':'')];steps(S);
+    S[2]=['ok',(dup?'مسجّل مسبقاً — ':'تم التسجيل — ')+TYN[ty]+(rs?' ('+rs+')':'')+' الساعة '+R.t,w?'🔐 موثّق ببصمة الموبايل':isK?'جهاز الباب':(useKey?'بدون بصمة الموبايل (يحتاج تأكيد المسؤول)':'')];steps(S);
     try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(_){}
     if(!isK){$('res2').innerHTML='<button class="btn" id="snd" type="button">📤 إرسال إلى مسؤول الحضور (واتساب)</button>';$('snd').onclick=()=>wa(msgOf(R))}
     else{setTimeout(()=>{KN='';who()},2500);setTimeout(()=>{if(!BUSY)$('res').innerHTML=''},7000)}
@@ -215,7 +215,7 @@ async function punch(ty,rs){const n=cur();if(!n){NP3D&&$('selN').click();return}
   if(useKey){S[2]=['','بصمة الموبايل','المس الزر الذهبي وضع إصبعك على حساس الموبايل'];steps(S);
     $('res2').innerHTML='<div class="touch"><button id="tch" type="button" aria-label="تأكيد بالبصمة"><svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="#0b2447" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v3.5c0 1.5-.4 3-1.2 4.3M8.6 12.5c.2-2 1.6-3.5 3.4-3.5s3.4 1.6 3.4 3.6c0 2.2-.4 4.3-1.2 6.2M5.5 15.5c.3-1 .4-2 .4-3a6.1 6.1 0 0 1 12.2 0c0 .8 0 1.6-.1 2.4M7 5.6A8.4 8.4 0 0 1 20.2 9M4.3 9.3a8.6 8.6 0 0 1 1-1.8"/></svg></button>المس للتأكيد ببصمتك<small>يُطلب منك بصمة الإصبع أو الوجه أو رمز قفل الموبايل</small></div>';
     $('tch').onclick=async()=>{try{const w=await assert(P);fin(w)}catch(e){
-      $('res2').innerHTML='<div class="steps"><div class="st s-bad"><i>✕</i><div>لم تتم البصمة<small>أعد المحاولة، أو سجّل بدون بصمة (سيظهر للمسؤول أنه غير موثّق)</small></div></div></div><div class="row2" style="margin-top:12px"><button class="tb b" id="tAg" type="button">↻ إعادة المحاولة</button><button class="tb o" id="tNo" type="button">بدون بصمة</button></div>';
+      $('res2').innerHTML='<div class="steps"><div class="st s-bad"><i>✕</i><div>لم تتم البصمة<small>أعد المحاولة، أو سجّل بدون بصمة (ما ينحسب إلا بعد تأكيد مسؤول الحضور)</small></div></div></div><div class="row2" style="margin-top:12px"><button class="tb b" id="tAg" type="button">↻ إعادة المحاولة</button><button class="tb o" id="tNo" type="button">بدون بصمة</button></div>';
       $('tAg').onclick=()=>{BUSY=false;punch(ty,rs)};$('tNo').onclick=()=>fin(null)}}}
   else fin(null)}
 function setBtns(d){['bIn','bOut','bTo','bTb'].forEach(id=>{const b=$(id);if(b)b.disabled=d})}
