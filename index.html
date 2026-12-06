@@ -1998,6 +1998,7 @@ return{rec,check,rule,set,tag,wait,K,hasPub:()=>valid(PUB),hasLocal:()=>!!local(
 })();
 (function(){const G=window.MGATE,K=G.K,$g=id=>document.getElementById(id);let pass=false;
 try{const t=G.tag();pass=(!!t&&localStorage.getItem(K)===t)||(localStorage.getItem('mawqif_lock')!=='1'&&(()=>{try{const d=JSON.parse(localStorage.getItem('mawqif_v1')||'{}');return Object.keys(d.rec||{}).length>0}catch(e){return false}})());if(pass&&t)localStorage.setItem(K,t)}catch(e){}
+pass=true; /* v381: أُلغي قفل الدخول بطلب المالكة — البيانات على الجهاز فقط */
 if(pass)return;const g=$g('gate');g.style.display='flex';document.documentElement.style.overflow='hidden';
 const setup=!G.rec()&&location.hostname!=='mosul-gas.github.io';
 if(!G.rec()&&!setup){$g('gateMsg').textContent='رمز الدخول بعده ما مفعّل على هذا الجهاز. افتح التطبيق من جهاز المسؤولة.';['gateIn','gateBtn'].forEach(k=>$g(k).style.display='none');$g('gateEye').parentNode.style.display='none';return}
@@ -2491,9 +2492,10 @@ function dupAsk(){try{let o=document.getElementById('dupOv');const L=dupFind();i
   o.innerHTML=`<div style="background:#12284d;border:2px solid #d4af37;border-radius:18px;max-width:460px;width:100%;max-height:88vh;overflow:auto;padding:14px;color:#fff;font-family:Cairo,sans-serif"><b style="display:block;color:#ffe08a;font-size:18px;margin-bottom:4px">أسماء مكررة</b><div style="font-size:13px;margin-bottom:10px;opacity:.9">هذه الأسماء موجودة بمكانين. اختاري لكل اسم.</div>`+
    L.map((x,i)=>x.k==='p'?`<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:8px"><b style="font-size:15px">${esc(x.m.name)}</b><div style="font-size:12.5px;margin:3px 0 8px;color:#cfe0ff">بالوجبة ${SHIFT[x.d.shift]} وبشعبة ${esc(sn(x.m.sec))}</div><div style="display:flex;gap:8px">${B('mv|'+i,'انقل للشعبة','#1a7f37')}${B('kp|'+i,'اتركه بالاثنين','#5b6b82')}</div></div>`
      :`<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:8px"><b style="font-size:15px">${esc(x.e.name)}</b><div style="font-size:12.5px;margin:3px 0 8px;color:#cfe0ff">مسجّل بالوجبة ${SHIFT[x.e.shift]} وبشعبة ${esc(sn(x.e.sec))} معاً</div><div style="display:flex;gap:8px">${B('bs|'+i,'يبقى بالشعبة','#1a7f37')}${B('bd|'+i,'يبقى بالوجبة','#2b579a')}${B('bk|'+i,'اتركه','#5b6b82')}</div></div>`).join('')+
-   `<button type="button" class="no3d" data-dup="later" style="width:100%;margin-top:4px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:11px;padding:9px;font:800 13.5px Cairo,sans-serif">لاحقاً</button></div>`;
+   `<button type="button" class="no3d" data-dup="all" style="width:100%;margin:4px 0 6px;border:0;background:#b42318;color:#fff;border-radius:11px;padding:11px;font:900 15px Cairo,sans-serif">🗑️ احذف كل المكرر (يبقى اسم واحد بالشعبة)</button><button type="button" class="no3d" data-dup="later" style="width:100%;margin-top:4px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:11px;padding:9px;font:800 13.5px Cairo,sans-serif">لاحقاً</button></div>`;
   o.onclick=ev=>{const b=ev.target.closest('[data-dup]');if(!b)return;const [a,n]=b.dataset.dup.split('|'),x=L[+n];
     if(a==='later'){o.remove();return}
+    if(a==='all'){if(!confirm('يبقى لكل اسم مكرر نسخة وحدة بالشعبة، وتنتقل تأشيراته وياه. تكملين؟'))return;L.forEach(y=>{try{if(y.k==='p'){if(S.emps.includes(y.d))dupMerge(y.d,y.m)}else delete y.e.shift}catch(e){}});save();try{render()}catch(e){}o.remove();toast('تم حذف المكرر');return}
     S.dupSkip=S.dupSkip||{};
     if(a==='mv')dupMerge(x.d,x.m);else if(a==='kp')S.dupSkip[x.d.id+'>'+x.m.id]=1;
     else if(a==='bs')delete x.e.shift;else if(a==='bd')delete x.e.sec;else if(a==='bk')S.dupSkip['b|'+x.e.id]=1;
@@ -2530,7 +2532,7 @@ function empsSec(id){return S.emps.filter(e=>e.sec===id)}
 function curEmps(){return MODE==='duty'?empsOf(SH):empsSec(SEC)}
 function secById(id){return S.sections.find(x=>x.id===id)||{name:'',short:''}}
 function rk(s,id){return s+'|'+id}
-function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function $(id){return document.getElementById(id)}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400)}
 function partsLabel(p){if(!p||p.length===3)return 'يوم كامل';return p.map(x=>PART_NAME[x]).join(' و')}
@@ -3115,7 +3117,7 @@ function dailyHTML(dd,ed){
   ${dailyTables(dd).map((t,ti)=>tbl(t,ti)).join('')}
   ${sigHTML('13.5pt').replace('margin-top:22px','margin-top:auto;padding-top:22mm')}</div>`;
 }
-function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function buildDailyDocx(dd){
   const D=window.docx;const FONT='Simplified Arabic';
   const P=(t,o={})=>new D.Paragraph({bidirectional:false,alignment:o.al||D.AlignmentType.RIGHT,spacing:{before:o.before||0,after:o.after||0},
@@ -3552,7 +3554,7 @@ const DIR_SECS=['الإدارة','الورشة','المختبر','السيطرة
 const DIR_SHIFTS=['','الوجبة الأولى','الوجبة الثانية','الوجبة الثالثة','الوجبة الرابعة'];
 const DIR_FONTS=['','Cairo','Arial','Tahoma','Times New Roman','Simplified Arabic','Traditional Arabic','Sakkal Majalla'];
 const DIR_COL=['','#0b1a2e','#b42318','#1a7f37','#1F4E9A','#7a3db8','#b45309'];
-let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=false,DIROK=false;window.MDIROK=()=>DIROK; /* v377 للبحث الذكي */
+let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=true,DIROK=true; /* v381: الدليل كامل بدون رمز (العناوين، اسم الأم، الهواتف) */window.MDIROK=()=>DIROK; /* v377 للبحث الذكي */
 /* قفل بيانات الدليل برمز الدخول نفسه (v366) */
 async function dirCodeOk(t){try{return !!window.MGATE&&await window.MGATE.check(t)}catch(e){return false}}
 function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" data-nomic type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمز الدخول الجديد (10 خانات أو أكثر)" style="direction:ltr;width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
@@ -3601,7 +3603,7 @@ function renderDir(){
   const rows=order.map(k=>f.filter(v=>dirName(v)===k)).flat();
   let n=0;const body=order.map(k=>{const g=f.filter(v=>dirName(v)===k);if(!g.length)return'';
     return `<tr class="dgrp"><td colspan="${cols.length+1}"><span>${esc(k)}</span><b>${g.length}</b></td></tr>`+g.map(v=>{n++;return `<tr data-di="${v.id}"><td class="dn0">${n}</td>`+cols.map(c=>{const t=c[2](v);return `<td class="${c[3]||''}${c[0]==='name'&&String(v.name).trim()==='منتسب جديد'?' dnew':''}">${t||'<i class="dem">—</i>'}</td>`}).join('')+`</tr>`}).join('')}).join('');
-  if(!DIRFULL)$('dirCtl').innerHTML=`<button type="button" class="btn" id="dirFullB" style="width:100%">🔒 بيانات المنتسبين</button>`;else{$('dirCtl').innerHTML=`<button type="button" class="btn dlock ${S.dirLock?'on':''}" id="dirLockB">${S.dirLock?'🔒 التعديل مقفل':'✎ التعديل مفتوح'}</button><button type="button" class="btn dcols" id="dirColsB">⚙ الأعمدة والحقول</button>`;$('dirCtl').insertAdjacentHTML('beforeend','<button type="button" class="btn" id="dirFullB">🔒 إخفاء البيانات</button>')}
+  if(!DIRFULL)$('dirCtl').innerHTML=`<button type="button" class="btn" id="dirFullB" style="width:100%">🔒 بيانات المنتسبين</button>`;else{$('dirCtl').innerHTML=`<button type="button" class="btn dlock ${S.dirLock?'on':''}" id="dirLockB">${S.dirLock?'🔒 التعديل مقفل':'✎ التعديل مفتوح'}</button><button type="button" class="btn dcols" id="dirColsB">⚙ الأعمدة والحقول</button>`}
   $('dirList').innerHTML=(DIRFULL?salBanner():'')+(rows.length?`<div class="card dtw"><table class="dtab"><thead><tr><th class="dn0">ت</th>`+cols.map(c=>`<th class="${c[3]||''}">${esc(c[1])}</th>`).join('')+`</tr></thead><tbody>${body}</tbody></table></div>`:'<div class="card dnores"><div>لا يوجد اسم مطابق لـ «'+esc(DIRQ)+'» في القاعدة</div><small>القاعدة فيها '+D.length+' اسم فقط. إذا الأسماء ما كاملة، استورد ملف القاعدة.</small><button type="button" class="btn" id="dirImp2">استيراد ملف القاعدة</button></div>')}
 
 /* v287 الذاتية والراتب */
@@ -3744,7 +3746,7 @@ const dirLk=()=>{if(S.dirLock){toast('التعديل مقفل — افتحه م�
  ['pointerup','pointercancel','pointerleave'].forEach(n=>L.addEventListener(n,end));
  L.addEventListener('contextmenu',e=>{if(e.target.closest('tr[data-di]'))e.preventDefault()});
  L.addEventListener('click',e=>{if(Date.now()-(window.__dirLP||0)<900){e.stopPropagation();e.preventDefault()}},true)})();
-$('viewDir').addEventListener('click',e=>{if(e.target.closest('#dirFullB')){if(DIRFULL){DIRFULL=DIROK=false;renderDir()}else dirAsk();return}if(e.target.closest('#dirLockB')){S.dirLock=!S.dirLock;save();renderDir();toast(S.dirLock?'تم قفل التعديل':'تم فتح التعديل')}else if(e.target.closest('#dirColsB'))dirColsSheet()});
+$('viewDir').addEventListener('click',e=>{if(e.target.closest('#dirFullB')){DIRFULL=DIROK=true;renderDir();return}if(e.target.closest('#dirLockB')){S.dirLock=!S.dirLock;save();renderDir();toast(S.dirLock?'تم قفل التعديل':'تم فتح التعديل')}else if(e.target.closest('#dirColsB'))dirColsSheet()});
 $('dirAdd').onclick=()=>{if(dirLk())return;S.dir=S.dir||[];const id='d'+Date.now();S.dir.push({id,name:'منتسب جديد',title:'',sec:DIRSEC==='بدون شعبة'?'':DIRSEC,shift:'',phone:'',status:'',addrCard:'',addrNow:'',mother:'',spouseAllow:'',st:{f:'',c:'',z:'',b:0,u:0}});save();renderDir();dirSheet(id)};
 $('dirImp').onclick=()=>{if(dirLk())return;$('dirFile').click()};
 const DIR_XH=[['name','الاسم'],['title','العنوان الوظيفي'],['sec','الشعبة'],['shift','الوجبة'],['status','الصفة'],['phone','رقم الهاتف'],['addrNow','السكن الحالي'],['addrCard','السكن حسب البطاقة'],['mother','اسم الأم']];
@@ -5792,8 +5794,9 @@ function show(){if(SA()||hidden()||document.getElementById('insB'))return;const 
  document.getElementById('insGo').onclick=()=>{if(dp){dp.prompt();dp.userChoice.then(r=>{if(r.outcome==='accepted')b.remove();dp=null})}else guide()}}
 function guide(){let g=document.getElementById('insG');if(g)g.remove();g=document.createElement('div');g.id='insG';
  const st=iOS?(/CriOS/.test(ua)?['اضغط زر المشاركة <b>⬆︎</b> بأعلى الشاشة (جنب الرابط)','اختر <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«إضافة»</b>']:['اضغط زر المشاركة <b>⬆︎</b> بأسفل الشاشة','انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«إضافة»</b>']):And?['اضغط النقاط الثلاث <b>⋮</b> بأعلى المتصفح','اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>','اضغط <b>«تثبيت»</b>']:['افتح الرابط بمتصفح <b>Chrome</b> أو <b>Edge</b>','اضغط أيقونة التثبيت <b>⊕</b> بآخر شريط العنوان، أو القائمة <b>⋮</b> ← «تثبيت التطبيق»','اضغط <b>«تثبيت»</b> — تطلع الأيقونة على سطح المكتب'];
- g.innerHTML='<div class="igc"><img src="icon3-192.png" alt=""><h3>تثبيت تطبيق السيطرة الذاتية</h3><ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol><button type="button" id="insOk">تمام</button></div>';
- document.body.appendChild(g);g.onclick=e=>{if(e.target===g||e.target.id==='insOk')g.remove()}}
+ const bk=iOS?'<div style="background:#fff4e5;border:1.5px solid #d4af37;border-radius:12px;padding:10px;margin:8px 0;font-size:14px;line-height:1.8;color:#5a3d00"><b>⚠️ مهم بالآيفون:</b> التطبيق المثبّت يفتح فارغ لأن الآيفون يفصله عن المتصفح. قبل التثبيت احفظي نسخة من بياناتك، وبعد ما تفتحينه من الأيقونة يطلب منك الملف فتختارينه وترجع كل البيانات.<button type="button" id="insBk" style="display:block;width:100%;margin-top:8px;border:0;border-radius:10px;padding:11px;background:#12315a;color:#fff;font:800 15px Cairo,sans-serif">💾 ١- احفظي نسخة من بياناتي</button></div>':'';
+ g.innerHTML='<div class="igc"><img src="icon3-192.png" alt=""><h3>تثبيت تطبيق السيطرة الذاتية</h3>'+bk+'<ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol><button type="button" id="insOk">تمام</button></div>';
+ document.body.appendChild(g);g.onclick=e=>{if(e.target.id==='insBk'){const k=document.getElementById('backup');if(k)k.click();return}if(e.target===g||e.target.id==='insOk')g.remove()}}
 void show;})();
 </script>
 <script>
@@ -6064,6 +6067,18 @@ window.fillOwn=fillOwn;
   m.querySelector('#nmLater').onclick=()=>m.remove();
   m.querySelector('#nmOk').onclick=()=>{const v=k=>m.querySelector(k).value.trim();S.ownN=v('#nmO');S.mgrN=v('#nmM');S.dSigN=v('#nmS');A.save();A.mgrApply();fillOwn();m.remove();A.toast('تم الحفظ')}}
  /* v380: أُلغيت نافذة «الأسماء صارت خاصة» بطلب المالكة؛ الأسماء الثلاثة تُكتب من الإعدادات وتجي مع النسخة الاحتياطية */})();
+</script>
+<script>
+/* v381: (1) طلب تخزين دائم حتى ما يمسح المتصفح البيانات. (2) التطبيق المثبّت إذا فتح فارغ يطلب ملف النسخة الاحتياطية ويرجّع كل شي */
+(function(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+ const SA=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ function empty(){try{const d=JSON.parse(localStorage.getItem('mawqif_v1')||'{}');return !((d.emps||[]).length||(d.dir||[]).length||Object.keys(d.rec||{}).length)}catch(e){return true}}
+ function ask(){if(!empty()||document.getElementById('rsAsk'))return;const f=document.getElementById('restoreFile');if(!f)return;
+  const m=document.createElement('div');m.id='rsAsk';m.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(5,15,35,.78);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl';
+  m.innerHTML='<div style="background:#fff;border:2px solid #d4af37;border-radius:18px;max-width:420px;width:100%;padding:18px;font-family:Cairo,sans-serif;text-align:center"><div style="font-size:20px;font-weight:900;color:#0b2447">📂 رجّعي بياناتك</div><div style="font-size:14.5px;color:#333;margin:8px 0 14px;line-height:1.9">'+(SA?'هذا التطبيق المثبّت جديد وفارغ. اختاري ملف «نسخة احتياطية السيطرة الذاتية» اللي حفظتيه، وترجع كل الأسماء والموقف والكتب.':'ما كو بيانات على هذا الجهاز. إذا عندك ملف «نسخة احتياطية السيطرة الذاتية» اختاريه وترجع كل البيانات.')+'</div><button type="button" id="rsPick" style="width:100%;border:0;border-radius:12px;padding:13px;background:#12315a;color:#fff;font:900 16px Cairo,sans-serif">📂 اختاري ملف النسخة الاحتياطية</button><button type="button" id="rsLater" style="width:100%;margin-top:8px;border:1.5px solid #12315a;background:#fff;color:#12315a;border-radius:12px;padding:10px;font:800 14px Cairo,sans-serif">لاحقاً</button></div>';
+  document.body.appendChild(m);m.querySelector('#rsPick').onclick=()=>f.click();m.querySelector('#rsLater').onclick=()=>m.remove();
+  f.addEventListener('change',()=>setTimeout(()=>{if(!empty())m.remove()},1500))}
+ setTimeout(ask,1500)})();
 </script>
 </body>
 </html>
