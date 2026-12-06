@@ -3176,7 +3176,7 @@ $('btnCopy').onclick=()=>{
       prev(true);if(ad.dataset.add!=null)setTimeout(()=>{const c=document.querySelectorAll('#dPrev [data-t="'+k+'"][data-f="name"]');const l=c[c.length-1];if(l)l.focus()},60);return}
     if(ev.target.closest('#dPrTog')){const o=$('dPrOpts');o.classList.toggle('hide');$('dPrTog').classList.toggle('on',!o.classList.contains('hide'));if(!o.classList.contains('hide'))setTimeout(()=>o.scrollIntoView({block:'nearest',behavior:'smooth'}),30);return}
     if(ev.target.closest('#dArcB')){dArcOpen();return}
-    const b=ev.target.closest('[data-d]');if(!b)return;const v=$('dDate').value;if(!v)return;const dd=dailyData(v);if(dM){dd.morning=dM[0];dd.duty=dM[1]}applyEdits(dd);dd.morning=dd.morning.filter(r=>r.name||r.st);dd.duty=dd.duty.filter(r=>r.name||r.st);const nm='الموقف اليومي '+v;if(['print','pdf','word','xl'].includes(b.dataset.d))dArcSave(v,dd);
+    const b=ev.target.closest('[data-d]');if(!b)return;const v=$('dDate').value;if(!v)return;const dd=dailyData(v);if(dM){dd.morning=dM[0];dd.duty=dM[1]}applyEdits(dd);dd.morning=dd.morning.filter(r=>r.name||r.st);dd.duty=dd.duty.filter(r=>r.name||r.st);const nm='الموقف اليومي '+v;if(['print','pdf','word','xl','copy'].includes(b.dataset.d))dArcSave(v,dd);
     if(b.dataset.d==='print'){printCanvases(dailyCanvases(dd),false,()=>{if(!window.docx){toast('يُرجى تحديث الصفحة');return}buildDailyDocx(dd).then(x=>{download(nm+'.docx',x);toast('تم تنزيل ملف Word — افتحه واطبعه بـ Ctrl+P')}).catch(()=>toast('تعذّر إنشاء ملف Word'))});return}
     if(b.dataset.d==='pdf'){const cs=dailyCanvases(dd);autoPrint(cs,()=>savePDF(cs,false,nm+'.pdf'))}
     else if(b.dataset.d==='word'){if(!window.docx){toast('يُرجى تحديث الصفحة');return}autoPrint(dailyCanvases(dd),()=>buildDailyDocx(dd).then(x=>{download(nm+'.docx',x);toast('تم تنزيل ملف Word')}))}
@@ -3187,6 +3187,12 @@ $('btnCopy').onclick=()=>{
 
 /* v295 أرشيف المواقف اليومية */
 const MON_AR=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+/* v381: أرشفة تلقائية ثابتة — كل يوم بيه تأشير ينحفظ بالأرشيف لوحده (آخر 62 يوم)، وما ينكتب فوق موقف محفوظ */
+function dArcAuto(){try{if(!S||!S.rec)return;S.dArc=S.dArc||{};const days=new Set();Object.keys(S.rec).forEach(k=>{const d=k.slice(0,k.indexOf('|'));if(/^\d{4}-\d{2}-\d{2}$/.test(d))days.add(d)});
+ const TD=ymd(new Date()),lim=new Date();lim.setDate(lim.getDate()-62);const L=ymd(lim);let n=0;
+ days.forEach(v=>{if(v>=TD||v<L||S.dArc[v])return;try{const dd=dailyData(v);dd.morning=dd.morning.filter(r=>r.name||r.st);dd.duty=dd.duty.filter(r=>r.name||r.st);const o=JSON.parse(JSON.stringify(dd));o.from=dd.from instanceof Date?dd.from.toISOString():dd.from;S.dArc[v]={at:Date.now(),dd:o,auto:1};n++}catch(e){}});
+ if(n)save()}catch(e){}}
+setTimeout(dArcAuto,3000);
 function dArcSave(v,dd){try{S.dArc=S.dArc||{};const o=JSON.parse(JSON.stringify(dd));o.from=dd.from instanceof Date?dd.from.toISOString():dd.from;S.dArc[v]={at:Date.now(),dd:o};save();toast('حُفظ بأرشيف '+MON_AR[+v.slice(5,7)-1]+' '+v.slice(0,4))}catch(e){}}
 function dArcDD(v){const x=S.dArc&&S.dArc[v];if(!x){if(v!==ymd(new Date()))return null;const d=dailyData(v);d.morning=d.morning.filter(r=>r.name||r.st);d.duty=d.duty.filter(r=>r.name||r.st);return d}const dd=JSON.parse(JSON.stringify(x.dd));dd.from=new Date(dd.from);return dd}
 function dArcOpen(mk){let o=document.getElementById('dArcOv');if(o)o.remove();o=document.createElement('div');o.id='dArcOv';
@@ -3554,12 +3560,37 @@ const DIR_SECS=['الإدارة','الورشة','المختبر','السيطرة
 const DIR_SHIFTS=['','الوجبة الأولى','الوجبة الثانية','الوجبة الثالثة','الوجبة الرابعة'];
 const DIR_FONTS=['','Cairo','Arial','Tahoma','Times New Roman','Simplified Arabic','Traditional Arabic','Sakkal Majalla'];
 const DIR_COL=['','#0b1a2e','#b42318','#1a7f37','#1F4E9A','#7a3db8','#b45309'];
-let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=true,DIROK=true; /* v381: الدليل كامل بدون رمز (العناوين، اسم الأم، الهواتف) */window.MDIROK=()=>DIROK; /* v377 للبحث الذكي */
+let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=false,DIROK=false,DIRWHO=''; /* v381: قفل بيانات المنتسبين باقٍ: يفتح برمز المالكة أو رمز أحد الوكيلين */window.MDIROK=()=>DIROK; /* v377 للبحث الذكي */
 /* قفل بيانات الدليل برمز الدخول نفسه (v366) */
-async function dirCodeOk(t){try{return !!window.MGATE&&await window.MGATE.check(t)}catch(e){return false}}
-function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" data-nomic type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمز الدخول الجديد (10 خانات أو أكثر)" style="direction:ltr;width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
- if(!window.MGATE||!MGATE.rec()){$('dpErr').textContent='ما محدد رمز دخول بعد';$('dpGo').textContent='تحديد رمز الدخول';$('dpGo').onclick=()=>gcSetup();$('dpIn').style.display='none';$('ov').classList.add('show');return}
- const go=async()=>{const v=$('dpIn').value;if(!v)return;const w=MGATE.wait();if(w){$('dpErr').textContent='محاولات كثيرة، انتظري '+w+' ثانية';return}$('dpErr').textContent='جارٍ التحقق…';if(await dirCodeOk(v)){DIROK=DIRFULL=true;closeSheet();renderDir()}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
+async function dirCodeOk(t){try{if(window.MGATE&&MGATE.rec()&&await MGATE.check(t))return 'owner'}catch(e){}
+ try{for(const d of (S.dirDeps||[])){if(await depCheck(t,d.h))return 'dep:'+d.n}}catch(e){}return false}
+/* v381 وكلاء بيانات المنتسبين: رمز كل وكيل محفوظ مشفّر (PBKDF2-SHA256) ضمن بيانات الجهاز؛ المالكة فقط تضيف وتحذف */
+const DEP_IT=210000,depB64=u=>btoa(String.fromCharCode(...u)),depUb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function depDer(pw,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(pw).normalize('NFKC').trim()),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,256))}
+async function depHash(pw){const s=crypto.getRandomValues(new Uint8Array(16));return 'd1$'+DEP_IT+'$'+depB64(s)+'$'+depB64(await depDer(pw,s,DEP_IT))}
+async function depCheck(pw,h){try{const p=String(h).split('$');if(p[0]!=='d1')return false;const d=await depDer(pw,depUb(p[2]),+p[1]),x=depUb(p[3]);if(d.length!==x.length)return false;let r=0;for(let i=0;i<d.length;i++)r|=d[i]^x[i];return r===0}catch(e){return false}}
+function depMgr(){if(DIRWHO!=='owner'){toast('الوكلاء تتحكم بيهم المالكة فقط');return}edit=null;$('sheet').onclick=null;const L=S.dirDeps||[];
+ $('sheet').innerHTML=`<div class="edhead"><div class="edsub">👥 وكلاء بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dgX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:12px 4px">
+  <div class="hint" style="margin-top:0">الوكيل يگدر يفتح ويقفل بيانات المنتسبين برمزه الخاص. ما يگدر يضيف أو يحذف وكلاء. أقصى شي وكيلين.</div>
+  ${L.map((d,i)=>`<div style="display:flex;align-items:center;gap:8px;background:#f3f6fb;border-radius:12px;padding:10px;margin-bottom:8px"><b style="flex:1;font-size:16px">👤 ${esc(d.n)}</b><button type="button" class="btn red" data-dgdel="${i}">حذف</button></div>`).join('')||'<div class="hint">ما كو وكلاء بعد.</div>'}
+  ${L.length<2?`<div style="border:1.5px solid #d4af37;border-radius:12px;padding:10px;margin-top:10px"><b>＋ إضافة وكيل</b>
+   <input class="txt" id="dgN" placeholder="اسم الوكيل" style="width:100%;margin-top:8px">
+   <input class="txt" id="dgP" data-nomic type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="رمز الوكيل (8 خانات أو أكثر)" style="width:100%;margin-top:8px;direction:ltr">
+   <input class="txt" id="dgP2" data-nomic type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="أعيدي كتابة الرمز" style="width:100%;margin-top:8px;direction:ltr">
+   <div id="dgErr" style="color:#b42318;min-height:20px;margin-top:6px;font-weight:700"></div>
+   <button type="button" class="btn pri" id="dgAdd" style="width:100%">حفظ الوكيل</button></div>`:''}</div>`;
+ $('dgX').onclick=()=>closeSheet();
+ $('sheet').querySelectorAll('[data-dgdel]').forEach(b=>b.onclick=()=>{const d=L[+b.dataset.dgdel];if(!d||!confirm('حذف الوكيل «'+d.n+'»؟ ما يگدر يفتح البيانات بعد.'))return;S.dirDeps=L.filter(x=>x!==d);save();toast('انحذف الوكيل');depMgr()});
+ const a=$('dgAdd');if(a)a.onclick=async()=>{const n=$('dgN').value.trim(),p=$('dgP').value,e=$('dgErr');
+  if(!n){e.textContent='اكتبي اسم الوكيل';return}if(String(p).trim().length<8){e.textContent='الرمز لازم 8 خانات أو أكثر';return}if(p!==$('dgP2').value){e.textContent='الرمزان غير متطابقين';return}
+  a.disabled=true;e.textContent='جارٍ الحفظ…';
+  let used=false;for(const d of (S.dirDeps||[])){if(await depCheck(p,d.h)){used=true;break}}if(used){e.textContent='هذا الرمز مستخدم لوكيل ثاني، اختاري رمز ثاني';a.disabled=false;return}
+  try{S.dirDeps=(S.dirDeps||[]).concat([{n,h:await depHash(p),t:Date.now()}]).slice(0,2);save();toast('انحفظ الوكيل «'+n+'»');depMgr()}catch(_){e.textContent='تعذّر الحفظ';a.disabled=false}};
+ $('ov').classList.add('show')}
+
+function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" data-nomic type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمزك أو رمز الوكيل" style="direction:ltr;width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
+ if((!window.MGATE||!MGATE.rec())&&!(S.dirDeps||[]).length){$('dpErr').textContent='ما محدد رمز دخول بعد';$('dpGo').textContent='تحديد رمز الدخول';$('dpGo').onclick=()=>gcSetup();$('dpIn').style.display='none';$('ov').classList.add('show');return}
+ const go=async()=>{const v=$('dpIn').value;if(!v)return;const w=MGATE.wait();if(w){$('dpErr').textContent='محاولات كثيرة، انتظري '+w+' ثانية';return}$('dpErr').textContent='جارٍ التحقق…';const who=await dirCodeOk(v);if(who){DIROK=DIRFULL=true;DIRWHO=who==='owner'?'owner':'dep';closeSheet();renderDir();if(who!=='owner')toast('فُتحت البيانات — الوكيل '+who.slice(4))}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
  $('dpX').onclick=()=>closeSheet();$('dpGo').onclick=go;$('dpIn').onkeydown=e=>{if(e.key==='Enter')go()};
  $('ov').classList.add('show');setTimeout(()=>{try{$('dpIn').focus()}catch(e){}},120)}
 const dirName=v=>v.sec||'بدون شعبة';
@@ -3603,7 +3634,7 @@ function renderDir(){
   const rows=order.map(k=>f.filter(v=>dirName(v)===k)).flat();
   let n=0;const body=order.map(k=>{const g=f.filter(v=>dirName(v)===k);if(!g.length)return'';
     return `<tr class="dgrp"><td colspan="${cols.length+1}"><span>${esc(k)}</span><b>${g.length}</b></td></tr>`+g.map(v=>{n++;return `<tr data-di="${v.id}"><td class="dn0">${n}</td>`+cols.map(c=>{const t=c[2](v);return `<td class="${c[3]||''}${c[0]==='name'&&String(v.name).trim()==='منتسب جديد'?' dnew':''}">${t||'<i class="dem">—</i>'}</td>`}).join('')+`</tr>`}).join('')}).join('');
-  if(!DIRFULL)$('dirCtl').innerHTML=`<button type="button" class="btn" id="dirFullB" style="width:100%">🔒 بيانات المنتسبين</button>`;else{$('dirCtl').innerHTML=`<button type="button" class="btn dlock ${S.dirLock?'on':''}" id="dirLockB">${S.dirLock?'🔒 التعديل مقفل':'✎ التعديل مفتوح'}</button><button type="button" class="btn dcols" id="dirColsB">⚙ الأعمدة والحقول</button>`}
+  if(!DIRFULL)$('dirCtl').innerHTML=`<button type="button" class="btn" id="dirFullB" style="width:100%">🔒 بيانات المنتسبين</button>`;else{$('dirCtl').innerHTML=`<button type="button" class="btn dlock ${S.dirLock?'on':''}" id="dirLockB">${S.dirLock?'🔒 التعديل مقفل':'✎ التعديل مفتوح'}</button><button type="button" class="btn dcols" id="dirColsB">⚙ الأعمدة والحقول</button>`;$('dirCtl').insertAdjacentHTML('beforeend','<button type="button" class="btn" id="dirFullB">🔒 قفل البيانات</button>'+(DIRWHO==='owner'?'<button type="button" class="btn" id="dirDepB">👥 الوكلاء ('+(S.dirDeps||[]).length+')</button>':''))}
   $('dirList').innerHTML=(DIRFULL?salBanner():'')+(rows.length?`<div class="card dtw"><table class="dtab"><thead><tr><th class="dn0">ت</th>`+cols.map(c=>`<th class="${c[3]||''}">${esc(c[1])}</th>`).join('')+`</tr></thead><tbody>${body}</tbody></table></div>`:'<div class="card dnores"><div>لا يوجد اسم مطابق لـ «'+esc(DIRQ)+'» في القاعدة</div><small>القاعدة فيها '+D.length+' اسم فقط. إذا الأسماء ما كاملة، استورد ملف القاعدة.</small><button type="button" class="btn" id="dirImp2">استيراد ملف القاعدة</button></div>')}
 
 /* v287 الذاتية والراتب */
@@ -3746,7 +3777,7 @@ const dirLk=()=>{if(S.dirLock){toast('التعديل مقفل — افتحه م�
  ['pointerup','pointercancel','pointerleave'].forEach(n=>L.addEventListener(n,end));
  L.addEventListener('contextmenu',e=>{if(e.target.closest('tr[data-di]'))e.preventDefault()});
  L.addEventListener('click',e=>{if(Date.now()-(window.__dirLP||0)<900){e.stopPropagation();e.preventDefault()}},true)})();
-$('viewDir').addEventListener('click',e=>{if(e.target.closest('#dirFullB')){DIRFULL=DIROK=true;renderDir();return}if(e.target.closest('#dirLockB')){S.dirLock=!S.dirLock;save();renderDir();toast(S.dirLock?'تم قفل التعديل':'تم فتح التعديل')}else if(e.target.closest('#dirColsB'))dirColsSheet()});
+$('viewDir').addEventListener('click',e=>{if(e.target.closest('#dirDepB')){depMgr();return}if(e.target.closest('#dirFullB')){if(DIRFULL){DIRFULL=DIROK=false;DIRWHO='';renderDir()}else dirAsk();return}if(e.target.closest('#dirLockB')){S.dirLock=!S.dirLock;save();renderDir();toast(S.dirLock?'تم قفل التعديل':'تم فتح التعديل')}else if(e.target.closest('#dirColsB'))dirColsSheet()});
 $('dirAdd').onclick=()=>{if(dirLk())return;S.dir=S.dir||[];const id='d'+Date.now();S.dir.push({id,name:'منتسب جديد',title:'',sec:DIRSEC==='بدون شعبة'?'':DIRSEC,shift:'',phone:'',status:'',addrCard:'',addrNow:'',mother:'',spouseAllow:'',st:{f:'',c:'',z:'',b:0,u:0}});save();renderDir();dirSheet(id)};
 $('dirImp').onclick=()=>{if(dirLk())return;$('dirFile').click()};
 const DIR_XH=[['name','الاسم'],['title','العنوان الوظيفي'],['sec','الشعبة'],['shift','الوجبة'],['status','الصفة'],['phone','رقم الهاتف'],['addrNow','السكن الحالي'],['addrCard','السكن حسب البطاقة'],['mother','اسم الأم']];
@@ -4894,7 +4925,6 @@ function devAbout(){let o=document.getElementById('acadOv');if(o)o.remove();o=do
  +'<div class="dvr"><i class="dvp">'+PSN.h+'</i><div><small>رئيس قسم السيطرة الذاتية</small><b>'+esc2(((S.dSig||'المهندس')+' '+(S.dSigN||'')).trim())+'</b></div></div>'
  +'<div class="dvr"><i class="dvp">'+PSN.f+'</i><div><small>إعداد وتصميم التطبيق</small><b class="ownb">'+esc2(OWN())+'</b></div></div>'
  +'<a class="dvr" href="https://maps.google.com/?q='+encodeURIComponent('محطة كهرباء الموصل الغازية')+'" target="_blank" rel="noopener"><i>📍</i><div><small>العنوان</small><b>العراق / الموصل / شارع بغداد</b></div></a>'
- +'<a class="dvr" href="mailto:mousal_gas_turbin@moelc.gov.iq"><i>✉️</i><div><small>البريد الإلكتروني</small><b dir="ltr">mousal_gas_turbin@moelc.gov.iq</b></div></a>'
  +'<a class="dvr" href="https://mosul-gas.github.io/" target="_blank" rel="noopener"><i>🌐</i><div><small>الموقع الإلكتروني</small><b dir="ltr">mosul-gas.github.io</b></div></a></div></div>'
  +'</div>';
  document.body.appendChild(o);document.getElementById('acX').onclick=()=>o.remove();
