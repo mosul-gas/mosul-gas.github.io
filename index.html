@@ -2243,7 +2243,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 385 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 386 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -6156,13 +6156,14 @@ window.QF={open,close};})();
 
 <script>
 /* v378 الخصوصية: ما بالكود أي اسم. اسم المُعدّة والمدير والموقّع تنحفظ ضمن بيانات التطبيق المشفّرة (S.ownN / S.mgrN / S.dSigN) وتظهر بعد الدخول فقط */
-function OWN(){try{const A=window.__APP;if(A&&A.S&&A.S.ownN!=null)return String(A.S.ownN);const d=JSON.parse(localStorage.getItem('mawqif_v1')||'{}');return d&&d.ownN?String(d.ownN):''}catch(e){return ''}}
+/* v386: نسخة من اسم المُعدّة على الجهاز نفسه (مو بالكود) حتى يطلع بشاشة الافتتاح قبل الدخول */
+function OWN(){try{const A=window.__APP;if(A&&A.S&&A.S.ownN){const n=String(A.S.ownN);try{if(localStorage.getItem('mawqif_own')!==n)localStorage.setItem('mawqif_own',n)}catch(_){}return n}const d=JSON.parse(localStorage.getItem('mawqif_v1')||'{}');if(d&&d.ownN)return String(d.ownN);return localStorage.getItem('mawqif_own')||''}catch(e){try{return localStorage.getItem('mawqif_own')||''}catch(_){return ''}}}
 window.OWN=OWN;
 function fillOwn(){const n=OWN();document.querySelectorAll('.rcred').forEach(e=>{if(e.textContent!==n)e.textContent=n;const c=e.closest('.spcr,.hcred,.dfoot,.gc,.ddv,p');if(c)c.style.display=n?'':'none'});document.querySelectorAll('.ownb').forEach(e=>{const r=e.closest('.dvr');if(r)r.style.display=n?'':'none'})}
 window.fillOwn=fillOwn;
 (function(){try{fillOwn()}catch(e){}
  new MutationObserver(()=>{if(document.querySelector('.rcred:empty')&&OWN())fillOwn();else document.querySelectorAll('.rcred:empty').forEach(e=>{const c=e.closest('.spcr,.hcred,.dfoot,.gc,.ddv,p');if(c&&c.style.display!=='none')c.style.display='none'})}).observe(document.body,{childList:true,subtree:true});
- const o=document.getElementById('ownN');if(o){const A=window.__APP;const ld=()=>{try{o.value=(A.S&&A.S.ownN)||''}catch(e){}};ld();o.addEventListener('input',ev=>{A.S.ownN=ev.target.value.trim();A.save();fillOwn()})}
+ const o=document.getElementById('ownN');if(o){const A=window.__APP;const ld=()=>{try{o.value=(A.S&&A.S.ownN)||''}catch(e){}};ld();o.addEventListener('input',ev=>{A.S.ownN=ev.target.value.trim();if(!A.S.ownN)try{localStorage.removeItem('mawqif_own')}catch(_){}A.save();fillOwn()})}
  /* مرة وحدة: إذا الأسماء ما محفوظة بعد، يطلب كتابتها (تنزامن للأجهزة الثانية بالسحابة) */
  function ask(){const A=window.__APP,S=A&&A.S;try{const gt=document.getElementById('gate');if(!S||(gt&&getComputedStyle(gt).display!=='none'))return setTimeout(ask,1500);if(S.ownN!=null&&S.mgrN!=null&&S.dSigN!=null)return;if(sessionStorage.getItem('nmAsk'))return;sessionStorage.setItem('nmAsk','1')}catch(e){return}
   const m=document.createElement('div');m.id='nmAsk';m.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(5,15,35,.72);display:flex;align-items:center;justify-content:center;padding:18px';
