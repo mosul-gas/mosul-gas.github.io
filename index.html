@@ -906,7 +906,7 @@ body.subpage #viewDir .dstats button,body.subpage #viewDir .dstats>*{min-height:
 #dirTotal .dtt{text-align:center;font-weight:900;font-size:15px;color:#12315a;margin-bottom:6px}
 #dirTotal .dtr{display:flex;justify-content:space-between;padding:6px 8px;border-top:1px dashed #9db3cf;font-weight:800;font-size:14px}
 #dirTotal .dtr b{color:#12315a;font-size:17px}
-#dirTotal #dirBlank{width:100%;margin-top:8px;font-size:13px}
+#dirTotal #dirBlank,#dirTotal #dirDup{width:100%;margin-top:8px;font-size:13px}#dirTotal #dirDup{background:#fff4e0;border-color:#d4af37;color:#7a4b00;font-weight:800}.dupg{border:1px solid #e3e8f0;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fbfcfe}.dupg b{display:block;color:#12315a}.dupg small{display:block;color:#7a4b00}
 
 body:not(.tbl):not(.subpage) .hgrid{min-height:calc(100vh - 128px)!important;gap:13px!important;padding-bottom:10px}
 body:not(.tbl):not(.subpage) .hg{gap:9px!important}
@@ -2203,6 +2203,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <h2 class="sec">نسخة احتياطية</h2>
     <p class="hint">البيانات محفوظة على هذا الجهاز فقط. يُوصى بتنزيل نسخة احتياطية بصورة دورية تجنّباً لفقدانها عند مسح المتصفح أو تبديل الجهاز، ويمكن بها نقل جميع البيانات (التأشيرات والأسماء وأرشيف الكتب) إلى جهاز آخر.</p>
     <div class="hint" id="storeInfo" style="background:#f6f8fb;border-radius:8px;padding:6px 8px;margin:4px 0 8px"></div>
+    <button class="btn gh" id="spaceClean" type="button" style="width:100%;margin:0 0 8px">🧹 توفير المساحة وحذف المكرر</button>
     <div class="row2" style="margin-top:0">
       <button class="btn gh" id="backup">تنزيل نسخة</button>
       <button class="btn gh" id="restoreBtn">استرجاع نسخة</button>
@@ -2242,7 +2243,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 384 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 385 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3629,8 +3630,8 @@ function renderDir(){
    f.sort((x,y)=>blank(x.name)-blank(y.name)||ak(x.name).localeCompare(ak(y.name),'ar'))}
   $('dirClr').classList.toggle('hide',!DIRQ);
   $('dirFound').innerHTML=(q||DIRSEC||DIRTYPE)?`عدد النتائج: <b>${f.length}</b> من ${D.length}`:'';
-  const nB=D.filter(v=>!String(v.name||'').trim()||String(v.name).trim()==='منتسب جديد').length;
-  $('dirTotal').innerHTML=D.length?`<div class="dtt">إحصائية الدليل</div><div class="dtr"><span>العدد الكلي</span><b>${D.length}</b></div><div class="dtr"><span>الدوام الصباحي</span><b>${nM}</b></div><div class="dtr"><span>المناوبين</span><b>${nS}</b></div>`+(nB?`<button type="button" class="btn" id="dirBlank">حذف الأسماء الفارغة («منتسب جديد»: ${nB})</button>`:''):'';
+  const nB=D.filter(v=>!String(v.name||'').trim()||String(v.name).trim()==='منتسب جديد').length,nDup=dirDupGroups().reduce((a,g)=>a+g.length-1,0);
+  $('dirTotal').innerHTML=D.length?`<div class="dtt">إحصائية الدليل</div><div class="dtr"><span>العدد الكلي</span><b>${D.length}</b></div><div class="dtr"><span>الدوام الصباحي</span><b>${nM}</b></div><div class="dtr"><span>المناوبين</span><b>${nS}</b></div>`+(nDup?`<button type="button" class="btn" id="dirDup">🔁 دمج الأسماء المكررة (${nDup})</button>`:'')+(nB?`<button type="button" class="btn" id="dirBlank">حذف الأسماء الفارغة («منتسب جديد»: ${nB})</button>`:''):'';
   if(!D.length){$('dirList').innerHTML='';return}
   if(words.length&&DIRFULL){const FL=[['title','العنوان الوظيفي'],['sec','الشعبة'],['shift','الوجبة'],['phone','رقم الهاتف'],['status','الصفة'],['addrCard','السكن حسب البطاقة'],['addrNow','السكن الحالي'],['mother','اسم الأم'],['_mar','الحالة الزوجية'],['_kids','عدد الأطفال (المخصصات الزوجية)'],['_ids','المستمسكات']].concat((S.dirX||[]).map(f=>['x_'+f.k,f.l]));
     const VV=v=>({...v,...Object.fromEntries((S.dirX||[]).map(f=>['x_'+f.k,(v.x||{})[f.k]||''])),_mar:({m:'متزوج',s:'أعزب',w:'أرمل',d:'مطلق'})[v.marital]||'',_kids:v.marital==='m'?String(+v.kids||0):'',_ids:DIR_IDS.filter(([k])=>(v.idv||{})[k]).map(([k,l])=>l+': '+v.idv[k]).join(' — ')||v.spouseAllow&&''});
@@ -3765,6 +3766,58 @@ function dirDelSheet(){
   setTimeout(()=>$('ddQ').focus(),150)}
 $('dirDelMode').onclick=()=>{if(dirLk())return;dirDelSheet()};
 $('dirTotal').addEventListener('click',e=>{if(!e.target.closest('#dirBlank'))return;const n=(S.dir||[]).filter(v=>!String(v.name||'').trim()||String(v.name).trim()==='منتسب جديد').length;if(!confirm('حذف '+n+' من الأسماء الفارغة نهائياً؟'))return;S.dir=S.dir.filter(v=>String(v.name||'').trim()&&String(v.name).trim()!=='منتسب جديد');save();renderDir();toast('تم الحذف')});
+/* v385: كشف ودمج الأسماء المكررة (م. فلان = فلان) + توفير المساحة */
+function dirWords(n){let t=String(n||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/[.\-]/g,' . ').replace(/\s+/g,' ').trim();
+  for(let i=0;i<3;i++)t=t.replace(/^(المهندس[ةه]?|مهندس[ةه]?|السيد[ةه]?|الست|ر \. م( \.)?|م \. م( \.)?|م \.|م|د \.|ا \.)\s+/,'');
+  t=t.replace(/ \. /g,' ').replace(/\s+/g,' ').replace(/\b(عبد|ابو|أبو) (?=\S)/g,'$1').trim();
+  return t&&t!=='منتسب جديد'?t.split(' ').filter(w=>w&&w!=='.'):[]}
+function dirKey(n){return dirWords(n).join('')}
+/* مكرر = نفس الاسم بعد شيل «م.» والفراغات، أو اسم ثلاثي/رباعي هو بداية اسم أطول واحد بس (مثال: «أ ب ج د» = «أ ب ج د هـ») */
+function dirDupGroups(){const G={},W={};(S.dir||[]).forEach(v=>{const w=dirWords(v.name),k=w.join('');if(!k)return;(G[k]=G[k]||[]).push(v);W[k]=W[k]||w});
+  const ks=Object.keys(G).sort((a,b)=>W[a].length-W[b].length);const par={};
+  ks.forEach(a=>{const wa=W[a];if(wa.length<3)return;const c=ks.filter(b=>b!==a&&W[b].length>wa.length&&wa.every((x,i)=>W[b][i]===x));
+    if(c.length&&c.every(b=>c.every(d=>W[d].length<=W[b].length?W[b].slice(0,W[d].length).join()===W[d].join():W[d].slice(0,W[b].length).join()===W[b].join())))par[a]=c.sort((x,y)=>W[y].length-W[x].length)[0]});
+  const root=k=>{let r=k,i=0;while(par[r]&&i++<9)r=par[r];return r};const R={};
+  ks.forEach(k=>{(R[root(k)]=R[root(k)]||[]).push(...G[k])});return Object.values(R).filter(g=>g.length>1)}
+const dirFill=v=>Object.keys(v).filter(k=>!['id','st','name'].includes(k)).reduce((a,k)=>{const x=v[k];return a+(x&&typeof x==='object'?Object.values(x).filter(y=>y&&(typeof y!=='object'||Object.keys(y).length)).length:(x!==''&&x!=null&&x!==0?1:0))},0);
+let DIRUNDO=null;
+async function dirDedupe(){const gs=dirDupGroups();if(!gs.length)return 0;DIRUNDO=JSON.stringify(S.dir);let rm=0;
+  for(const g of gs){const keep=g.slice().sort((a,b)=>dirFill(b)-dirFill(a))[0];
+    keep.name=dirBestName(g);
+    for(const v of g){if(v===keep)continue;
+      Object.keys(v).forEach(k=>{if(k==='id'||k==='name'||k==='st')return;const a=v[k],b=keep[k];
+        if(a&&typeof a==='object'&&!Array.isArray(a)){keep[k]=Object.assign({},a,b&&typeof b==='object'?Object.fromEntries(Object.entries(b).filter(([,y])=>y!==''&&y!=null)):{})}
+        else if((b===''||b==null||b===0)&&a!==''&&a!=null)keep[k]=a});
+      for(const [ik] of DIR_IDS){try{const u=await idGet(v.id+'|'+ik);if(u){if(!(await idGet(keep.id+'|'+ik)))await idPut(keep.id+'|'+ik,u);await idDel(v.id+'|'+ik)}}catch(e){}}
+      rm++}
+    const drop=new Set(g.filter(v=>v!==keep).map(v=>v.id));S.dir=S.dir.filter(v=>!drop.has(v.id))}
+  save();return rm}
+function dirBestName(g){const L=g.map(v=>String(v.name||'').trim()).sort((a,b)=>dirWords(b).length-dirWords(a).length||b.length-a.length),n=L[0],t=L.map(x=>(x.match(/^\s*(م\s*\.\s*م\s*\.?|م\s*\.|د\s*\.)\s*/)||[])[0]).find(Boolean);return t&&!/^\s*(م|د)\s*\./.test(n)?t.trim().replace(/\s+/g,'')+' '+n:n}
+function dirDupSheet(){if(dirLk())return;const gs=dirDupGroups();edit=null;$('sheet').onclick=null;
+  const n=gs.reduce((a,g)=>a+g.length-1,0);
+  $('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔁 الأسماء المكررة</div><div class="edtop"><button class="xtop" type="button" id="dupX"><span class="xb">✕</span><span>إغلاق</span></button></div></div>
+  <p class="hint">${gs.length?`لگيت <b>${gs.length}</b> اسم مكرر (${n} سطر زايد). الدمج يخلّي سطر واحد لكل شخص بأكمل البيانات (العنوان، الشعبة، الهاتف، الصور…) ويحذف الباقي.`:'ماكو أسماء مكررة بالقاعدة ✅'}</p>
+  <div style="max-height:46vh;overflow:auto">${gs.map(g=>`<div class="dupg"><b>${esc(dirBestName(g))}</b>${g.map(v=>`<small>• ${esc(v.name)} — ${esc([v.title,v.sec,v.shift].filter(Boolean).join(' · ')||'بدون بيانات')}</small>`).join('')}</div>`).join('')}</div>
+  ${gs.length?'<button class="btn pri" type="button" id="dupGo" style="width:100%;margin-top:10px">دمج وحذف المكرر</button>':''}${DIRUNDO?'<button class="btn gh" type="button" id="dupUn" style="width:100%;margin-top:8px">↺ تراجع عن آخر دمج</button>':''}`;
+  $('ov').classList.add('show');$('dupX').onclick=()=>closeSheet();
+  const go=$('dupGo');if(go)go.onclick=async()=>{go.disabled=true;go.textContent='جارٍ الدمج…';const r=await dirDedupe();renderDir();toast('انحذف '+r+' سطر مكرر');dirDupSheet()};
+  const un=$('dupUn');if(un)un.onclick=()=>{if(!confirm('ترجيع القاعدة مثل ما كانت قبل الدمج؟ (الصور المنقولة تبقى عند الاسم الباقي)'))return;S.dir=JSON.parse(DIRUNDO);DIRUNDO=null;save();renderDir();toast('رجعت القاعدة');closeSheet()}}
+$('dirTotal').addEventListener('click',e=>{if(e.target.closest('#dirDup'))dirDupSheet()});
+async function spaceClean(){const b=$('spaceClean');b.disabled=true;b.textContent='جارٍ الفحص…';
+  const kb0=JSON.stringify(S).length*2/1024;let imgs=0,imgKB=0,lets=0;
+  try{const ids=new Set((S.dir||[]).map(v=>v.id));const d=await idDB();
+    const keys=await new Promise((ok,no)=>{const q=d.transaction('i').objectStore('i').getAllKeys();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>no(q.error)});
+    const seen={};
+    for(const k of keys){const pid=String(k).split('|')[0];const u=await idGet(k);
+      if(!ids.has(pid)){imgKB+=String(u).length/1024;await idDel(k);imgs++;continue}
+      const h=String(u).length+':'+String(u).slice(-200);if(seen[h]===pid){imgKB+=String(u).length/1024;await idDel(k);imgs++}else seen[h]=pid}}catch(e){}
+  const strip=x=>{const o={...x};delete o.id;delete o.created;delete o.saved;return JSON.stringify(o)},sl=new Set();
+  S.letters=(S.letters||[]).filter(x=>{const k=strip(x);if(sl.has(k)){lets++;return false}sl.add(k);return true});
+  const dn=(S.dir||[]).length;await dirDedupe();const dups=dn-(S.dir||[]).length;
+  save();const freed=Math.max(0,Math.round(kb0-JSON.stringify(S).length*2/1024+imgKB));
+  storeInfo();try{renderDir()}catch(e){}b.disabled=false;b.textContent='🧹 توفير المساحة وحذف المكرر';
+  alert(imgs||lets||dups?'تم التنظيف ✅\n• أسماء مكررة انحذفت: '+dups+'\n• كتب مكررة بالأرشيف: '+lets+'\n• صور مستمسكات مكررة أو لأشخاص محذوفين: '+imgs+'\n• المساحة المتوفرة: نحو '+freed+' كيلوبايت':'ماكو ملفات أو أسماء مكررة ✅ المساحة نظيفة.')}
+$('spaceClean').onclick=()=>{if(!confirm('راح يحذف: الأسماء المكررة بالدليل (يدمجها)، الكتب المكررة تماماً بالأرشيف، وصور المستمسكات المكررة أو اللي صاحبها محذوف. يُفضّل تنزيل نسخة احتياطية أولاً. نكمل؟'))return;spaceClean()};
 $('dirQ').addEventListener('input',e=>{DIRQ=e.target.value;renderDir()});
 $('dirStats').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;DIRTYPE=b.dataset.dt;renderDir()});
 $('dirGo').onclick=()=>{$('dirQ').blur();renderDir();$('dirList').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -3800,8 +3853,8 @@ async function dirImportAny(F){let all=[],bad=[];
   catch(e){bad.push(f.name+' ('+impErr(e)+')')}}
  if(all.length)dirMerge(all);if(bad.length)setTimeout(()=>toast('تعذّر: '+bad.join('، ')),all.length?2600:0)}
 function dirMerge(a){
-  const key=n=>String(n||'').replace(/[\sـ]/g,'');S.dir=S.dir||[];let add=0,upd=0;
-  a.forEach(x=>{if(!x||!x.name)return;const o=S.dir.find(y=>key(y.name)===key(x.name));if(o){Object.keys(x).forEach(k=>{if(k==='x'){o.x=Object.assign(o.x||{},x.x)}else if(k!=='id'&&x[k]&&!(k==='st'))o[k]=x[k]});upd++}else{S.dir.push(Object.assign({id:'d'+Date.now()+Math.random().toString(36).slice(2,6),st:{f:'',c:'',z:'',b:0,u:0}},x));add++}});
+  const key=dirKey;S.dir=S.dir||[];let add=0,upd=0;
+  a.forEach(x=>{if(!x||!x.name)return;const o=S.dir.find(y=>key(y.name)===key(x.name));if(o){Object.keys(x).forEach(k=>{if(k==='x'){o.x=Object.assign(o.x||{},x.x)}else if(k==='name'){if(String(x.name).trim().length>String(o.name||'').trim().length)o.name=x.name}else if(k!=='id'&&x[k]&&!(k==='st'))o[k]=x[k]});upd++}else{S.dir.push(Object.assign({id:'d'+Date.now()+Math.random().toString(36).slice(2,6),st:{f:'',c:'',z:'',b:0,u:0}},x));add++}});
   save();renderDir();toast('أُضيف '+add+' وحُدّث '+upd)}
 $('dirFile').onchange=ev=>{const F=[...ev.target.files];ev.target.value='';const f=F[0];if(!f)return;if(F.length>1||!/\.json$/i.test(f.name)){dirImportAny(F);return}
  const rd=new FileReader();rd.onload=()=>{try{let a=JSON.parse(rd.result);if(a&&a.dirX){S.dirX=S.dirX||[];a.dirX.forEach(f=>{if(!S.dirX.some(y=>y.k===f.k))S.dirX.push(f)})}if(a&&a.dir)a=a.dir;if(!Array.isArray(a))throw 0;dirMerge(a)}catch(e){toast('الملف غير صالح')}};rd.readAsText(f)};
@@ -5839,10 +5892,10 @@ function bindBtn(){const b=document.getElementById('instBtn');if(!b)return;setBt
 function homeBtn(){if(SA()||document.getElementById('instHome'))return;const g=document.getElementById('hGrid');if(!g)return;const b=document.createElement('button');b.type='button';b.id='instHome';b.className='btn pri';b.style.cssText='display:block;width:calc(100% - 24px);max-width:440px;margin:18px auto 0;font-size:17px;padding:13px';b.textContent='⬇ تثبيت التطبيق على الجهاز';g.parentNode.insertBefore(b,g.nextSibling);b.onclick=()=>{if(dp){dp.prompt();dp.userChoice.then(r=>{if(r.outcome==='accepted'){try{localStorage.setItem('mawqif_inst','1')}catch(_){}b.remove();setBtn()}dp=null})}else guide()}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{bindBtn();homeBtn()});else{bindBtn();homeBtn()}
 if(SA())return;const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),And=/Android/.test(ua);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setBtn()}); /* v380: بدون شريط تثبيت تلقائي */
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setBtn();setTimeout(show,2500)});setTimeout(show,4000); /* v385: الشريط يطلع تلقائياً، وإذا انسد يرجع بعد 3 أيام */
 window.addEventListener('appinstalled',()=>{dp=null;setTimeout(setBtn,0);const b=document.getElementById('insB');if(b)b.remove();try{localStorage.setItem('mawqif_inst','1')}catch(_){}});
-function hidden(){try{const t=+localStorage.getItem('mawqif_insX')||0;return localStorage.getItem('mawqif_inst')==='1'||t>0}catch(_){return false}}
-function show(){return;/* v382: بدون شريط التثبيت — التثبيت من الإعدادات */if(SA()||hidden()||document.getElementById('insB'))return;const b=document.createElement('div');b.id='insB';
+function hidden(){try{const t=+localStorage.getItem('mawqif_insX')||0;return localStorage.getItem('mawqif_inst')==='1'||(t>0&&Date.now()-t<3*864e5)}catch(_){return false}}
+function show(){/* v385: رجع شريط التثبيت بأسفل الشاشة بطلب المالكة */if(SA()||hidden()||document.getElementById('insB'))return;const b=document.createElement('div');b.id='insB';
  b.innerHTML='<button type="button" id="insGo"><img src="icon3-192.png" alt=""><span><b>ثبّت التطبيق على الشاشة</b><small>أيقونة وزارة الكهرباء — يفتح مثل التطبيق</small></span></button><button type="button" id="insX" aria-label="إغلاق">✕</button>';
  document.body.appendChild(b);document.getElementById('insX').onclick=()=>{b.remove();try{localStorage.setItem('mawqif_insX',Date.now())}catch(_){}};
  document.getElementById('insGo').onclick=()=>{if(dp){dp.prompt();dp.userChoice.then(r=>{if(r.outcome==='accepted')b.remove();dp=null})}else guide()}}
