@@ -904,7 +904,7 @@ body.subpage #viewDir .dstats button,body.subpage #viewDir .dstats>*{min-height:
 #viewDir .dirsec.hide{display:none!important}
 #dirTotal{margin-top:10px;border:3px solid #12315a;box-shadow:0 4px 0 #12315a,inset 0 0 0 2px #d4af37;border-radius:14px}
 #dirTotal .dtt{text-align:center;font-weight:900;font-size:15px;color:#12315a;margin-bottom:6px}
-#dirTotal .dtr{display:flex;justify-content:space-between;padding:6px 8px;border-top:1px dashed #9db3cf;font-weight:800;font-size:14px}
+#dirTotal .dtr{display:flex;width:100%;justify-content:space-between;align-items:center;padding:7px 8px;border:0;border-top:1px dashed #9db3cf;background:none;font:inherit;font-weight:800;font-size:14px;color:inherit;cursor:pointer;border-radius:8px;text-align:right}#dirTotal .dtr:hover{background:#f1f6fc}#dirTotal .dtr.on{background:#fff4d6;box-shadow:inset 0 0 0 2px #d4af37}#dirTotal .dtt{position:relative}#dirTotal .dstg{position:absolute;left:0;top:-2px;border:1.5px solid #b8941f;background:#fff7d6;border-radius:8px;width:32px;height:30px;font-size:16px;cursor:pointer;line-height:1}#dirTotal .dsthint{text-align:center;font-size:12px;color:#7a4b00;margin-top:6px}
 #dirTotal .dtr b{color:#12315a;font-size:17px}
 .dctl .dlks{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:4px 10px!important;font-size:16px!important;min-height:0!important;height:34px!important;line-height:1!important}.dirtools .dempty{background:linear-gradient(180deg,#fff1f0,#f8cfcb)!important;color:#8a1c14!important;border-color:#b42318!important;box-shadow:0 3px 0 #8a1c14!important}#dirTotal #dirBlank,#dirTotal #dirDup{width:100%;margin-top:8px;font-size:13px}#dirTotal #dirDup{background:#fff4e0;border-color:#d4af37;color:#7a4b00;font-weight:800}.dupg{border:1px solid #e3e8f0;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fbfcfe}.dupg b{display:block;color:#12315a}.dupg small{display:block;color:#7a4b00}
 
@@ -2244,7 +2244,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 389 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 390 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3581,7 +3581,7 @@ const DIR_SECS=['الإدارة','الورشة','المختبر','السيطرة
 const DIR_SHIFTS=['','الوجبة الأولى','الوجبة الثانية','الوجبة الثالثة','الوجبة الرابعة'];
 const DIR_FONTS=['','Cairo','Arial','Tahoma','Times New Roman','Simplified Arabic','Traditional Arabic','Sakkal Majalla'];
 const DIR_COL=['','#0b1a2e','#b42318','#1a7f37','#1F4E9A','#7a3db8','#b45309'];
-let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=false,DIROK=false,DIRWHO=''; /* v381: قفل بيانات المنتسبين باقٍ: يفتح برمز المالكة أو رمز أحد الوكيلين */window.MDIROK=()=>DIROK; /* v377 للبحث الذكي */
+let DIRSHF='',DIRNOPH=false,DIRENG=false;let DIRQ='',DIRSEC='',DIRTYPE='',DIRFULL=false,DIROK=false,DIRWHO=''; /* v381: قفل بيانات المنتسبين باقٍ: يفتح برمز المالكة أو رمز أحد الوكيلين */window.MDIROK=()=>DIROK; /* v377 للبحث الذكي */
 /* قفل بيانات الدليل برمز الدخول نفسه (v366) */
 async function dirCodeOk(t){try{if(window.MGATE&&MGATE.rec()&&await MGATE.check(t))return 'owner'}catch(e){}
  try{for(const d of (S.dirDeps||[])){if(await depCheck(t,d.h))return 'dep:'+d.n}}catch(e){}return false}
@@ -3627,7 +3627,7 @@ const dirIsShift=v=>!!(v.shift&&String(v.shift).trim());
 function renderDir(){
   S.dir=S.dir||[];const D=S.dir,q=dirNorm(DIRQ);
   const nM=D.filter(v=>!dirIsShift(v)).length,nS=D.length-nM;
-  $('dirStats').innerHTML='';DIRTYPE='';
+  $('dirStats').innerHTML='';
   const base=D.filter(v=>!DIRTYPE||(DIRTYPE==='s')===dirIsShift(v));
   const cnt={};base.forEach(v=>{const k=dirName(v);cnt[k]=(cnt[k]||0)+1});
   const order=DIR_SECS.map(x=>x||'بدون شعبة').concat(Object.keys(cnt)).filter((x,i,a)=>a.indexOf(x)===i&&cnt[x]);
@@ -3636,13 +3636,13 @@ function renderDir(){
   const words=q?q.split(' ').filter(Boolean):[];
   const hay=v=>DIRFULL?dirNorm([v.name,v.phone,v.title,v.sec,v.shift,v.mother,v.status].concat(Object.values(v.x||{})).join(' ')):dirNorm([v.name,v.sec].join(' '));
   document.body.classList.toggle('dirpriv',!DIRFULL);
-  const f=base.filter(v=>(!DIRSEC||dirName(v)===DIRSEC)&&(!words.length||(h=>words.every(w=>h.includes(w)))(hay(v))));
+  const f=base.filter(v=>(!DIRSEC||dirName(v)===DIRSEC)&&(!DIRSHF||String(v.shift||'').trim()===DIRSHF)&&(!DIRNOPH||!String(v.phone||'').trim())&&(!DIRENG||dirIsEng(v))&&(!words.length||(h=>words.every(w=>h.includes(w)))(hay(v))));
   {const ak=n=>String(n||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^\s*(م\.|م\s)\s*/,'').replace(/\s+/g,' ').trim(),blank=n=>!ak(n)||ak(n)==='منتسب جديد';
    f.sort((x,y)=>blank(x.name)-blank(y.name)||ak(x.name).localeCompare(ak(y.name),'ar'))}
   $('dirClr').classList.toggle('hide',!DIRQ);
-  $('dirFound').innerHTML=(q||DIRSEC||DIRTYPE)?`عدد النتائج: <b>${f.length}</b> من ${D.length}`:'';
+  $('dirFound').innerHTML=(q||DIRSEC||DIRTYPE||DIRSHF||DIRNOPH||DIRENG)?`عدد النتائج: <b>${f.length}</b> من ${D.length}`:'';
   const nB=D.filter(v=>!String(v.name||'').trim()||String(v.name).trim()==='منتسب جديد').length,nDup=dirDupGroups().reduce((a,g)=>a+g.length-1,0)+dirBadSecs().length;
-  $('dirTotal').innerHTML=D.length?`<div class="dtt">إحصائية الدليل</div><div class="dtr"><span>العدد الكلي</span><b>${D.length}</b></div><div class="dtr"><span>الدوام الصباحي</span><b>${nM}</b></div><div class="dtr"><span>المناوبين</span><b>${nS}</b></div>`+(nDup?`<button type="button" class="btn" id="dirDup">🔁 دمج الأسماء المكررة (${nDup})</button>`:'')+(nB?`<button type="button" class="btn" id="dirBlank">حذف الأسماء الفارغة («منتسب جديد»: ${nB})</button>`:''):'';
+  $('dirTotal').innerHTML=D.length?dirStatHTML(D,nM,nS)+(nDup?`<button type="button" class="btn" id="dirDup">🔁 دمج الأسماء المكررة (${nDup})</button>`:'')+(nB?`<button type="button" class="btn" id="dirBlank">حذف الأسماء الفارغة («منتسب جديد»: ${nB})</button>`:''):'';
   if(!D.length){$('dirList').innerHTML='';return}
   if(words.length&&DIRFULL){const FL=[['title','العنوان الوظيفي'],['sec','الشعبة'],['shift','الوجبة'],['phone','رقم الهاتف'],['status','الصفة'],['addrCard','السكن حسب البطاقة'],['addrNow','السكن الحالي'],['mother','اسم الأم'],['_mar','الحالة الزوجية'],['_kids','عدد الأطفال (المخصصات الزوجية)'],['_ids','المستمسكات']].concat((S.dirX||[]).map(f=>['x_'+f.k,f.l]));
     const VV=v=>({...v,...Object.fromEntries((S.dirX||[]).map(f=>['x_'+f.k,(v.x||{})[f.k]||''])),_mar:({m:'متزوج',s:'أعزب',w:'أرمل',d:'مطلق'})[v.marital]||'',_kids:v.marital==='m'?String(+v.kids||0):'',_ids:DIR_IDS.filter(([k])=>(v.idv||{})[k]).map(([k,l])=>l+': '+v.idv[k]).join(' — ')||v.spouseAllow&&''});
@@ -3857,6 +3857,33 @@ function dirRefSheet(){if(dirLk())return;edit=null;$('sheet').onclick=null;
     const d=$('rfDel');if(d)d.onclick=()=>{const ids=new Set([...$('rfR').querySelectorAll('[data-rf]:checked')].map(c=>c.dataset.rf));if(!ids.size)return;if(!confirm('حذف '+ids.size+' اسم من الدليل؟'))return;DIRUNDO=JSON.stringify(S.dir);S.dir=S.dir.filter(v=>!ids.has(v.id));save();renderDir();toast('انحذف '+ids.size+' — صار الدليل '+S.dir.length);$('rfGo').click()};
     const a=$('rfAdd');if(a)a.onclick=()=>{dirMerge(miss.map(x=>({name:x.n})));$('rfGo').click()}}}
 $('dirRef').onclick=()=>dirRefSheet();
+/* v390: إحصائية الدليل قابلة للتحكم — كل سطر يفلتر القائمة، و⚙ لاختيار الأسطر والعنوان */
+const dirIsEng=v=>/^\s*م\s*\./.test(v.name||'')||/مهندس/.test(v.title||'')||/^مهندس/.test(v.status||'');
+const DIR_STATROWS=[['total','العدد الكلي'],['morning','الدوام الصباحي'],['shift','المناوبين'],['eng','المهندسين'],['secs','عدد كل شعبة'],['shifts','عدد كل وجبة'],['phone','بدون رقم هاتف']];
+function dirStatHTML(D,nM,nS){const C=S.dirStat||{},H=C.hide||{secs:1,shifts:1,eng:1,phone:1},on=k=>!H[k];
+  const act=(t)=>t?' on':'',row=(attr,l,n,a)=>`<button type="button" class="dtr${act(a)}" ${attr}><span>${esc(l)}</span><b>${n}</b></button>`;
+  const none=!DIRTYPE&&!DIRSEC&&!DIRSHF&&!DIRNOPH&&!DIRENG;let h=`<div class="dtt">${esc(C.title||'إحصائية الدليل')}<button type="button" class="dstg" id="dirStatCfg" title="التحكم بالإحصائية" aria-label="التحكم بالإحصائية">⚙</button></div>`;
+  if(on('total'))h+=row('data-st="all"','العدد الكلي',D.length,none);
+  if(on('morning'))h+=row('data-st="m"','الدوام الصباحي',nM,DIRTYPE==='m');
+  if(on('shift'))h+=row('data-st="s"','المناوبين',nS,DIRTYPE==='s');
+  if(on('eng'))h+=row('data-st="eng"','المهندسين',D.filter(dirIsEng).length,DIRENG);
+  if(on('secs')){const c={};D.forEach(v=>{const k=dirName(v);c[k]=(c[k]||0)+1});Object.keys(c).sort((a,b)=>c[b]-c[a]).forEach(k=>h+=row(`data-sec="${esc(k)}"`,'الشعبة: '+k,c[k],DIRSEC===k))}
+  if(on('shifts')){const c={};D.forEach(v=>{const k=String(v.shift||'').trim();if(k)c[k]=(c[k]||0)+1});Object.keys(c).sort().forEach(k=>h+=row(`data-shf="${esc(k)}"`,k,c[k],DIRSHF===k))}
+  if(on('phone'))h+=row('data-st="noph"','بدون رقم هاتف',D.filter(v=>!String(v.phone||'').trim()).length,DIRNOPH);
+  if(!none)h+=`<div class="dsthint">اضغطي «العدد الكلي» حتى ترجع كل الأسماء</div>`;return h}
+$('dirTotal').addEventListener('click',e=>{const b=e.target.closest('.dtr');
+  if(e.target.closest('#dirStatCfg')){dirStatCfg();return}if(!b)return;const d=b.dataset,was=b.classList.contains('on');
+  DIRTYPE='';DIRSEC='';DIRSHF='';DIRNOPH=false;DIRENG=false;
+  if(!was){if(d.st==='m'||d.st==='s')DIRTYPE=d.st;else if(d.st==='eng')DIRENG=true;else if(d.st==='noph')DIRNOPH=true;else if(d.sec!=null)DIRSEC=d.sec;else if(d.shf!=null)DIRSHF=d.shf}
+  renderDir();try{$('dirList').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}});
+function dirStatCfg(){edit=null;$('sheet').onclick=null;const C=S.dirStat=S.dirStat||{},H=C.hide=C.hide||{secs:1,shifts:1,eng:1,phone:1};
+  $('sheet').innerHTML=`<div class="edhead"><div class="edsub">⚙ التحكم بالإحصائية</div><div class="edtop"><button class="xtop" type="button" id="stX"><span class="xb">✕</span><span>إغلاق</span></button></div></div>
+  <div class="lbl">عنوان الإحصائية</div><input class="txt" id="stT" value="${esc(C.title||'إحصائية الدليل')}">
+  <div class="lbl" style="margin-top:10px">الأسطر اللي تطلع</div>${DIR_STATROWS.map(([k,l])=>`<label style="display:flex;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px dashed #d5deea;font-weight:700"><input type="checkbox" data-sk="${k}" ${H[k]?'':'checked'} style="width:20px;height:20px"> ${l}</label>`).join('')}
+  <p class="hint">الضغط على أي سطر بالإحصائية يعرض أسماءه بس بالقائمة، والضغط مرة ثانية يرجع الكل.</p>
+  <button class="btn pri" type="button" id="stOk" style="width:100%;margin-top:8px">حفظ</button>`;
+  $('ov').classList.add('show');$('stX').onclick=()=>closeSheet();
+  $('stOk').onclick=()=>{C.title=$('stT').value.trim()||'إحصائية الدليل';$('sheet').querySelectorAll('[data-sk]').forEach(c=>{if(c.checked)delete H[c.dataset.sk];else H[c.dataset.sk]=1});save();closeSheet();renderDir();toast('انحفظت الإحصائية')}}
 $('dirQ').addEventListener('input',e=>{DIRQ=e.target.value;renderDir()});
 $('dirStats').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;DIRTYPE=b.dataset.dt;renderDir()});
 $('dirGo').onclick=()=>{$('dirQ').blur();renderDir();$('dirList').scrollIntoView({behavior:'smooth',block:'start'})};
