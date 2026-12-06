@@ -2242,7 +2242,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 382 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 383 — 06/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -4030,7 +4030,7 @@ async function buildLetterDocx(L){
 
 $('btnSettings').onclick=()=>showSettings(true);
 $('doneSettings').onclick=()=>showSettings(false);$('backTop').onclick=()=>showSettings(false);
-$('backup').onclick=()=>{const name='نسخة احتياطية السيطرة الذاتية '+ymd(new Date())+'.json';const blob=new Blob([JSON.stringify(S)],{type:'application/json'});let f=null;try{f=new File([blob],name,{type:'application/json'})}catch(e){}
+$('backup').onclick=()=>{const name='نسخة احتياطية السيطرة الذاتية '+ymd(new Date())+'.json';const blob=new Blob([JSON.stringify(Object.assign({},S,{bakAt:Date.now()}))],{type:'application/json'});let f=null;try{f=new File([blob],name,{type:'application/json'})}catch(e){}
   if(f&&window.__MOB&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(()=>toast('تم حفظ النسخة')).catch(e=>{if(e&&e.name!=='AbortError')download(name,blob)});return}
   download(name,blob);toast('تم تنزيل النسخة')};
 $('restoreBtn').onclick=()=>$('restoreFile').click();
@@ -4046,10 +4046,25 @@ function mergeNames(d){
   });
   return added;
 }
+/* v383: قبل الاسترجاع تطلع معلومات الملف (التاريخ وعدد الأسماء) وتختارين */
+function rsInfo(d,f,go){const fd=t=>{const x=new Date(t);return isNaN(x)?'':x.getDate()+'/'+(x.getMonth()+1)+'/'+x.getFullYear()};
+ const nm=(f&&f.name||'').match(/(\d{4})-(\d{2})-(\d{2})/);
+ const when=d.bakAt?fd(d.bakAt)+' '+new Date(d.bakAt).toTimeString().slice(0,5):nm?(+nm[3])+'/'+(+nm[2])+'/'+nm[1]:(f&&f.lastModified?fd(f.lastModified):'غير معروف');
+ const last=Object.keys(d.rec||{}).map(k=>k.split('|')[0]).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().pop();
+ const dir=d.dir||[],ph=dir.filter(x=>x&&String(x.phone||'').trim()).length;
+ const cur=Math.max((S.emps||[]).length,(S.dir||[]).length);
+ const R=(a,b,c)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #c9d3e3"><span>${a}</span><b style="color:${c||'#0b2447'}">${b}</b></div>`;
+ edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">📂 معلومات النسخة</div><div class="edtop"><button class="xtop" type="button" id="rsX"><span class="xb">✕</span><span>إغلاق</span></button></div></div>
+ <div style="padding:10px 4px;font-size:15px">${R('📅 تاريخ النسخة',esc(when))}${R('👥 أسماء الحضور',(d.emps||[]).length)}${R('📒 أسماء الدليل',dir.length)}${R('📞 فيها رقم هاتف',ph)}${R('🗓 آخر تأشير حضور',last?last.split('-').reverse().join('/'):'—')}${R('📱 أسماء هذا الجهاز الآن',cur,'#8a6a12')}
+ <div style="font-size:13px;margin:10px 0;line-height:1.8;color:#7a2a12">الاسترجاع يرجّع كل البيانات مثل ما كانت بتاريخ النسخة، وأي شي انسجل بعده يروح من هذا الجهاز.</div>
+ <button type="button" class="btn pri" id="rsGo" style="width:100%">✅ استرجعي هذي النسخة</button>
+ <button type="button" class="btn" id="rsNo" style="width:100%;margin-top:8px">اختاري ملف ثاني</button></div>`;
+ $('rsX').onclick=()=>closeSheet();$('rsGo').onclick=()=>{closeSheet();go()};$('rsNo').onclick=()=>{closeSheet();setTimeout(()=>$('restoreFile').click(),200)};
+ $('ov').classList.add('show')}
 $('restoreFile').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{
     const d=JSON.parse(rd.result);if(!d.emps)throw 0;
     const isBackup=d.kind!=='names'&&d.rec&&Object.keys(d.rec).length;
-    if(isBackup){if(!sure('سيستبدل استرجاع النسخة جميع البيانات الحالية (التأشيرات والأسماء والأرشيف) بالنسخة المختارة. هل أنت متأكد؟'))return;{const k0=gkey();S=normalize(d);fixNames(S);if(!S.gk&&k0)S.gk=k0;if(S.gk)gkPut(S.gk)}save();toast('تم استرجاع النسخة')}
+    if(isBackup){rsInfo(d,f,()=>{{const k0=gkey();delete d.bakAt;S=normalize(d);fixNames(S);if(!S.gk&&k0)S.gk=k0;if(S.gk)gkPut(S.gk)}save();toast('تم استرجاع النسخة');if($('viewSettings').classList.contains('hide'))render();else showSettings(true)});return}
     else{const n=mergeNames(d);fixNames(S);save();toast(n?'تمت إضافة '+n+' اسم':'الأسماء موجودة من قبل')}
     if($('viewSettings').classList.contains('hide'))render();else showSettings(true);
   }catch(e){toast('الملف غير صالح')}};rd.readAsText(f);ev.target.value=''};
