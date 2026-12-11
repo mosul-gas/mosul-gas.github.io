@@ -2244,7 +2244,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <!-- للتحديث التلقائي للأجهزة اللي عليها نسخة قديمة: نسخة الأداة: 391 --><p class="hint" style="text-align:center;margin-top:10px">نسخة التطبيق: 391 — 11/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <!-- للتحديث التلقائي للأجهزة اللي عليها نسخة قديمة: نسخة الأداة: 392 --><p class="hint" style="text-align:center;margin-top:10px">نسخة التطبيق: 392 — 11/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3592,8 +3592,8 @@ async function depHash(pw){const s=crypto.getRandomValues(new Uint8Array(16));re
 async function depCheck(pw,h){try{const p=String(h).split('$');if(p[0]!=='d1')return false;const d=await depDer(pw,depUb(p[2]),+p[1]),x=depUb(p[3]);if(d.length!==x.length)return false;let r=0;for(let i=0;i<d.length;i++)r|=d[i]^x[i];return r===0}catch(e){return false}}
 function depMgr(){if(DIRWHO!=='owner'){toast('الوكلاء تتحكم بيهم المالكة فقط');return}edit=null;$('sheet').onclick=null;const L=S.dirDeps||[];
  $('sheet').innerHTML=`<div class="edhead"><div class="edsub">👥 وكلاء بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dgX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:12px 4px">
-  <div class="hint" style="margin-top:0">الوكيل يگدر يفتح ويقفل بيانات المنتسبين برمزه الخاص. ما يگدر يضيف أو يحذف وكلاء. أقصى شي وكيلين.</div>
-  ${L.map((d,i)=>`<div style="display:flex;align-items:center;gap:8px;background:#f3f6fb;border-radius:12px;padding:10px;margin-bottom:8px"><b style="flex:1;font-size:16px">👤 ${esc(d.n)}</b><button type="button" class="btn red" data-dgdel="${i}">حذف</button></div>`).join('')||'<div class="hint">ما كو وكلاء بعد.</div>'}
+  <div class="hint" style="margin-top:0">الوكيل يگدر يفتح ويقفل بيانات المنتسبين برمزه الخاص. ما يگدر يضيف أو يحذف وكلاء. أقصى شي وكيلين. الوكيل المضاف بعد تفعيل «الأسماء الثابتة» يگدر يرجّع الأسماء برمزه بأي جهاز.</div>
+  ${L.map((d,i)=>`<div style="display:flex;align-items:center;gap:8px;background:#f3f6fb;border-radius:12px;padding:10px;margin-bottom:8px"><b style="flex:1;font-size:16px">👤 ${esc(d.n)}${d.w?'<small style="display:block;font-weight:600;color:#1a7f37">🔐 يگدر يرجّع الأسماء</small>':''}</b><button type="button" class="btn red" data-dgdel="${i}">حذف</button></div>`).join('')||'<div class="hint">ما كو وكلاء بعد.</div>'}
   ${L.length<2?`<div style="border:1.5px solid #d4af37;border-radius:12px;padding:10px;margin-top:10px"><b>＋ إضافة وكيل</b>
    <input class="txt" id="dgN" placeholder="اسم الوكيل" style="width:100%;margin-top:8px">
    <input class="txt" id="dgP" data-nomic type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="رمز الوكيل (8 خانات أو أكثر)" style="width:100%;margin-top:8px;direction:ltr">
@@ -3601,17 +3601,17 @@ function depMgr(){if(DIRWHO!=='owner'){toast('الوكلاء تتحكم بيهم
    <div id="dgErr" style="color:#b42318;min-height:20px;margin-top:6px;font-weight:700"></div>
    <button type="button" class="btn pri" id="dgAdd" style="width:100%">حفظ الوكيل</button></div>`:''}</div>`;
  $('dgX').onclick=()=>closeSheet();
- $('sheet').querySelectorAll('[data-dgdel]').forEach(b=>b.onclick=()=>{const d=L[+b.dataset.dgdel];if(!d||!confirm('حذف الوكيل «'+d.n+'»؟ ما يگدر يفتح البيانات بعد.'))return;S.dirDeps=L.filter(x=>x!==d);save();toast('انحذف الوكيل');depMgr()});
+ $('sheet').querySelectorAll('[data-dgdel]').forEach(b=>b.onclick=()=>{const d=L[+b.dataset.dgdel];if(!d||!confirm('حذف الوكيل «'+d.n+'»؟ ما يگدر يفتح البيانات بعد.'))return;S.dirDeps=L.filter(x=>x!==d);save();toast('انحذف الوكيل');depMgr();if(window.NMV&&d.w)NMV.rotate().then(r=>{if(r&&r.lost&&r.lost.length)toast('أعيدي إضافة: '+r.lost.join('، ')+' حتى يرجّعون الأسماء')}).catch(()=>{})});
  const a=$('dgAdd');if(a)a.onclick=async()=>{const n=$('dgN').value.trim(),p=$('dgP').value,e=$('dgErr');
   if(!n){e.textContent='اكتبي اسم الوكيل';return}if(String(p).trim().length<8){e.textContent='الرمز لازم 8 خانات أو أكثر';return}if(p!==$('dgP2').value){e.textContent='الرمزان غير متطابقين';return}
   a.disabled=true;e.textContent='جارٍ الحفظ…';
   let used=false;for(const d of (S.dirDeps||[])){if(await depCheck(p,d.h)){used=true;break}}if(used){e.textContent='هذا الرمز مستخدم لوكيل ثاني، اختاري رمز ثاني';a.disabled=false;return}
-  try{S.dirDeps=(S.dirDeps||[]).concat([{n,h:await depHash(p),t:Date.now()}]).slice(0,2);save();toast('انحفظ الوكيل «'+n+'»');depMgr()}catch(_){e.textContent='تعذّر الحفظ';a.disabled=false}};
+  try{const nd={n,h:await depHash(p),t:Date.now()};try{const lk=window.NMV&&await NMV.depLock(p);if(lk){nd.w=lk.w;await NMV.iput('q:'+nd.h,lk.k)}}catch(_){}S.dirDeps=(S.dirDeps||[]).concat([nd]).slice(0,2);save();toast('انحفظ الوكيل «'+n+'»');depMgr()}catch(_){e.textContent='تعذّر الحفظ';a.disabled=false}};
  $('ov').classList.add('show')}
 
 function dirAsk(){edit=null;$('sheet').onclick=null;$('sheet').innerHTML=`<div class="edhead"><div class="edsub">🔒 بيانات المنتسبين</div><div class="edtop"><button class="xtop" type="button" id="dpX"><span class="xb">✕</span><span>إغلاق</span></button></div></div><div style="padding:14px 4px"><input id="dpIn" data-nomic type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمزك أو رمز الوكيل" style="direction:ltr;width:100%;font-size:20px;text-align:center;padding:12px;border-radius:12px;border:2px solid #d4af37"><div id="dpErr" style="color:#b42318;text-align:center;min-height:22px;margin-top:8px;font-weight:700"></div><button type="button" class="btn" id="dpGo" style="width:100%;margin-top:6px">فتح</button></div>`;
  if((!window.MGATE||!MGATE.rec())&&!(S.dirDeps||[]).length){$('dpErr').textContent='ما محدد رمز دخول بعد';$('dpGo').textContent='تحديد رمز الدخول';$('dpGo').onclick=()=>gcSetup();$('dpIn').style.display='none';$('ov').classList.add('show');return}
- const go=async()=>{const v=$('dpIn').value;if(!v)return;const w=MGATE.wait();if(w){$('dpErr').textContent='محاولات كثيرة، انتظري '+w+' ثانية';return}$('dpErr').textContent='جارٍ التحقق…';const who=await dirCodeOk(v);if(who){if(who==='owner'){try{window.NMV&&NMV.afterCode(v)}catch(e){}}DIROK=DIRFULL=true;DIRWHO=who==='owner'?'owner':'dep';closeSheet();renderDir();if(who!=='owner')toast('فُتحت البيانات — الوكيل '+who.slice(4))}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
+ const go=async()=>{const v=$('dpIn').value;if(!v)return;const w=MGATE.wait();if(w){$('dpErr').textContent='محاولات كثيرة، انتظري '+w+' ثانية';return}$('dpErr').textContent='جارٍ التحقق…';const who=await dirCodeOk(v);if(!who&&window.NMV&&!(S.emps||[]).length){try{if(await NMV.afterCode(v,false))return}catch(e){}}if(who){try{window.NMV&&NMV.afterCode(v,who==='owner')}catch(e){}DIROK=DIRFULL=true;DIRWHO=who==='owner'?'owner':'dep';closeSheet();renderDir();if(who!=='owner')toast('فُتحت البيانات — الوكيل '+who.slice(4))}else{$('dpErr').textContent='الرمز غير صحيح';$('dpIn').value='';$('dpIn').focus()}};
  $('dpX').onclick=()=>closeSheet();$('dpGo').onclick=go;$('dpIn').onkeydown=e=>{if(e.key==='Enter')go()};
  $('ov').classList.add('show');setTimeout(()=>{try{$('dpIn').focus()}catch(e){}},120)}
 const dirName=v=>/[\u0621-\u064Aa-z]/i.test(v.sec||'')?String(v.sec).trim():'بدون شعبة';
@@ -6243,9 +6243,9 @@ window.fillOwn=fillOwn;
  /* v380: أُلغيت نافذة «الأسماء صارت خاصة» بطلب المالكة؛ الأسماء الثلاثة تُكتب من الإعدادات وتجي مع النسخة الاحتياطية */})();
 </script>
 <script>
-/* v382 الأسماء الثابتة: نسخة مشفّرة من الأسماء والدليل (vault/names.bin) بمفتاح مشتق من رمز المالكة (PBKDF2-SHA256 600k + AES-256-GCM).
-   تنرفع تلقائياً من جهاز المالكة بعد كل تعديل (يحتاج مفتاح GitHub نفس مفتاح الخزنة)، وتنزل على أي جهاز فارغ بعد كتابة الرمز.
-   ما ينكتب أي اسم أو رمز بالكود؛ الملف مشفّر فقط. */
+/* v392 الأسماء الثابتة (الإصدار 2): الأسماء والدليل مشفّرة بمفتاح بيانات عشوائي، والمفتاح نفسه مقفول برمز المالكة وبرمز كل وكيل (لحد وكيلين).
+   الملف vault/names.bin بالمستودع العام مشفّر فقط. المالكة ترفع (تلقائي كل دقيقة)، وأي جهاز فتح بيانات المنتسبين برمز صحيح يسحب آخر نسخة لوحده.
+   حذف وكيل يبدّل مفتاح البيانات حتى ما يگدر يفتح النسخ الجاية. ما ينكتب أي اسم أو رمز بالكود. */
 (function(){
 const REPO='mosul-gas/mosul-gas.github.io',PATH='vault/names.bin',TK='mawqif_ghtok',IT=600000,HK='mawqif_nmh',ATK='mawqif_nmat';
 const TOKURL='https://github.com/settings/personal-access-tokens/new?name='+encodeURIComponent('رفع الخزنة')+'&description='+encodeURIComponent('رفع البيانات المشفرة لتطبيق المحطة')+'&target_name=mosul-gas&expires_in=366&contents=write';
@@ -6253,20 +6253,26 @@ const A=()=>window.__APP,$=id=>document.getElementById(id),toast=t=>{try{A().toa
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){return ''}};
 const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
 const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-/* نفس تطبيع رمز الدخول (MGATE) حتى الرمز نفسه يعطي نفس المفتاح */
+const TE=new TextEncoder(),TD=new TextDecoder(),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+/* نفس تطبيع رمز الدخول (MGATE) */
 const norm=t=>String(t||'').normalize('NFC').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-async function kdf(code,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(code)),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:IT,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-/* المفتاح المشتق ينحفظ بالجهاز كمفتاح غير قابل للاستخراج (IndexedDB) حتى الرفع التلقائي ما يحتاج الرمز كل مرة */
+async function kek(code,salt,it){const m=await crypto.subtle.importKey('raw',TE.encode(norm(code)),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it||IT,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const imp=raw=>crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt']);
+async function seal(key,bytes){const iv=rnd(12);return{iv:b64(iv),ct:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes)))}}
+async function open_(key,o){try{return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},key,ub(o.ct)))}catch(e){return null}}
+/* تخزين الجهاز (IndexedDB): dk = مفتاح البيانات الخام + أقفاله، ok = قفل رمز المالكة (للتبديل)، q:<بصمة الوكيل> = قفل رمز الوكيل */
 function db(){return new Promise((ok,no)=>{const r=indexedDB.open('mawqif_nk',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
-async function kGet(){try{const d=await db();return await new Promise(ok=>{const q=d.transaction('k').objectStore('k').get('own');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
-async function kPut(v){try{const d=await db();await new Promise((ok,no)=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,'own');t.oncomplete=ok;t.onerror=()=>no(t.error)});return true}catch(e){return false}}
-function pick(S){return{kind:'mgnames',v:1,emps:S.emps||[],sections:S.sections||[],nextId:S.nextId,dir:S.dir||[],dirLbl:S.dirLbl||null,ownN:S.ownN==null?null:S.ownN,mgrN:S.mgrN==null?null:S.mgrN,dSigN:S.dSigN==null?null:S.dSigN}}
-async function hash(o){const d=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(o))));return b64(d).slice(0,24)}
-async function enc(o,key,salt){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));
- return new TextEncoder().encode('MGN1.'+JSON.stringify({it:IT,s:salt,iv:b64(iv),ct:b64(ct)}))}
-function parse(u8){const t=new TextDecoder().decode(u8);if(t.slice(0,5)!=='MGN1.')throw new Error('fmt');return JSON.parse(t.slice(5))}
-async function dec(f,key){let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(f.iv)},key,ub(f.ct))}catch(e){throw new Error('pw')}return JSON.parse(new TextDecoder().decode(new Uint8Array(p)))}
+async function iget(k){try{const d=await db();return await new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result==null?null:q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function iput(k,v){try{const d=await db();await new Promise((ok,no)=>{const t=d.transaction('k','readwrite');const s=t.objectStore('k');v==null?s.delete(k):s.put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)});return true}catch(e){return false}}
+function pick(S){return{kind:'mgnames',v:2,emps:S.emps||[],sections:S.sections||[],nextId:S.nextId,dir:S.dir||[],dirLbl:S.dirLbl||null,ownN:S.ownN==null?null:S.ownN,mgrN:S.mgrN==null?null:S.mgrN,dSigN:S.dSigN==null?null:S.dSigN,dirDeps:S.dirDeps||[]}}
+async function hash(o){return b64(new Uint8Array(await crypto.subtle.digest('SHA-256',TE.encode(JSON.stringify(o))))).slice(0,24)}
+function parse(u8){const t=TD.decode(u8);if(t.slice(0,5)==='MGN2.')return JSON.parse(t.slice(5));if(t.slice(0,5)==='MGN1.'){const f=JSON.parse(t.slice(5));f.v=1;return f}throw new Error('fmt')}
+/* فك الملف برمز (المالكة أو أي وكيل): يرجّع {raw,data,who} */
+async function unlock(f,code){
+ if(f.v===1){const k=await kek(code,ub(f.s),f.it);const p=await open_(k,f);if(!p)throw new Error('pw');return{raw:null,data:JSON.parse(TD.decode(p)),who:'o',v1:1}}
+ for(const w of (f.w||[])){const k=await kek(code,ub(w.s),w.it);const raw=await open_(k,w);if(raw){const p=await open_(await imp(raw),f);if(!p)throw new Error('fmt');return{raw,data:JSON.parse(TD.decode(p)),who:w.id}}}
+ throw new Error('pw')}
 async function get(){const tk=LS(TK);let r;
  try{r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+PATH+'?ref=main&t='+Date.now(),{cache:'no-store',headers:Object.assign({Accept:'application/vnd.github.raw'},tk?{Authorization:'Bearer '+tk}:{})})}catch(e){}
  if(!r||(!r.ok&&r.status!==404))try{r=await fetch('https://raw.githubusercontent.com/'+REPO+'/main/'+PATH+'?t='+Date.now(),{cache:'no-store'})}catch(e){throw new Error('net')}
@@ -6275,56 +6281,85 @@ async function put(u8){const tk=LS(TK),u='https://api.github.com/repos/'+REPO+'/
  let sha,g;try{g=await fetch(u+'?ref=main&t='+Date.now(),{headers:h,cache:'no-store'})}catch(e){throw new Error('net')}
  if(g.ok)sha=(await g.json()).sha;else if(g.status===401||g.status===403)throw new Error('auth');
  const r=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'تحديث الأسماء المشفّرة',content:b64(u8),sha,branch:'main'})});
- if(!r.ok)throw new Error(r.status===401||r.status===403||r.status===404?'auth':'net')}
-const ERR={pw:'الرمز غير صحيح',none:'ما كو نسخة أسماء مرفوعة بعد — ارفعيها أول مرة من موبايلك',net:'تعذّر الاتصال — تأكدي من الإنترنت',auth:'مفتاح GitHub غير صالح أو منتهي — حطي مفتاح جديد',fmt:'ملف الأسماء تالف'};
+ if(!r.ok)throw new Error(r.status===401||r.status===403||r.status===404?'auth':(r.status===409||r.status===422?'conf':'net'))}
+const ERR={pw:'الرمز غير صحيح',none:'ما كو نسخة أسماء مرفوعة بعد — المالكة تفعّلها أول مرة من موبايلها',net:'تعذّر الاتصال — تأكدي من الإنترنت',auth:'مفتاح GitHub غير صالح أو منتهي — حطي مفتاح جديد',fmt:'ملف الأسماء تالف',conf:'صار تعديل بنفس الوقت — يعيد المحاولة بعد شوية',nokey:'فعّلي الأسماء الثابتة أولاً من الإعدادات'};
 const msg=e=>ERR[e&&e.message]||'صار خطأ — حاولي مرة ثانية';
 const when=t=>{const d=new Date(+t);return isNaN(d)?'':d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-/* نافذة صغيرة بطلب من المستخدمة فقط (ما تطلع لوحدها) */
+/* الأقفال: قفل المالكة من الجهاز + أقفال الوكلاء المحفوظة مع كل وكيل (S.dirDeps[].w) — الأقفال نفسها مشفّرة وما تكشف المفتاح */
+function deps(){try{return (A().S.dirDeps||[]).filter(d=>d&&d.w&&d.w.ct)}catch(e){return []}}
+async function build(dk,o){const K=await imp(ub(dk.raw));const body=await seal(K,TE.encode(JSON.stringify(o)));
+ const w=[Object.assign({id:'o'},dk.ow)].concat(deps().map(d=>Object.assign({id:'d'},d.w)));
+ return TE.encode('MGN2.'+JSON.stringify({v:2,t:o.t,w,iv:body.iv,ct:body.ct}))}
+async function wrapFor(code,raw){const s=rnd(16);const k=await kek(code,s);return{k,w:Object.assign({s:b64(s),it:IT},await seal(k,raw))}}
+let busy=0;
+async function upload(silent){if(busy)return false;const S=A()&&A().S;if(!S||!(S.emps||[]).length)return false;const dk=await iget('dk');if(!dk||!dk.ow||!LS(TK))return false;
+ busy=1;try{const o=pick(S),h=await hash(o)+':'+deps().length;if(silent&&h===LS(HK))return true;o.t=Date.now();await put(await build(dk,o));LS(HK,h);LS(ATK,String(o.t));info();if(!silent)toast('✅ انرفعت الأسماء المشفّرة');return true}
+ catch(e){if(!silent||e.message==='auth')toast('❌ الأسماء الثابتة: '+msg(e));return false}finally{busy=0}}
+/* تطبيق نسخة نازلة على هذا الجهاز */
+async function apply(d,ask){const S=A().S,have=(S.emps||[]).length;
+ if(ask&&have&&!window.confirm('نسخة الأسماء المرفوعة بتاريخ '+when(d.t)+' ('+(d.emps||[]).length+' اسم، '+(d.dir||[]).length+' بالدليل).\nتستبدل أسماء هذا الجهاز ودليله. متأكدة؟'))return false;
+ S.emps=d.emps||[];if(d.sections&&d.sections.length)S.sections=d.sections;if(d.nextId)S.nextId=Math.max(+S.nextId||0,+d.nextId||0);S.dir=d.dir||[];if(d.dirLbl)S.dirLbl=d.dirLbl;
+ ['ownN','mgrN','dSigN'].forEach(n=>{if(d[n]!=null)S[n]=d[n]});if(Array.isArray(d.dirDeps))S.dirDeps=d.dirDeps;A().save();
+ try{LS(HK,await hash(pick(S))+':'+deps().length)}catch(e){}LS(ATK,String(d.t||''));return true}
+/* بعد ما ينكتب رمز صحيح (المالكة أو وكيل): يحفظ المفتاح بالجهاز، وإذا الجهاز فارغ ترجع الأسماء لوحدها */
+async function afterCode(code,isOwner){let f=null;try{f=parse(await get())}catch(e){}
+ const S=A().S,empty=!(S.emps||[]).length;
+ if(f){let u;try{u=await unlock(f,code)}catch(e){return false}
+  if(u.raw){const cur=await iget('dk');const dk={raw:b64(u.raw),ow:(cur&&cur.raw===b64(u.raw)&&cur.ow)||(u.who==='o'?f.w.find(w=>w.id==='o'):null)};
+   if(isOwner&&u.who==='o'){const s=ub(dk.ow.s);await iput('ok',await kek(code,s,dk.ow.it))}await iput('dk',dk)}
+  else if(isOwner){await initOwner(code)} /* ملف قديم MGN1: يتحوّل للإصدار 2 */
+  if(empty||(u.data.t&&+u.data.t>+(LS(ATK)||0)&&LS(HK)&&LS(HK)===(await hash(pick(S)))+':'+deps().length)){if(await apply(u.data,false)){toast('✅ رجعت الأسماء ('+(u.data.emps||[]).length+')');setTimeout(()=>location.reload(),900);return true}}
+  return true}
+ if(isOwner&&!empty){await initOwner(code);if(LS(TK))upload(true)}return false}
+async function initOwner(code){let dk=await iget('dk');const raw=dk&&dk.raw?ub(dk.raw):rnd(32);const r=await wrapFor(code,raw);await iput('ok',r.k);await iput('dk',{raw:b64(raw),ow:r.w});LS(HK,'')}
+/* الوكلاء: يسوّي قفل للوكيل الجديد برمزه (المالكة تكتبه وقت الإضافة) */
+async function depLock(code){let dk=await iget('dk');if(!dk||!dk.raw)return null;const r=await wrapFor(code,ub(dk.raw));return r}
+/* حذف وكيل: مفتاح بيانات جديد، ويرجع يقفله برمز المالكة وبرموز الوكلاء الباقين المحفوظة بهذا الجهاز */
+async function rotate(){const dk=await iget('dk'),ok=await iget('ok');if(!dk||!ok)return {ok:false,lost:[]};const raw=rnd(32);
+ const ow=Object.assign({s:dk.ow.s,it:dk.ow.it||IT},await seal(ok,raw));const lost=[];
+ for(const d of (A().S.dirDeps||[])){const q=await iget('q:'+d.h);if(q&&d.w){d.w=Object.assign({s:d.w.s,it:d.w.it||IT},await seal(q,raw))}else{delete d.w;lost.push(d.n)}}
+ await iput('dk',{raw:b64(raw),ow});LS(HK,'');A().save();if(LS(TK))upload(true);return {ok:true,lost}}
+/* واجهة: نافذة صغيرة بطلب المستخدمة فقط (ما تطلع لوحدها) */
 function modal(html,bind){const o=document.createElement('div');o.id='nmvM';o.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(5,15,35,.75);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl';
  o.innerHTML='<div style="background:#fff;border:2px solid #d4af37;border-radius:18px;max-width:420px;width:100%;padding:18px;font-family:Cairo,sans-serif">'+html+'<button type="button" id="nmvX" style="display:block;width:100%;margin-top:8px;border:1.5px solid #12315a;border-radius:12px;padding:10px;background:#fff;color:#12315a;font:800 15px Cairo,sans-serif">إلغاء</button></div>';
  const old=$('nmvM');if(old)old.remove();document.body.appendChild(o);o.querySelector('#nmvX').onclick=()=>o.remove();bind&&bind(o);return o}
 const IN='width:100%;box-sizing:border-box;font-size:17px;padding:11px;border-radius:12px;border:2px solid #d4af37;margin:6px 0;direction:ltr;text-align:center';
 const BT='display:block;width:100%;border:0;border-radius:12px;padding:12px;background:#12315a;color:#fff;font:900 16px Cairo,sans-serif;margin-top:6px';
-function askCode(title,next){modal('<div style="font-size:18px;font-weight:900;color:#0b2447;margin-bottom:4px">'+title+'</div><input id="nmvC" data-nomic type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رمزك" style="'+IN+'"><div id="nmvE" style="color:#b42318;font-weight:700;min-height:20px;text-align:center"></div><button type="button" id="nmvGo" style="'+BT+'">متابعة</button>',o=>{
+function askCode(title,next){modal('<div style="font-size:18px;font-weight:900;color:#0b2447;margin-bottom:4px">'+title+'</div><input id="nmvC" data-nomic type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="الرمز" style="'+IN+'"><div id="nmvE" style="color:#b42318;font-weight:700;min-height:20px;text-align:center"></div><button type="button" id="nmvGo" style="'+BT+'">متابعة</button>',o=>{
  const go=async()=>{const c=o.querySelector('#nmvC').value;if(!c)return;const e=o.querySelector('#nmvE');e.textContent='جارٍ…';try{await next(c,o,e)}catch(x){e.textContent=msg(x)}};
  o.querySelector('#nmvGo').onclick=go;o.querySelector('#nmvC').onkeydown=ev=>{if(ev.key==='Enter')go()};setTimeout(()=>{try{o.querySelector('#nmvC').focus()}catch(e){}},120)})}
 function askToken(next){modal('<div style="font-size:18px;font-weight:900;color:#0b2447">مفتاح الرفع (مرة وحدة بموبايلك)</div><a href="'+TOKURL+'" target="_blank" rel="noopener" style="'+BT+';text-align:center;text-decoration:none">🔑 افتحي صفحة إنشاء المفتاح</a><div style="font-size:13px;line-height:1.8;margin-top:6px">بالصفحة: «Repository access» ← <b>Only select repositories</b> ← اختاري <b>mosul-gas.github.io</b> ← <b>Generate token</b> ← انسخيه والصقيه هنا:</div><input id="nmvT" type="password" autocomplete="off" placeholder="github_pat_…" style="'+IN+'"><div id="nmvE" style="color:#b42318;font-weight:700;min-height:20px;text-align:center"></div><button type="button" id="nmvGo" style="'+BT+'">حفظ</button>',o=>{
  o.querySelector('#nmvGo').onclick=()=>{const t=o.querySelector('#nmvT').value.trim();if(!/^(github_pat_|ghp_)/.test(t)){o.querySelector('#nmvE').textContent='هذا مو مفتاح GitHub — لازم يبدي بـ github_pat_';return}LS(TK,t);o.remove();next&&next()}})}
-let busy=0;
-async function upload(silent){if(busy)return false;const S=A()&&A().S;if(!S||!(S.emps||[]).length)return false;const k=await kGet();if(!k||!LS(TK))return false;
- busy=1;try{const o=pick(S),h=await hash(o);if(silent&&h===LS(HK))return true;o.t=Date.now();await put(await enc(o,k.k,k.s));LS(HK,h);LS(ATK,String(o.t));info();if(!silent)toast('✅ انرفعت الأسماء المشفّرة');return true}
- catch(e){if(!silent||e.message==='auth')toast('❌ الأسماء الثابتة: '+msg(e));return false}finally{busy=0}}
-/* أول رفع: يتأكد من رمز المالكة، يشتق المفتاح ويحفظه بالجهاز، ويرفع */
+/* أول تفعيل (المالكة): يتأكد من رمزها، يجهّز المفتاح، ويرفع */
 async function setupUp(){const S=A()&&A().S;if(!S||!(S.emps||[]).length){toast('ما كو أسماء على هذا الجهاز ترفعيها — رجّعي نسختك الاحتياطية أولاً');return}
  if(!LS(TK)){askToken(setupUp);return}
  askCode('🔐 رمزك (رمز المالكة)',async(c,o,e)=>{if(!window.MGATE||!(await MGATE.check(c))){e.textContent='الرمز غير صحيح';return}
-  let s;try{s=parse(await get()).s}catch(x){s=b64(crypto.getRandomValues(new Uint8Array(16)))}
-  const k=await kdf(c,ub(s));if(!(await kPut({k,s}))){e.textContent='هذا الجهاز ما يسمح بحفظ المفتاح';return}LS(HK,'');o.remove();await upload(false)})}
-/* التنزيل: يفك الملف بالرمز ويرجّع الأسماء والدليل */
-async function down(c,quiet){const f=parse(await get());const k=await kdf(c,ub(f.s));const d=await dec(f,k);if(!d||d.kind!=='mgnames')throw new Error('fmt');
- const S=A().S,have=(S.emps||[]).length;
- if(have&&!window.confirm('نسخة الأسماء المرفوعة بتاريخ '+when(d.t)+' ('+(d.emps||[]).length+' اسم، '+(d.dir||[]).length+' بالدليل).\nتستبدل أسماء هذا الجهاز ودليله. متأكدة؟'))return false;
- S.emps=d.emps||[];S.sections=(d.sections&&d.sections.length)?d.sections:S.sections;if(d.nextId)S.nextId=Math.max(+S.nextId||0,+d.nextId||0);S.dir=d.dir||[];if(d.dirLbl)S.dirLbl=d.dirLbl;
- ['ownN','mgrN','dSigN'].forEach(n=>{if(d[n]!=null)S[n]=d[n]});
- A().save();await kPut({k,s:f.s});try{LS(HK,await hash(pick(S)))}catch(e){}LS(ATK,String(d.t||''));
- toast('✅ رجعت الأسماء ('+S.emps.length+')');setTimeout(()=>location.reload(),900);return true}
+  let f=null;try{f=parse(await get())}catch(x){}
+  if(f&&f.v===2){let u;try{u=await unlock(f,c)}catch(x){u=null}if(u&&u.raw){await iput('dk',{raw:b64(u.raw),ow:f.w.find(w=>w.id==='o')});await iput('ok',await kek(c,ub(f.w.find(w=>w.id==='o').s)))}else await initOwner(c)}
+  else await initOwner(c);
+  LS(HK,'');o.remove();await upload(false)})}
+function downUI(){askCode('🔐 رجّعي الأسماء برمزك أو رمز الوكيل',async(c,o,e)=>{const f=parse(await get());const u=await unlock(f,c);
+ if(u.raw){const cur=await iget('dk');await iput('dk',{raw:b64(u.raw),ow:(cur&&cur.raw===b64(u.raw)&&cur.ow)||(u.who==='o'?f.w.find(w=>w.id==='o'):null)})}
+ if(await apply(u.data,true)){o.remove();toast('✅ رجعت الأسماء ('+(u.data.emps||[]).length+')');setTimeout(()=>location.reload(),900)}else o.remove()})}
+/* سحب تلقائي: الجهاز اللي بيه المفتاح ياخذ آخر نسخة إذا ما عنده تعديل ما انرفع */
+let pulling=0;
+async function pull(){if(pulling)return;const dk=await iget('dk');if(!dk||!dk.raw)return;pulling=1;try{const f=parse(await get());if(f.v!==2||!(+f.t>+(LS(ATK)||0)))return;
+ const S=A().S,clean=!LS(HK)||LS(HK)===(await hash(pick(S)))+':'+deps().length;if(!clean&&dk.ow&&LS(TK))return; /* جهاز المالكة بيه تعديل: يرفع هو */
+ const p=await open_(await imp(ub(dk.raw)),f);if(!p)return; /* المفتاح تبدّل (وكيل محذوف) */
+ const d=JSON.parse(TD.decode(p));if(await apply(d,false)){toast('🔄 تحدّثت الأسماء من آخر نسخة');setTimeout(()=>location.reload(),1200)}}catch(e){}finally{pulling=0}}
 async function has(){try{await get();return true}catch(e){return false}}
-function downUI(){askCode('🔐 رجّعي الأسماء برمزك',async(c,o,e)=>{const ok=await down(c);if(ok!==false)o.remove();else e.textContent=''})}
-/* بعد فتح «بيانات المنتسبين» برمز المالكة: إذا الجهاز فارغ تنزل الأسماء لوحدها، وإذا بيه أسماء يحفظ المفتاح للرفع التلقائي */
-async function afterCode(c){try{const S=A().S;let f=null;try{f=parse(await get())}catch(e){}
- if(f&&!(S.emps||[]).length){await down(c,1);return}
- if(!(await kGet())){const s=f?f.s:b64(crypto.getRandomValues(new Uint8Array(16)));await kPut({k:await kdf(c,ub(s)),s});if(LS(TK))upload(true)}}catch(e){}}
 function offer(m){has().then(h=>{if(!h||!m.isConnected||m.querySelector('#rsNm'))return;const b=document.createElement('button');b.type='button';b.id='rsNm';b.style.cssText=BT+';background:#b8860b;margin:0 0 10px';b.textContent='🔐 رجّعي الأسماء برمزك';
  b.onclick=()=>{m.remove();downUI()};const p=m.querySelector('#rsPick');if(p)p.parentNode.insertBefore(b,p)})}
-async function info(){const el=$('nmvInfo');if(!el)return;const k=await kGet(),t=LS(ATK);el.innerHTML=(k?'🔐 المفتاح محفوظ على هذا الجهاز — الرفع تلقائي بعد كل تعديل':'⚠️ ما مفعّلة على هذا الجهاز')+(LS(TK)?'':' — يحتاج مفتاح الرفع')+(t?'<br>آخر رفع/تنزيل: '+when(t):'')}
+async function info(){const el=$('nmvInfo');if(!el)return;const dk=await iget('dk'),t=LS(ATK);
+ el.innerHTML=(dk&&dk.ow&&LS(TK)?'🔐 مفعّلة على هذا الجهاز — الرفع تلقائي بعد كل تعديل':dk&&dk.raw?'🔄 هذا الجهاز ياخذ آخر نسخة لوحده':'⚠️ ما مفعّلة على هذا الجهاز')+'<br>الوكلاء اللي يگدرون يرجّعون الأسماء: '+deps().length+(t?'<br>آخر رفع/تنزيل: '+when(t):'')}
 function card(){const v=$('vaultUp');if(!v||$('nmvCard'))return;const c=v.closest('.card');if(!c)return;const d=document.createElement('div');d.className='card';d.id='nmvCard';
- d.innerHTML='<h2 class="sec">🔐 الأسماء الثابتة</h2><p class="hint">نسخة مشفّرة من أسماء المنتسبين والدليل، تنرفع لوحدها من موبايلك بعد كل تعديل، وترجع على أي جهاز بعد ما تكتبين رمزك. محد يگدر يقراها بدون الرمز.</p><div class="hint" id="nmvInfo" style="background:#f6f8fb;border-radius:8px;padding:6px 8px;margin:4px 0 8px"></div><div class="row2" style="margin-top:0"><button class="btn gh" type="button" id="nmvUp">⬆️ تفعيل ورفع</button><button class="btn gh" type="button" id="nmvDown">⬇️ رجّعي الأسماء</button></div>';
+ d.innerHTML='<h2 class="sec">🔐 الأسماء الثابتة</h2><p class="hint">نسخة مشفّرة من أسماء المنتسبين والدليل، تنرفع لوحدها من موبايل المالكة بعد كل تعديل، وتتحدّث بالأجهزة الثانية لوحدها. ترجع على أي جهاز برمز المالكة أو رمز أحد الوكلاء، ومحد يگدر يقراها بدون رمز.</p><div class="hint" id="nmvInfo" style="background:#f6f8fb;border-radius:8px;padding:6px 8px;margin:4px 0 8px"></div><div class="row2" style="margin-top:0"><button class="btn gh" type="button" id="nmvUp">⬆️ تفعيل ورفع</button><button class="btn gh" type="button" id="nmvDown">⬇️ رجّعي الأسماء</button></div>';
  c.parentNode.insertBefore(d,c);$('nmvUp').onclick=()=>setupUp();$('nmvDown').onclick=()=>downUI();info()}
-window.NMV={upload,setupUp,down,downUI,afterCode,offer,has};
+window.NMV={upload,setupUp,downUI,afterCode,offer,has,depLock,rotate,pull,iput};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',card);else card();
-/* رفع تلقائي: كل دقيقة يفحص إذا الأسماء تغيّرت (بس إذا المفتاح ومفتاح الرفع موجودين بهذا الجهاز) */
 setInterval(()=>{if(document.visibilityState==='visible')upload(true)},60000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')upload(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')upload(true);else pull()});
+setTimeout(pull,3000);
 })();
 </script>
 <script>
