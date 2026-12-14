@@ -2245,7 +2245,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 398 — 14/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 399 — 14/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -6230,7 +6230,9 @@ window.QF={open,close};})();
 <script>
 /* v378 الخصوصية: ما بالكود أي اسم. اسم المُعدّة والمدير والموقّع تنحفظ ضمن بيانات التطبيق المشفّرة (S.ownN / S.mgrN / S.dSigN) وتظهر بعد الدخول فقط */
 /* v386: نسخة من اسم المُعدّة على الجهاز نفسه (مو بالكود) حتى يطلع بشاشة الافتتاح قبل الدخول */
-function OWN(){try{const A=window.__APP;if(A&&A.S&&A.S.ownN){const n=String(A.S.ownN);try{if(localStorage.getItem('mawqif_own')!==n)localStorage.setItem('mawqif_own',n)}catch(_){}return n}const d=JSON.parse(localStorage.getItem('mawqif_v1')||'{}');if(d&&d.ownN)return String(d.ownN);return localStorage.getItem('mawqif_own')||''}catch(e){try{return localStorage.getItem('mawqif_own')||''}catch(_){return ''}}}
+/* v399: اسم مطوّرة التطبيق يطلع لكل من يفتح التطبيق (بطلب المالكة 14/12/2026). إذا محفوظ اسم بالجهاز يغلب هذا */
+const OWN_PUB='ريم هيثم';
+function OWN(){try{const A=window.__APP;if(A&&A.S&&A.S.ownN){const n=String(A.S.ownN);try{if(localStorage.getItem('mawqif_own')!==n)localStorage.setItem('mawqif_own',n)}catch(_){}return n}const d=JSON.parse(localStorage.getItem('mawqif_v1')||'{}');if(d&&d.ownN)return String(d.ownN);return localStorage.getItem('mawqif_own')||OWN_PUB}catch(e){try{return localStorage.getItem('mawqif_own')||OWN_PUB}catch(_){return OWN_PUB}}}
 window.OWN=OWN;
 /* v396: لقب «المهندسة» قبل اسم المُعدّة بكل مكان يظهر بيه (إذا الاسم ما بيه لقب أصلاً) */
 function OWNT(){const n=OWN().trim();if(!n)return '';return /^(م\.|م\/|المهندس|المهندسة|مهندس|مهندسة|د\.|الدكتور)/.test(n)?n:'المهندسة '+n}
