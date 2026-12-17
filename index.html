@@ -2245,7 +2245,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 401 — 17/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 402 — 17/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -3512,7 +3512,7 @@ async function ltImport(F){if(!F||!F.length)return;let A=0,Dp=0,bad=[];
 let lvRec=null;
 function lvStop(){if(lvRec){try{lvRec.stop()}catch(_){}}}
 function lvMic(){const btn=$('lvMic'),ta=$('lvT');const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('استخدم زر المايك بكيبورد الموبايل');ta.focus();return}
- if(lvRec){lvStop();return}const base=ta.value?ta.value.trim()+' ':'';const r=new SR();r.lang='ar-IQ';r.interimResults=true;r.continuous=true;
+ if(lvRec){lvStop();return}const base=ta.value?ta.value.trim()+' ':'';const r=new SR();r.lang=window.gMicLang?gMicLang():'ar-IQ';r.interimResults=true;r.continuous=true;
  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;ta.value=base+t};
  r.onend=()=>{lvRec=null;if($('lvMic')){btn.innerHTML='🎤 تكلّم';btn.classList.remove('rec')}};r.onerror=e=>{if(e.error==='not-allowed')toast('اسمح للتطبيق باستخدام المايك')};
  try{r.start();lvRec=r;btn.innerHTML='⏹ إيقاف';btn.classList.add('rec')}catch(_){toast('تعذّر تشغيل المايك')}}
@@ -4771,12 +4771,12 @@ function grpOpen(pre){edit=null;if(pre!=null)GRP={imgs:[],txt:pre};
 function vmOpen(keepT,err){edit=null;const M=window.gMic||{};
  $('sheet').innerHTML=`<div class="edhead"><div class="edsub">🎙️ الموقف بالصوت</div><div class="edtop"><button class="xtop" type="button" id="vmX"><span class="xb">✕</span><span>إغلاق</span></button></div></div>
  <div class="gpdate"><label>تاريخ الموقف</label><input type="date" id="vmD" value="${ymd(today)}"></div>
- <button type="button" class="vmmic no3d" id="vmMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><b id="vmMicT">اضغط وتكلّم</b></button>
+ <button type="button" class="vmmic no3d" id="vmMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><b id="vmMicT">تكلّم</b></button>
  <div class="vmeg">مثال: «حسين علي إجازة اعتيادية، أحمد محمد غياب، عمر خالد إرسال»</div>
  <textarea id="vmT" class="txt" rows="5" data-nomic="1" placeholder="كلامك يظهر هنا، وتقدر تعدّله قبل التعبئة…"></textarea>
  <button type="button" class="btn pri gpgo" id="vmGo">✨ تعبئة الموقف</button>`;
  $('ov').classList.add('show');
- const st=on=>{const b=$('vmMic');if(!b)return;b.classList.toggle('rec',on);$('vmMicT').textContent=on?'يسمعك… اضغط للإيقاف':'اضغط وتكلّم'};
+ const st=on=>{const b=$('vmMic');if(!b)return;b.classList.toggle('rec',on);$('vmMicT').textContent=on?'يسمعك… (إيقاف)':'تكلّم'};
  const go=()=>{if(!M.ok){toast('استخدم زر المايك بكيبورد الموبايل');$('vmT').focus();return}M.start($('vmT'),st)};
  $('vmMic').onclick=go;$('vmX').onclick=()=>{M.stop&&M.stop();closeSheet()};
  $('vmGo').onclick=()=>{M.stop&&M.stop();const t=($('vmT').value||'').trim();if(!t){toast('تكلّم أو اكتب الموقف أولاً');return}
@@ -5485,7 +5485,7 @@ function qBadge(){const t=document.querySelector('#hGrid [data-hg="wf"]');if(!t)
  if(!n){if(b)b.remove();return}if(!b){b=document.createElement('i');b.className='qbdg';t.appendChild(b)}b.textContent=n;b.classList.toggle('late',!!late)}
 let qRec=null;
 function qMic(btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('الإملاء الصوتي غير مدعوم هنا — استخدم زر المايك بكيبورد الموبايل');return}
- if(qRec){try{qRec.stop()}catch(_){}return}const ta=$('qFree'),base=ta.value?ta.value.trim()+' ':'';const r=new SR();r.lang='ar-IQ';r.interimResults=true;r.continuous=true;
+ if(qRec){try{qRec.stop()}catch(_){}return}const ta=$('qFree'),base=ta.value?ta.value.trim()+' ':'';const r=new SR();r.lang=window.gMicLang?gMicLang():'ar-IQ';r.interimResults=true;r.continuous=true;
  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;ta.value=base+t};
  r.onend=()=>{qRec=null;btn.innerHTML='🎤 تكلّم';btn.classList.remove('rec')};r.onerror=e=>{if(e.error==='not-allowed')toast('اسمح للتطبيق باستخدام المايك')};
  try{r.start();qRec=r;btn.innerHTML='⏹ إيقاف التسجيل';btn.classList.add('rec')}catch(_){toast('تعذّر تشغيل المايك')}}
@@ -6014,22 +6014,29 @@ void show;})();
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const tst=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(tst.t);tst.t=setTimeout(()=>t.classList.remove('show'),2600)};
  let rec=null,cur=null,cb=null;
+ /* v402: إذا المتصفح كتب إنجليزي رغم ar-IQ، يجرب لهجة عربية ثانية تلقائياً ويحفظ اللي تشتغل */
+ const LANGS=['ar-IQ','ar-SA','ar-EG','ar'],LK='mawqif_srlang';
+ const lng=()=>{let i=0;try{i=+localStorage.getItem(LK)||0}catch(_){}return LANGS[i%LANGS.length]};
+ const lngNext=()=>{let i=0;try{i=((+localStorage.getItem(LK)||0)+1)%LANGS.length;localStorage.setItem(LK,String(i))}catch(_){}};
+ const isEn=t=>{const la=(t.match(/[A-Za-z]/g)||[]).length,ar=(t.match(/[\u0621-\u064A]/g)||[]).length;return la>=12&&la>ar*2};
  const stop=()=>{if(rec){try{rec.stop()}catch(_){}}};
- function start(el,onSt){if(!SR){tst('الإملاء غير مدعوم بهذا المتصفح — استخدم زر المايك بكيبورد الموبايل');return false}
+ function start(el,onSt,tries){tries=tries||0;if(!SR){tst('الإملاء غير مدعوم بهذا المتصفح — استخدم زر المايك بكيبورد الموبايل');return false}
   if(rec){const same=cur===el;stop();if(same)return false}
   const ce=el.isContentEditable;let base='',after='',sp=null;
   if(ce){el.focus();const g=getSelection();let r;if(g.rangeCount&&el.contains(g.anchorNode))r=g.getRangeAt(0);else{r=document.createRange();r.selectNodeContents(el);r.collapse(false)}
    r.deleteContents();sp=document.createElement('span');sp.className='gmicl';r.insertNode(sp)}
   else{const a=el.selectionStart==null?el.value.length:el.selectionStart,z=el.selectionEnd==null?a:el.selectionEnd;base=el.value.slice(0,a);after=el.value.slice(z);if(base&&!/\s$/.test(base))base+=' '}
-  const r=new SR();r.lang='ar-IQ';r.interimResults=true;r.continuous=true;
-  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;t=t.replace(/\s+/g,' ').trim();
+  const r=new SR();r.lang=lng();r.interimResults=true;r.continuous=true;let swap=false;
+  r.onresult=e=>{if(swap)return;let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;t=t.replace(/\s+/g,' ').trim();
+   if(isEn(t)&&tries<LANGS.length-1){swap=true;if(ce){if(sp)sp.textContent=''}else{el.value=base+after}try{r.abort()}catch(_){}return}
    if(ce){if(sp)sp.textContent=t}else{const v=base+t;el.value=v+(after&&t&&!/^\s/.test(after)?' ':'')+after;try{el.setSelectionRange(v.length,v.length)}catch(_){}el.dispatchEvent(new Event('input',{bubbles:true}))}};
   r.onerror=e=>{const x=e.error;if(x==='not-allowed'||x==='service-not-allowed')tst('اسمح للتطبيق باستخدام المايك من إعدادات المتصفح');else if(x==='no-speech')tst('ما وصل صوت — حاول مرة ثانية');else if(x==='network')tst('الإملاء يحتاج اتصال بالإنترنت')};
   r.onend=()=>{const c=cb;rec=null;cur=null;cb=null;
    if(ce&&sp&&sp.isConnected){const t=sp.textContent;const n=document.createTextNode(t?t+' ':'');sp.replaceWith(n);try{const g=getSelection(),q=document.createRange();q.setStartAfter(n);q.collapse(true);g.removeAllRanges();g.addRange(q)}catch(_){}el.dispatchEvent(new Event('input',{bubbles:true}))}
-   else if(!ce&&el.isConnected)el.dispatchEvent(new Event('change',{bubbles:true}));c&&c(false)};
+   else if(!ce&&el.isConnected)el.dispatchEvent(new Event('change',{bubbles:true}));
+   if(swap&&el.isConnected){lngNext();tst('المتصفح كتب إنجليزي — غيّرت لغة الإملاء، كمّل كلامك');setTimeout(()=>start(el,c,tries+1),300);return}c&&c(false)};
   try{r.start();rec=r;cur=el;cb=onSt;onSt&&onSt(true);return true}catch(_){if(sp)sp.remove();tst('تعذّر تشغيل المايك');return false}}
- window.gMic={start,stop,ok:!!SR,on:()=>!!rec};
+ window.gMic={start,stop,ok:!!SR,on:()=>!!rec};window.gMicLang=lng;
  if(!SR)return;
  const b=document.createElement('button');b.type='button';b.id='gMic';b.className='no3d';b.setAttribute('aria-label','إملاء بالصوت');b.title='إملاء بالصوت';
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';document.body.appendChild(b);
