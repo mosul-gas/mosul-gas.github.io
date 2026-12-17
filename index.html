@@ -2245,7 +2245,7 @@ $g('gateBtn').onclick=go;$g('gateIn').onkeydown=$g('gateIn2').onkeydown=e=>{if(e
     <button type="button" class="btn pri" style="width:100%" id="instBtn">⬇ تثبيت التطبيق على هذا الجهاز</button>
   </div>
   <button class="btn pri" style="width:100%" id="doneSettings">إغلاق</button>
-  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 402 — 17/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
+  <p class="hint" style="text-align:center;margin-top:10px">نسخة الأداة: 403 — 17/12/2026</p><p class="hint" style="text-align:center;margin-top:2px;font-weight:800;color:#8a6a12"><span class="rcred"></span></p>
 </main>
 
 <div class="actions" id="actionBar">
@@ -6029,6 +6029,7 @@ void show;})();
   const r=new SR();r.lang=lng();r.interimResults=true;r.continuous=true;let swap=false;
   r.onresult=e=>{if(swap)return;let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;t=t.replace(/\s+/g,' ').trim();
    if(isEn(t)&&tries<LANGS.length-1){swap=true;if(ce){if(sp)sp.textContent=''}else{el.value=base+after}try{r.abort()}catch(_){}return}
+   /* v403: الإملاء عربي فقط — أي كلمة إنجليزية يدسّها المتصفح بين الكلام تنشال */t=t.replace(/[A-Za-z][A-Za-z'’]*[.,!?؟]?/g,' ').replace(/\s+/g,' ').trim();
    if(ce){if(sp)sp.textContent=t}else{const v=base+t;el.value=v+(after&&t&&!/^\s/.test(after)?' ':'')+after;try{el.setSelectionRange(v.length,v.length)}catch(_){}el.dispatchEvent(new Event('input',{bubbles:true}))}};
   r.onerror=e=>{const x=e.error;if(x==='not-allowed'||x==='service-not-allowed')tst('اسمح للتطبيق باستخدام المايك من إعدادات المتصفح');else if(x==='no-speech')tst('ما وصل صوت — حاول مرة ثانية');else if(x==='network')tst('الإملاء يحتاج اتصال بالإنترنت')};
   r.onend=()=>{const c=cb;rec=null;cur=null;cb=null;
